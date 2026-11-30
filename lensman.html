@@ -432,8 +432,8 @@ body::before {
     ]
   },
   "LOGOS": [
-    "https://raw.githubusercontent.com/Kelleretoro/ssh-log-cli/main/assets/logo.png",
-    "https://raw.githubusercontent.com/Kelleretoro/ssh-log-cli/main/assets/letrero.jpg"
+    "https://raw.githubusercontent.com/Kelleretoro/kelleretoro.com/main/LOGOT •K e l £ ǝ r•.png",
+    "https://raw.githubusercontent.com/Kelleretoro/kelleretoro.com/main/LETREROT •K e l £ ǝ r•.png"
   ]
 }`;
 
@@ -726,9 +726,9 @@ function typeWriter(text, container, speed = 84) {
         let match = nextChars.match(/^"[^"]*"/)[0];
         let imageUrl = match.slice(1, -1);
         let logoClass = "logo-preview";
-        if (imageUrl.includes('logo.png')) {
+        if (imageUrl.includes('LOGOT')) {
           logoClass += " logo-square";
-        } else if (imageUrl.includes('letrero.jpg')) {
+        } else if (imageUrl.includes('LETREROT')) {
           logoClass += " logo-rectangular";
         }
         container.innerHTML += `<span class="highlight-string">${match}</span><br><img src="${imageUrl}" class="${logoClass}" alt="Keller Logo" onerror="this.style.display='none'">`;

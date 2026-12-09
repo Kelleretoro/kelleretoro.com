@@ -63,11 +63,12 @@
     --surface:#111e2c;
     --ink:#eef3f7;
     --ink-2:#c4d0db;
+    --white-soft:#f5f5f5;
     --muted:#8fa0b3;
     --line:#223242;
     --teal:#2dd4bf;
     --teal-bright:#2dd4bf;
-    --cyan:#00e5ee;
+    --cyan:#68e2ec;
     --wa-green:#1ebe5d;
     --social-gray:#6d7680;
     --lime:#a3e635;
@@ -163,7 +164,7 @@
        pantalla y solo aparece cuando empiezas a bajar */
     min-height:calc(100svh + 76px);
     display:flex; align-items:center; justify-content:center;
-    background:var(--hero-bg); color:#fff; text-align:center;
+    background:var(--hero-bg); color:var(--white-soft); text-align:center;
     padding:110px 20px 84px;
     border-bottom:1px solid var(--hero-line);
   }
@@ -188,7 +189,7 @@
   .hero .tagline{
     font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:300;
     font-size:clamp(.98rem, 2.7vw, 1.4rem); line-height:1.55; letter-spacing:.03em;
-    color:#fff; margin:0; text-shadow:0 2px 16px rgba(0,0,0,.5);
+    color:var(--white-soft); margin:0; text-shadow:0 2px 16px rgba(0,0,0,.5);
   }
   .lensman{
     display:inline-flex; align-items:center; justify-content:center;
@@ -231,19 +232,59 @@
     letter-spacing:.06em; color:var(--cyan);
   }
   .sec-head p{color:var(--muted); margin:0 auto; font-size:1.05rem; max-width:640px}
+  .sec-head h2.title-white{color:var(--white-soft)}
   /* La rayita blanca que va arriba del título de Acerca de en el original */
   .sec-rule{height:2px; background:#eef3f7; margin:0 0 38px}
-  /* Acerca de: como en el sitio en vivo, foto redonda con flecha que despliega el texto */
+  /* Acerca de: foto completa, sin óvalo, con flecha que despliega el texto */
   .about-block{padding:34px 0 10px; text-align:center}
+  /* Sin óvalo y sin marco rectangular: la foto va completa, sin
+     recorte y sin deformación. El fondo alrededor de las fotos va
+     100% transparente: ningún cuadro de color detrás ni alrededor;
+     se ve el fondo de la página tal cual. Las fotos no se tocan.
+     MUESTRA: un aro fino en el verde grisáceo oscuro de la paleta de
+     la marca (#283431, tercer color de KELLER_PALLETS) rodea el círculo de cada foto,
+     POR FUERA de la imagen, sin tapar ni un poco de la foto. Es un
+     elemento del sitio (.about-ring), dibujado con el centro y el
+     diámetro reales del círculo de cada archivo, medidos sobre el
+     PNG, más un pequeño aire para que nunca toque la imagen. */
+  #acerca, .about-grid, .about-block, .about-media, .about-panel, .about-panel-in{
+    background:transparent;
+  }
   .about-media{
-    position:relative; width:min(430px, 86vw); margin:0 auto;
+    position:relative; width:min(430px, 86vw); margin:0 auto; aspect-ratio:11/10;
   }
   .about-media img{
-    display:block; width:100%; aspect-ratio:1/1; object-fit:cover;
-    border-radius:50%; background:var(--bg-soft);
+    display:block; width:100%; height:100%;
+    object-fit:contain; object-position:center;
+    background:transparent;
+    border:0;
+  }
+  /* Aro circular POR FUERA del círculo de cada foto: --rcx/--rcy son
+     el centro del círculo y --rd su diámetro (con aire), calculados
+     por foto según el círculo real de cada archivo. No cubre la
+     imagen: queda alrededor, sobre el fondo transparente.
+     AJUSTE DE AIRE IGUALADO: el aire entre el borde de cada círculo
+     y su aro es el mismo en las tres fotos (~1.1% del ancho de la
+     caja, medido sobre cada PNG ya colocado con object-fit:contain).
+     Solo se movieron los aros; las fotos no se tocaron, no se
+     deformaron y sus tamaños de origen quedaron como estaban. El
+     disco de la cabeza mide 792x787 px (no es un círculo exacto),
+     así que su aire varía unas décimas según el eje: es el origen
+     del archivo, no del aro.
+     GROSOR (pedido de Oscar, 2026-12-05): los tres aros van un
+     poquito más gruesos que antes (de 2px a 3px), ligeramente más
+     gruesos que como se veía el aro de la foto del alien. El color
+     no cambió: sigue el #283431. */
+  .about-ring{
+    position:absolute; z-index:1;
+    left:var(--rcx); top:var(--rcy);
+    width:var(--rd); aspect-ratio:1/1;
+    transform:translate(-50%,-50%);
+    border:3px solid #283431; border-radius:50%;
+    pointer-events:none;
   }
   .about-toggle{
-    position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    position:absolute; z-index:2; left:50%; bottom:10px; transform:translateX(-50%);
     width:48px; height:48px; min-height:48px; padding:0; border:0; border-radius:50%;
     background:rgba(6,12,18,.55); color:#fff; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
@@ -279,8 +320,11 @@
 
   /* ---------- Galería: el carrusel del sitio en vivo ---------- */
   .slideshow figure{margin:0}
+  /* Mismo borde que los aros de «Acerca de» (las monedas): mismo
+     color (#283431) y mismo grosor (3px), alrededor de cada foto
+     de la galería (pedido de Oscar, 2026-12-05). */
   .ph{
-    display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in;
+    display:block; width:100%; padding:0; border:3px solid #283431; background:none; cursor:zoom-in;
     border-radius:var(--radius); overflow:hidden; position:relative; text-align:left;
   }
   .ph img{display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/9; background:var(--bg-soft)}
@@ -336,9 +380,17 @@
      entradas quedan dentro del recuadro, bajando con su propio scroll.
      La altura sale de la captura del sitio en vivo: el recuadro mide
      ≈44% de su ancho (1040px de ancho → ≈460px de alto) */
+  /* Mismo borde que los aros de «Acerca de» (las monedas): mismo
+     color (#283431) y mismo grosor (3px), alrededor del marco del
+     blog (pedido de Oscar, 2026-12-05). Solo cambia el marco: el
+     contenido del blog, que es la página externa, no se toca.
+     Puntas redondeadas con el mismo radio del carrusel de la
+     galería (var(--radius)), misma lógica en todo (pedido de
+     Oscar, 2026-12-05). */
   .blog-frame{
     display:block; width:100%; height:460px;
-    border:1px solid var(--line); background:#000;
+    border:3px solid #283431; background:#000;
+    border-radius:var(--radius); overflow:hidden;
   }
 
   /* ---------- Comunícate: como en el sitio original ---------- */
@@ -348,7 +400,12 @@
     letter-spacing:.14em; text-indent:.14em;
     color:var(--cyan); text-align:center; margin:0 0 30px;
   }
-  .contact-photo{display:block; width:100%; height:auto; background:#000}
+  /* Mismo borde que los aros de «Acerca de» (las monedas): mismo
+     color (#283431) y mismo grosor (3px), alrededor de la foto de
+     la luna (pedido de Oscar, 2026-12-05). Puntas redondeadas con
+     el mismo radio del carrusel de la galería (var(--radius)),
+     misma lógica en todo (pedido de Oscar, 2026-12-05). */
+  .contact-photo{display:block; width:100%; height:auto; background:#000; border:3px solid #283431; border-radius:var(--radius)}
   .wa-btn{
     display:inline-flex; align-items:center; gap:9px;
     min-height:44px; margin-top:22px; padding:9px 18px;
@@ -377,6 +434,9 @@
   .cc-line a.cc-link{color:inherit; text-decoration:none; display:inline; min-height:0; padding:0}
   .cc-line a.cc-link:hover{text-decoration:underline; text-underline-offset:3px}
   .cc-line a.cc-link:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:2px}
+  .footer-legal{margin-top:26px}
+  .footer-legal a{display:inline-block; padding:10px 14px; min-height:44px; font-size:.98rem; color:var(--ink-2); text-decoration:underline; text-underline-offset:4px}
+  .footer-legal a:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:2px}
   .cc-icons{display:inline-flex; gap:6px; vertical-align:-8px; margin-left:8px; padding:4px 2px}
   .cc-icons svg{width:30px; height:30px; display:block}
 
@@ -422,6 +482,93 @@
   @media (max-width:380px){
     .brand img{width:64px}
     .site-nav nav a{padding:10px 5px; font-size:.8rem}
+  }
+
+  /* ---------- MUESTRA (por aprobar, NO es cambio final) ----------
+     Encabezados tipo pantalla de nave / extraterrestre: la misma
+     tipografía Lexend Mega de siempre, con un brillo de pantalla
+     encendida en turquesa. Sin tocar tamaños, pesos ni estructura:
+     solo luz sobre las letras. La intensidad y la velocidad del
+     barrido se adaptan al tamaño de cada encabezado: el H1 es el
+     más luminoso y lento; los títulos chicos, apenas un resplandor. */
+  .hero h1{
+    text-shadow:0 2px 22px rgba(0,0,0,.45), 0 0 18px rgba(104,226,236,.28), 0 0 44px rgba(45,212,191,.14);
+  }
+  .hero .tagline{
+    text-shadow:0 2px 16px rgba(0,0,0,.5), 0 0 14px rgba(104,226,236,.22);
+  }
+  .lensman{text-shadow:0 0 12px rgba(104,226,236,.35)}
+  .sec-head h2, .contact-title{
+    text-shadow:0 0 14px rgba(104,226,236,.35), 0 0 38px rgba(45,212,191,.16);
+  }
+  .about-panel h3{text-shadow:0 0 12px rgba(104,226,236,.16)}
+  .footer-name{text-shadow:0 0 10px rgba(104,226,236,.14)}
+  .privacy-view h1, .privacy-view h2{text-shadow:0 0 12px rgba(104,226,236,.14)}
+  .privacy-view .firma{text-shadow:0 0 12px rgba(45,212,191,.25)}
+
+  @keyframes hudFlow{
+    from{background-position:50% 0%}
+    to{background-position:50% 100%}
+  }
+
+  /* Superficie de cristal: un degradado vertical muy fino recorre la
+     letra como la luz sobre una pantalla. Los títulos BLANCOS van en
+     un blanco suave neutro (--white-soft: #f5f5f5), sin tinte azul y
+     sin el brillo del blanco puro: su único efecto es el resplandor
+     turquesa alrededor de las letras (drop-shadow). Los
+     títulos en turquesa conservan su degradado. Si el navegador no
+     sabe recortar el fondo al texto, se quedan los colores y brillos
+     de arriba, sin cambios. */
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .hero h1{
+      background-image:linear-gradient(180deg, var(--white-soft) 0%, var(--white-soft) 100%);
+      background-size:100% 260%;
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+      text-shadow:none;
+      filter:drop-shadow(0 2px 16px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(104,226,236,.25));
+      animation:hudFlow 12s ease-in-out infinite alternate;
+    }
+    .hero .tagline{
+      background-image:linear-gradient(180deg, var(--white-soft) 0%, var(--white-soft) 100%);
+      background-size:100% 240%;
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+      text-shadow:none;
+      filter:drop-shadow(0 2px 12px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(104,226,236,.18));
+      animation:hudFlow 12s ease-in-out infinite alternate;
+    }
+    .sec-head h2, .contact-title{
+      background-image:linear-gradient(180deg, #f2feff 0%, #a9eef7 30%, var(--cyan) 55%, #35c8d8 80%, #d8fbff 100%);
+      background-size:100% 260%;
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+      text-shadow:none;
+      filter:drop-shadow(0 0 12px rgba(104,226,236,.28)) drop-shadow(0 0 34px rgba(45,212,191,.12));
+      animation:hudFlow 11s ease-in-out infinite alternate;
+    }
+    .sec-head h2.title-white{
+      background-image:linear-gradient(180deg, var(--white-soft) 0%, var(--white-soft) 100%);
+      filter:drop-shadow(0 0 14px rgba(104,226,236,.22)) drop-shadow(0 0 34px rgba(45,212,191,.10));
+    }
+    .about-panel h3, .footer-name, .privacy-view h1, .privacy-view h2{
+      background-image:linear-gradient(180deg, var(--white-soft) 0%, var(--white-soft) 100%);
+      background-size:100% 240%;
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+      text-shadow:none;
+      filter:drop-shadow(0 0 10px rgba(104,226,236,.15));
+      animation:hudFlow 9s ease-in-out infinite alternate;
+    }
+    .privacy-view .firma{
+      background-image:linear-gradient(180deg, #f2feff 0%, #a9eef7 30%, var(--cyan) 55%, #35c8d8 80%, #d8fbff 100%);
+      background-size:100% 260%;
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+      text-shadow:none;
+      filter:drop-shadow(0 0 10px rgba(45,212,191,.22));
+      animation:hudFlow 9s ease-in-out infinite alternate;
+    }
   }
 </style>
 </head>
@@ -469,6 +616,7 @@
     <div class="about-block">
       <div class="about-media">
         <img src="deidad-tequila.png" width="706" height="644" alt="Deidad en Tequila, Jalisco, fotografía de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:51.6%; --rcy:48.4%; --rd:88.5%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-mision" aria-label="Mostrar el texto de Misión">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -483,6 +631,7 @@
     <div class="about-block">
       <div class="about-media">
         <img src="juego-pelota-teotihuacan.png" width="906" height="809" alt="Juego de pelota en Teotihuacán, México, fotografía de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:49.7%; --rcy:49.9%; --rd:91.6%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-historia" aria-label="Mostrar el texto de Historia">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -497,6 +646,7 @@
     <div class="about-block">
       <div class="about-media">
         <img src="cabeza-keller.png" width="841" height="803" alt="Cabeza de alienígena turquesa con el nombre KELLER en verde lima, arte de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50.3%; --rcy:50.9%; --rd:91.6%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-enfoque" aria-label="Mostrar el texto de Enfoque">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -504,7 +654,7 @@
       <div class="about-panel" id="panel-enfoque">
         <div class="about-panel-in">
           <h3>Enfoque</h3>
-          <p>Como creativo, desde que comencé a hacer fotografía, he adoptado el compromiso colectivo de promover y posicionar —a través de productos audiovisuales— la diversidad que nos distingue como nación frente al resto del mundo. Ante los retos derivados de la coyuntura internacional actual, ahora más que nunca, considero un deber: continuar proyectando y visibilizando a México.</p>
+          <p>Como creativo, desde que comencé a hacer fotografía, he adoptado el compromiso colectivo de <strong>promover y posicionar —a través de productos audiovisuales— la diversidad que nos distingue como nación</strong> frente al resto del mundo. Ante los retos derivados de la coyuntura internacional actual, ahora más que nunca, considero un deber: continuar proyectando y visibilizando a México.</p>
         </div>
       </div>
     </div>
@@ -513,7 +663,7 @@
 
   <section id="galeria">
     <div class="sec-head">
-      <h2>•Kel£ǝr• por México</h2>
+      <h2 class="title-white">Galería</h2>
     </div>
     <div class="slideshow" id="slideshow">
       <figure>
@@ -538,6 +688,9 @@
   </section>
 
   <section id="blog">
+    <div class="sec-head">
+      <h2>•Kel£ǝr• por México</h2>
+    </div>
     <iframe class="blog-frame" src="https://blog.kelleretoro.com/" title="KELLER'S SHOTS, el blog de •Kel£ǝr• en Blogger, incrustado en esta página" loading="lazy"></iframe>
   </section>
 
@@ -562,7 +715,8 @@
     </a>
   </div>
   <span class="footer-name">•Kel£ǝr•</span>
-  <p class="cc-line">Copyright © 2026 • <a class="cc-link" href="https://www.kelleretoro.com" target="_blank" rel="noopener">K e l £ ǝ r•</a> - by <a class="cc-link" href="https://datatracker.ietf.org/person/Kelleretoro" target="_blank" rel="noopener">kellerEToro</a> is licensed<a class="cc-icons" href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener" aria-label="Licencia Creative Commons Atribución-Sin Derivadas 4.0 (CC BY-ND)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><text x="12" y="12.5" text-anchor="middle" dominant-baseline="central" font-family="Archivo, sans-serif" font-size="9" font-weight="800" fill="#111">cc</text></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="8.6" r="2.9" fill="#111"/><path d="M6.3 19.2c.7-3.3 3-5 5.7-5s5 1.7 5.7 5z" fill="#111"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><rect x="6.4" y="9" width="11.2" height="2.3" fill="#111"/><rect x="6.4" y="12.9" width="11.2" height="2.3" fill="#111"/></svg></a></p>
+  <p class="cc-line">Copyright © 2026 by <a class="cc-link" href="https://datatracker.ietf.org/person/Kelleretoro" target="_blank" rel="noopener">kellerEToro</a> ▲ | •<a class="cc-link" href="https://www.kelleretoro.com" target="_blank" rel="noopener">K e l £ ǝ r•</a> is licensed<a class="cc-icons" href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener" aria-label="Licencia Creative Commons Atribución-Sin Derivadas 4.0 (CC BY-ND)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><text x="12" y="12.5" text-anchor="middle" dominant-baseline="central" font-family="Archivo, sans-serif" font-size="9" font-weight="800" fill="#111">cc</text></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="8.6" r="2.9" fill="#111"/><path d="M6.3 19.2c.7-3.3 3-5 5.7-5s5 1.7 5.7 5z" fill="#111"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><rect x="6.4" y="9" width="11.2" height="2.3" fill="#111"/><rect x="6.4" y="12.9" width="11.2" height="2.3" fill="#111"/></svg></a></p>
+  <p class="footer-legal"><a href="privacidad.html">Aviso de Privacidad</a></p>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -755,25 +909,55 @@
     })();
   }
 
-  // Resalta la sección visible en la navegación
+  /* Resaltar sección visible: se marca por posición, no por
+     observador. La pestaña activa es la de la ÚLTIMA sección cuyo
+     borde superior ya pasó por debajo de la barra de navegación.
+     Así, cuando el título de una sección queda bajo la barra, su
+     pestaña es la que se marca, sin atorarse en el límite entre
+     dos secciones. Al pulsar una pestaña se marca de inmediato. */
   var links = {};
   var navAs = document.querySelectorAll('[data-nav]');
   for (var n = 0; n < navAs.length; n++) links[navAs[n].getAttribute('data-nav')] = navAs[n];
-  if ('IntersectionObserver' in window){
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting){
-          for (var k in links) links[k].classList.remove('active');
-          var link = links[en.target.id];
-          if (link) link.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    ['acerca','galeria','blog','contacto'].forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) obs.observe(el);
+  var navSections = [];
+  ['acerca','galeria','blog','contacto'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) navSections.push(el);
+  });
+  function setActiveNav(id){
+    for (var k in links){
+      if (links.hasOwnProperty(k)) links[k].classList.toggle('active', k === id);
+    }
+  }
+  function updateNav(){
+    if (!navSections.length) return;
+    var navH = siteNav ? siteNav.offsetHeight : 62;
+    var limite = navH + 16;
+    var y = window.scrollY || 0;
+    var activa = null;
+    for (var s = 0; s < navSections.length; s++){
+      if (navSections[s].getBoundingClientRect().top <= limite) activa = navSections[s].id;
+    }
+    /* Al llegar al final de la página, la última sección manda,
+       aunque su borde no alcance a pasar bajo la barra. */
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 2){
+      activa = navSections[navSections.length - 1].id;
+    }
+    setActiveNav(activa);
+  }
+  var navTicking = false;
+  window.addEventListener('scroll', function(){
+    if (!navTicking){
+      navTicking = true;
+      window.requestAnimationFrame(function(){ updateNav(); navTicking = false; });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateNav);
+  for (var c = 0; c < navAs.length; c++){
+    navAs[c].addEventListener('click', function(){
+      setActiveNav(this.getAttribute('data-nav'));
     });
   }
+  updateNav();
 })();
 </script>
 </body>

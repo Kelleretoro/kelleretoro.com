@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aviso de Privacidad — by kellerEToro ▲ | •K e l £ ǝ r•</title>
+<meta name="description" content="Aviso de Privacidad de kelleretoro.com: qué datos se tratan, qué cookies se usan y cómo funciona la publicidad de Google AdSense." />
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* Tema oscuro fijo, como el sitio en vivo de •K e l £ ǝ r•:
+       fondo azul noche casi negro (muestreado del sitio original: #091015) */
+    color-scheme: dark;
+    --bg:#0a1219;
+    --bg-soft:#0d1722;
+    --surface:#111e2c;
+    --ink:#eef3f7;
+    --ink-2:#c4d0db;
+    --muted:#8fa0b3;
+    --line:#223242;
+    --teal:#2dd4bf;
+    --teal-bright:#2dd4bf;
+    --cyan:#68e2ec;
+    --wa-green:#1ebe5d;
+    --social-gray:#6d7680;
+    --lime:#a3e635;
+    --hero-bg:#05090e;
+    --hero-ink:#f2f5f3;
+    --hero-muted:#a9bccb;
+    --hero-line:#1c2a3a;
+    --bar-bg:#0b5f55;
+    --bar-ink:#ffffff;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+    --radius:14px;
+    --nav-h:62px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%}
+  a{color:var(--teal)}
+  button,[role="button"]{min-height:44px}
+
+  /* ---------- Fondo vivo ----------
+     Ondas de luz turquesa sobre el azul noche: derivan solas, despacio,
+     y se desplazan siguiendo al cursor (ver el script al final).
+     Va fijo detrás de todo el contenido y no recibe clics. */
+  .bg-fx{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+  .bg-fx i{position:absolute; display:block; will-change:transform}
+  .bg-fx .b1{width:64vmax; height:64vmax; left:-16vmax; top:-20vmax}
+  .bg-fx .b2{width:50vmax; height:50vmax; right:-14vmax; top:24vh}
+  .bg-fx .b3{width:44vmax; height:44vmax; left:14vw; bottom:-22vmax}
+  .bg-fx i span{
+    display:block; width:100%; height:100%;
+    border-radius:46% 54% 58% 42% / 52% 44% 56% 48%;
+    filter:blur(50px);
+  }
+  .bg-fx .b1 span{background:radial-gradient(circle at 42% 42%, rgba(45,212,191,.20), rgba(45,212,191,0) 68%); animation:bgDrift1 26s ease-in-out infinite alternate}
+  .bg-fx .b2 span{background:radial-gradient(circle at 55% 45%, rgba(0,229,238,.13), rgba(0,229,238,0) 66%); animation:bgDrift2 32s ease-in-out infinite alternate}
+  .bg-fx .b3 span{background:radial-gradient(circle at 50% 50%, rgba(23,94,124,.30), rgba(23,94,124,0) 70%); animation:bgDrift1 38s ease-in-out infinite alternate-reverse}
+  @keyframes bgDrift1{from{transform:translate3d(0,0,0) rotate(0deg) scale(1)}to{transform:translate3d(6%,4%,0) rotate(24deg) scale(1.14)}}
+  @keyframes bgDrift2{from{transform:translate3d(0,0,0) rotate(0deg) scale(1.08)}to{transform:translate3d(-7%,5%,0) rotate(-20deg) scale(.94)}}
+
+
+  /* ---------- Barra del sitio: como en el original ----------
+     Sobre la foto del Ángel la barra es transparente: solo se ve el logo
+     chico arriba a la izquierda. Al bajar, la barra se queda fija hasta
+     arriba, gana el fondo azul noche y todo el contenido pasa por debajo. */
+  .site-nav{
+    position:sticky; top:0; z-index:40;
+    margin-bottom:calc(-1 * var(--nav-h));
+    background:transparent;
+    border-bottom:1px solid transparent;
+    /* El fondo azul noche no entra de golpe: lo pinta el scroll, poco a
+       poco, como en el original (ver el script al final de la página) */
+  }
+  .site-nav .wrap{
+    max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px); height:var(--nav-h);
+    display:flex; align-items:center; gap:14px; flex-wrap:nowrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:.02em; min-height:44px; flex:none}
+  .brand img{width:96px; height:auto; object-fit:contain; filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+  .brand small{display:block; font-weight:500; color:var(--muted); font-size:.78rem; letter-spacing:.02em; line-height:1.2}
+  .site-nav nav{margin-left:auto; display:flex; gap:2px; flex-wrap:nowrap}
+  .site-nav nav a{
+    color:var(--ink-2); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap;
+    padding:10px 12px; min-height:44px; display:inline-flex; align-items:center; border-radius:999px;
+    text-shadow:0 1px 8px rgba(0,0,0,.45);
+  }
+  .site-nav.scrolled nav a{text-shadow:none}
+  section{scroll-margin-top:calc(var(--nav-h) + 12px)}
+  .site-nav nav a:hover{color:var(--teal)}
+  .site-nav nav a.active{color:var(--teal); background:var(--bg-soft)}
+
+  /* ---------- Hero: la foto principal definida en Google Sites ---------- */
+  .hero{
+    position:relative; overflow:hidden; isolation:isolate;
+    /* Pantalla completa de orilla a orilla, como el banner del original:
+       la foto no va dentro de la columna centrada del contenido, así en
+       la computadora no quedan franjas de fondo a los lados */
+    width:100%;
+    /* Más alta que la pantalla a propósito, como el banner del original:
+       su borde de abajo (donde va la flecha) queda fuera de la primera
+       pantalla y solo aparece cuando empiezas a bajar */
+    min-height:calc(100svh + 76px);
+    display:flex; align-items:center; justify-content:center;
+    background:var(--hero-bg); color:#fff; text-align:center;
+    padding:110px 20px 84px;
+    border-bottom:1px solid var(--hero-line);
+  }
+  .hero-photo{
+    /* Más alta que la portada y salida por arriba: ese excedente es el
+       margen para el parallax del original, donde la foto del Ángel se
+       mueve más despacio que el resto al bajar (ver el script) */
+    position:absolute; left:0; right:0; top:-9%; z-index:-2;
+    width:100%; max-width:none; height:118%; object-fit:cover; object-position:center 36%;
+    will-change:transform;
+  }
+  .hero-shade{
+    position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(7,8,8,.42) 0%, rgba(7,8,8,.30) 42%, rgba(7,8,8,.55) 100%);
+  }
+  .hero-content{position:relative; z-index:2; max-width:780px; margin:0 auto}
+  .hero h1{
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:400;
+    font-size:clamp(1.9rem, 5.6vw, 3.3rem); line-height:1.22; margin:0 0 20px; letter-spacing:.01em;
+    text-shadow:0 2px 22px rgba(0,0,0,.45);
+  }
+  .hero .tagline{
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:300;
+    font-size:clamp(.98rem, 2.7vw, 1.4rem); line-height:1.55; letter-spacing:.03em;
+    color:#fff; margin:0; text-shadow:0 2px 16px rgba(0,0,0,.5);
+  }
+  .lensman{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:52px; margin-top:34px; padding:13px 38px;
+    border:1.5px solid #fff; border-radius:8px;
+    background:rgba(5,6,6,.22); color:#fff;
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-size:.95rem; font-weight:400;
+    letter-spacing:.3em; text-indent:.3em; text-decoration:none;
+    transition:background .15s ease;
+  }
+  .lensman:hover{background:rgba(255,255,255,.16)}
+  /* La flecha de la portada, como en el original: va pegada al borde de
+     abajo de la foto. Como la portada es más alta que la pantalla, ese
+     borde queda fuera de la primera vista: la flecha NO está sobre el
+     Ángel al abrir la página y aparece en cuanto empiezas a bajar,
+     subiendo con la foto hasta salir con ella */
+  .hero-down{
+    position:absolute; left:50%; bottom:12px; z-index:3;
+    display:flex; align-items:center; justify-content:center;
+    width:52px; height:52px; min-height:52px; color:rgba(255,255,255,.82);
+    transform:translateX(-50%);
+  }
+  .hero-down svg{width:32px; height:32px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+  .hero-down:hover{color:#fff}
+  .hero-down:focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:50%}
+
+  /* ---------- Secciones ---------- */
+  /* Columna ancha en computadora, como en el sitio original: el contenido
+     llega casi a las orillas de la pantalla en vez de quedarse en una
+     columna angosta al centro con franjas vacías a los lados. En tablet
+     y celular el relleno lateral se reduce solo, con el clamp */
+  main{max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px)}
+  section{padding:64px 0 8px}
+  /* Títulos de sección: como en el sitio original, en turquesa,
+     con la letra ancha (Lexend Mega) y centrados */
+  .sec-head{max-width:820px; margin:0 auto 34px; text-align:center}
+  .sec-head h2{
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:500;
+    font-size:clamp(1.9rem, 5.6vw, 3.1rem); line-height:1.3; margin:0 0 12px;
+    letter-spacing:.06em; color:var(--cyan);
+  }
+  .sec-head p{color:var(--muted); margin:0 auto; font-size:1.05rem; max-width:640px}
+  .sec-head h2.title-white{color:#fff}
+  /* La rayita blanca que va arriba del título de Acerca de en el original */
+  .sec-rule{height:2px; background:#eef3f7; margin:0 0 38px}
+  /* Acerca de: foto completa, sin óvalo, con flecha que despliega el texto */
+  .about-block{padding:34px 0 10px; text-align:center}
+  .about-media{
+    position:relative; width:min(430px, 86vw); margin:0 auto; aspect-ratio:11/10;
+  }
+  .about-media img{
+    display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:transparent;
+  }
+  .about-toggle{
+    position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    width:48px; height:48px; min-height:48px; padding:0; border:0; border-radius:50%;
+    background:rgba(6,12,18,.55); color:#fff; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-toggle:hover{background:rgba(6,12,18,.78)}
+  .about-toggle:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
+  .about-toggle svg{
+    width:24px; height:24px; transition:transform .35s ease;
+  }
+  .about-block.open .about-toggle svg{transform:rotate(180deg)}
+  .about-panel{
+    display:grid; grid-template-rows:0fr; opacity:0;
+    transition:grid-template-rows .45s ease, opacity .35s ease;
+  }
+  .about-block.open .about-panel{grid-template-rows:1fr; opacity:1}
+  .about-panel-in{overflow:hidden; min-height:0}
+  .about-panel h3{
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:400;
+    font-size:clamp(1.45rem, 4vw, 1.8rem); letter-spacing:.02em; margin:26px 0 14px;
+  }
+  .about-panel p{margin:0 auto; color:var(--ink-2); max-width:660px}
+  /* Por dispositivo, como en el original: en tablet y celular las tres
+     fotos de Acerca de van apiladas, una grande y centrada por bloque
+     (el acomodo de arriba). Solo en computadora van las tres en fila,
+     una columna por bloque, y cada texto se despliega bajo su foto */
+  .about-grid{display:block}
+  @media (min-width:901px){
+    .about-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:30px; align-items:start}
+    .about-grid .about-block{padding-top:8px}
+    .about-grid .about-media{width:100%}
+    .about-grid .about-panel p{max-width:none; font-size:.98rem}
+  }
+
+  /* ---------- Galería: el carrusel del sitio en vivo ---------- */
+  .slideshow figure{margin:0}
+  .ph{
+    display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in;
+    border-radius:var(--radius); overflow:hidden; position:relative; text-align:left;
+  }
+  .ph img{display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/9; background:var(--bg-soft)}
+  .ph:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
+  .ph::after{
+    content:"Ampliar"; position:absolute; right:12px; bottom:12px;
+    background:rgba(6,11,17,.72); color:#fff; font-size:.78rem; font-weight:600;
+    padding:6px 12px; border-radius:999px; opacity:0; transition:opacity .15s ease;
+  }
+  .ph:hover::after,.ph:focus-visible::after{opacity:1}
+  .slideshow figcaption{
+    color:var(--ink-2); font-size:1rem; margin-top:14px;
+    /* Centrado y abarcando todo el ancho de la foto, como una base,
+       no cargado hacia la izquierda */
+    text-align:center; width:100%;
+  }
+  /* Controles del carrusel: como en el original, solo dos triangulitos
+     discretos y semitransparentes sobre los bordes de la propia foto,
+     sin píldoras de texto debajo */
+  .slide-stage{position:relative}
+  .slide-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+    display:flex; align-items:center; justify-content:center;
+    width:44px; height:64px; min-height:44px; padding:0;
+    border:0; background:transparent; color:rgba(255,255,255,.55);
+    cursor:pointer; transition:color .15s ease;
+  }
+  .slide-arrow svg{
+    width:30px; height:30px; display:block;
+    filter:drop-shadow(0 1px 5px rgba(0,0,0,.65));
+  }
+  .slide-arrow.prev{left:2px}
+  .slide-arrow.next{right:2px}
+  .slide-arrow:hover{color:rgba(255,255,255,.95)}
+  .slide-arrow:focus-visible{outline:3px solid var(--teal); outline-offset:-3px; color:#fff}
+  .slide-bar{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:16px;
+  }
+  .dots{display:flex; gap:8px; align-items:center; margin:0 auto}
+  .dot{
+    width:14px; height:14px; min-height:14px; padding:0; border-radius:50%;
+    border:2px solid var(--teal); background:transparent; cursor:pointer;
+  }
+  .dot[aria-current="true"]{background:var(--teal)}
+  .slide-count{color:var(--muted); font-size:.9rem; margin:0; min-width:52px; text-align:right}
+
+  /* ---------- Blog: KELLER'S SHOTS, el Blogger real incrustado ----------
+     Como en el sitio original: el blog de Blogger vive dentro de la
+     página, con su propio entorno (su encabezado, su menú, su scroll),
+     y al navegar dentro de él te quedas aquí, sin salir a Blogspot.
+     Y como en el original, el recuadro es bajo: de entrada solo se ve
+     la cabeza del blog —su titular KELLER'S SHOTS y su frase— y las
+     entradas quedan dentro del recuadro, bajando con su propio scroll.
+     La altura sale de la captura del sitio en vivo: el recuadro mide
+     ≈44% de su ancho (1040px de ancho → ≈460px de alto) */
+  .blog-frame{
+    display:block; width:100%; height:460px;
+    border:1px solid var(--line); background:#000;
+  }
+
+  /* ---------- Comunícate: como en el sitio original ---------- */
+  .contact-title{
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:400;
+    font-size:clamp(1.9rem, 6.4vw, 3.3rem); line-height:1.25;
+    letter-spacing:.14em; text-indent:.14em;
+    color:var(--cyan); text-align:center; margin:0 0 30px;
+  }
+  .contact-photo{display:block; width:100%; height:auto; background:#000}
+  .wa-btn{
+    display:inline-flex; align-items:center; gap:9px;
+    min-height:44px; margin-top:22px; padding:9px 18px;
+    background:var(--wa-green); color:#fff; border-radius:6px;
+    font-weight:600; font-size:1rem; text-decoration:none;
+  }
+  .wa-btn:hover{background:#17a74f}
+  .wa-btn svg{width:22px; height:22px; flex:none}
+  .social-circles{display:flex; justify-content:center; gap:34px; flex-wrap:wrap}
+  .social-btn{
+    display:flex; align-items:center; justify-content:center;
+    width:104px; height:104px; min-height:104px; border-radius:50%;
+    background:var(--social-gray); color:#fff; text-decoration:none;
+  }
+  .social-btn:hover{background:#7d868f}
+  .social-btn:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
+  .social-btn svg{width:56px; height:56px}
+  .footer-name{
+    display:block; margin:36px 0 24px;
+    font-family:"Lexend Mega", "Archivo", sans-serif; font-weight:400;
+    font-size:1.3rem; letter-spacing:.22em; text-indent:.22em; color:var(--ink);
+  }
+  .cc-line{margin:0; font-size:1rem; color:var(--ink)}
+  /* En el original los dos nombres del copyright son enlaces pero se ven
+     como texto normal: color heredado y sin subrayado */
+  .cc-line a.cc-link{color:inherit; text-decoration:none; display:inline; min-height:0; padding:0}
+  .cc-line a.cc-link:hover{text-decoration:underline; text-underline-offset:3px}
+  .cc-line a.cc-link:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:2px}
+  .footer-legal{margin-top:26px}
+  .footer-legal a{display:inline-block; padding:10px 14px; min-height:44px; font-size:.98rem; color:var(--ink-2); text-decoration:underline; text-underline-offset:4px}
+  .footer-legal a:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:2px}
+  .cc-icons{display:inline-flex; gap:6px; vertical-align:-8px; margin-left:8px; padding:4px 2px}
+  .cc-icons svg{width:30px; height:30px; display:block}
+
+
+  footer.site-footer{
+    margin-top:72px; border-top:1px solid var(--line);
+    padding:30px 20px 44px; text-align:center; color:var(--muted); font-size:.94rem;
+  }
+  footer.site-footer a{display:inline-flex; align-items:center; min-height:36px; padding:4px 6px}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:90; display:none;
+    background:rgba(4,9,14,.94); color:#fff;
+    padding:20px; overflow:auto;
+  }
+  .lightbox.open{display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .lightbox img{max-width:min(1020px,100%); max-height:74vh; width:auto; height:auto; border-radius:10px; object-fit:contain}
+  .lightbox figcaption{margin-top:16px; font-size:1rem; text-align:center; color:#d7e0db}
+  .lb-bar{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; justify-content:center}
+  .lb-btn{
+    background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:10px 22px; font:inherit; font-weight:600; cursor:pointer; min-width:48px;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.22)}
+  .lb-close{position:absolute; top:14px; right:14px}
+
+  @media (max-width:720px){
+    .blog-frame{height:300px}
+    .social-btn{width:88px; height:88px; min-height:88px}
+    .social-btn svg{width:48px; height:48px}
+    .social-circles{gap:26px}
+    .hero{padding:96px 18px 64px; min-height:calc(100svh + 64px)}
+    /* Barra delgada como la del original en el celular: solo el logo chico y los enlaces cortos */
+    .brand img{width:76px}
+    .brand small{display:none}
+    .site-nav .wrap{gap:8px; padding:0 14px}
+    .site-nav nav a{padding:10px 7px; font-size:.86rem}
+    .dots{margin:0}
+    .slide-count{margin-left:auto}
+    section{padding:48px 0 4px}
+  }
+  @media (max-width:380px){
+    .brand img{width:64px}
+    .site-nav nav a{padding:10px 5px; font-size:.8rem}
+  }
+
+  /* ---------- Vista de la página de Privacidad (nueva el 9 de diciembre) ---------- */
+  .privacy-view{max-width:760px; margin:0 auto; padding:110px 20px 30px}
+  .privacy-view .back-link{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px;
+    color:var(--ink-2); text-decoration:none; font-weight:600; margin-bottom:26px;
+    background:none; border:0; font:inherit; cursor:pointer; padding:8px 4px;
+  }
+  .privacy-view .back-link:hover{color:var(--teal)}
+  .privacy-view h1{font-size:2rem; margin:0 0 .4rem; line-height:1.3}
+  .privacy-view .firma{color:var(--teal); font-weight:600; margin:0 0 .2rem; display:inline-block; text-align:center}
+  .privacy-view .firma .firma-brand{display:block; text-align:left}
+  .privacy-view .firma .firma-site{display:block; text-align:center}
+  .privacy-view .fecha{color:var(--muted); font-size:.94rem; margin:0 0 2rem}
+  .privacy-view h2{font-size:1.28rem; margin:2.1rem 0 .55rem}
+  .privacy-view h2:first-of-type{margin-top:0}
+  .privacy-view p{color:#d5dee9; margin:0 0 1rem}
+  .privacy-view ul{margin:0 0 1rem; padding-left:1.3rem; color:#d5dee9}
+  .privacy-view li{margin-bottom:.45rem}
+  .privacy-view a{overflow-wrap:anywhere}
+  .privacy-view .correo{font-size:1.12rem; font-weight:700}
+  @media (max-width:640px){
+    .privacy-view{padding-top:96px}
+    .privacy-view h1{font-size:1.65rem}
+  }
+</style>
+</head>
+<body>
+<article class="privacy-view">
+    <a class="back-link" href="index.html">← Volver a la plataforma</a>
+    <h1>Aviso de Privacidad</h1>
+    <p class="firma"><span class="firma-brand">by kellerEToro ▲ | •K e l £ ǝ r•</span><span class="firma-site">— kelleretoro.com</span></p>
+    <p class="fecha">Última actualización: 23 de noviembre de 2026</p>
+
+    <h2>Quién es el responsable</h2>
+    <p>El responsable de este sitio es el periodista, Oscar Rojas Ortiz, CEO &amp; Founder, del proyecto <strong>kellerEToro</strong>, publicado en <a href="https://kelleretoro.com">www.kelleretoro.com</a>.</p>
+    <p>Este aviso explica, en palabras claras:</p>
+    <ul>
+      <li>qué datos se tratan cuando visitas el sitio,</li>
+      <li>qué cookies se usan y para qué,</li>
+      <li>cómo funciona la publicidad de Google AdSense,</li>
+      <li>y cómo puedes desactivar los anuncios personalizados.</li>
+    </ul>
+
+    <h2>Qué datos se tratan en este sitio</h2>
+    <p>Este sitio es una página informativa. No tiene registro de usuarios, no tiene tienda y no pide datos personales en formularios propios.</p>
+    <p>Solo se tratan datos en estos casos:</p>
+    <ul>
+      <li><strong>Si tú decides contactar:</strong> el sitio tiene enlaces de contacto, como WhatsApp, Instagram y Facebook. Si escribes por alguno de esos medios, se tratará únicamente la información que tú mismo compartas en ese mensaje, para responderte.</li>
+      <li><strong>Por la publicidad y el funcionamiento técnico del sitio:</strong> como se explica en las dos secciones siguientes, Google y otros proveedores de publicidad pueden usar cookies cuando visitas el sitio.</li>
+    </ul>
+    <p>No se venden datos personales.</p>
+
+    <h2>Qué cookies usa este sitio</h2>
+    <p>Una cookie es un archivo pequeño que un sitio web guarda en tu navegador.</p>
+    <p>Las cookies que pueden aparecer al visitar kelleretoro.com son principalmente de terceros, por la publicidad de Google AdSense. Sirven para:</p>
+    <ul>
+      <li>mostrar anuncios,</li>
+      <li>evitar que veas el mismo anuncio demasiadas veces,</li>
+      <li>medir si un anuncio funcionó,</li>
+      <li>y, si así lo permite tu configuración, mostrarte anuncios personalizados según tus intereses.</li>
+    </ul>
+    <p>Puedes ver, bloquear o borrar las cookies desde la configuración de tu navegador, normalmente en la sección de privacidad. Si bloqueas las cookies de terceros, el sitio sigue funcionando; lo que cambia es la publicidad que ves.</p>
+
+    <h2>Publicidad: Google AdSense</h2>
+    <p>Este sitio muestra anuncios a través de Google AdSense, un servicio de publicidad de Google.</p>
+    <p>Esto es lo que exige Google que se informe, y así ocurre en este sitio:</p>
+    <ul>
+      <li>Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en las visitas que una persona ha hecho a este sitio web o a otros sitios web.</li>
+      <li>El uso de cookies de publicidad permite a Google y a sus socios mostrar anuncios basados en las visitas que una persona ha hecho a este sitio y/o a otros sitios de Internet.</li>
+      <li>Otros proveedores externos o redes publicitarias también pueden usar cookies para mostrar anuncios en este sitio.</li>
+    </ul>
+    <p>Google explica cómo usa los datos de los sitios que utilizan sus servicios en esta página: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></p>
+
+    <h2>Cómo desactivar los anuncios personalizados</h2>
+    <p>Desactivar los anuncios personalizados no elimina la publicidad. Seguirás viendo anuncios, pero ya no estarán basados en tus intereses ni en tus visitas anteriores.</p>
+    <p>Tienes dos opciones:</p>
+    <ul>
+      <li><strong>Anuncios de Google:</strong> entra a la Configuración de anuncios de Google, en <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">https://www.google.com/settings/ads</a>, y desactiva la personalización de anuncios.</li>
+      <li><strong>Anuncios de otros proveedores:</strong> visita <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">www.aboutads.info/choices</a> y desactiva ahí el uso de cookies para publicidad personalizada de los proveedores que lo permiten.</li>
+    </ul>
+    <p>También puedes bloquear o borrar las cookies directamente desde la configuración de privacidad de tu navegador.</p>
+
+    <h2>Enlaces a otros sitios</h2>
+    <p>Este sitio enlaza a servicios de terceros, entre ellos:</p>
+    <ul>
+      <li>el blog, en blog.kelleretoro.com,</li>
+      <li>Instagram, en @kelleretoro,</li>
+      <li>Facebook, en facebook.com/kelleretoroph,</li>
+      <li>y WhatsApp, como medio de contacto.</li>
+    </ul>
+    <p>Cuando entras a alguno de esos servicios, ya estás en su plataforma y aplica su propio aviso de privacidad, no este.</p>
+
+    <h2>Tus derechos y el contacto para temas de privacidad</h2>
+    <p>Si compartiste datos al contactar por alguno de los medios del sitio, puedes pedir su acceso, rectificación, cancelación u oposición, así como resolver cualquier duda sobre este aviso, escribiendo a:</p>
+    <p class="correo"><a href="mailto:rojort.os@kelleretoro.com">rojort.os@kelleretoro.com</a></p>
+
+    <h2>Cambios a este aviso</h2>
+    <p>Si cambia la forma en que este sitio usa datos, cookies o publicidad, este aviso y su fecha, ubicada en la parte superior, se actualizarán en esta misma página.</p>
+
+    <a class="back-link" href="index.html">← Volver a la plataforma</a>
+  </article>
+</body>
+</html>

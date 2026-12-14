@@ -53,7 +53,7 @@
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{
     /* Tema oscuro fijo, como el sitio en vivo de •K e l £ ǝ r•:
@@ -390,7 +390,7 @@
      galería (var(--radius)), misma lógica en todo (pedido de
      Oscar, 2026-12-05). */
   .blog-frame{
-    display:block; width:100%; height:460px;
+    display:block; width:100%; height:auto;
     border:3px solid #283431; background:#000;
     border-radius:var(--radius); overflow:hidden;
   }
@@ -467,7 +467,7 @@
   .lb-close{position:absolute; top:14px; right:14px}
 
   @media (max-width:720px){
-    .blog-frame{height:300px}
+    .blog-frame{height:auto}
     .social-btn{width:88px; height:88px; min-height:88px}
     .social-btn svg{width:48px; height:48px}
     .social-circles{gap:26px}
@@ -693,7 +693,7 @@
     <div class="sec-head">
       <h2>•Kel£ǝr• por México</h2>
     </div>
-    <div class="blog-frame" data-ks-niche style="overflow-y:auto;background:#0a1219"></div>
+    <div class="blog-frame ks-scope" data-ks-niche style="background:#0a1219"></div>
   </section>
 
   <section id="contacto">

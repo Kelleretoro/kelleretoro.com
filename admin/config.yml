@@ -24,8 +24,44 @@ collections:
               - { label: "Etiquetas", name: "etiquetas", widget: "list", required: false }
               - { label: "Vistas base de Blogger (solo ordena, no se ve)", name: "vistas_base", widget: "number", value_type: "int", default: 0 }
               - { label: "Foto de portada", name: "portada", widget: "image" }
-              - { label: "Sumario", name: "sumario", widget: "text" }
-              - { label: "Cuerpo (párrafos separados por renglón en blanco)", name: "cuerpo", widget: "text" }
+              - { label: "Texto alternativo de la portada", name: "portada_alt", widget: "string", required: false }
+              - { label: "Sumario del índice", name: "sumario", widget: "text" }
+              - { label: "Sumario interior (charola tras la primera foto)", name: "sumario_interior", widget: "text", required: false }
+              - label: "Bloques del interior (en orden)"
+                name: "bloques"
+                widget: "list"
+                required: false
+                types:
+                  - label: "Párrafo"
+                    name: "parrafo"
+                    widget: "object"
+                    fields:
+                      - { label: "Texto", name: "texto", widget: "text" }
+                  - label: "Foto"
+                    name: "foto"
+                    widget: "object"
+                    fields:
+                      - { label: "Foto", name: "foto", widget: "image" }
+                      - { label: "Texto alternativo (alt)", name: "alt", widget: "string", required: false }
+                      - { label: "Pie de foto", name: "pie", widget: "string", required: false }
+                  - label: "Párrafo con negritas o enlaces"
+                    name: "rico"
+                    widget: "object"
+                    fields:
+                      - label: "Segmentos (en orden)"
+                        name: "segmentos"
+                        widget: "list"
+                        fields:
+                          - { label: "Texto", name: "texto", widget: "string" }
+                          - { label: "Negrita resaltada", name: "negrita", widget: "boolean", required: false, default: false }
+                          - { label: "Enlace (URL, si este segmento es enlace)", name: "enlace", widget: "string", required: false }
+                  - label: "Enlace suelto"
+                    name: "enlace"
+                    widget: "object"
+                    fields:
+                      - { label: "Texto antes del enlace", name: "texto", widget: "string" }
+                      - { label: "URL", name: "url", widget: "string" }
+              - { label: "Cuerpo de respaldo (solo si no hay bloques)", name: "cuerpo", widget: "text", required: false }
   - name: "sitio"
     label: "Páginas del sitio"
     files:

@@ -4,6 +4,32 @@
 [functions]
   directory = "netlify/functions"
 
+# Entradas y vistas del blog con dirección propia: la vista es blog/index.html
+[[redirects]]
+  from = "/blog/pagina/:numero"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/etiqueta/:etiqueta"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/etiquetas"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/:slug"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacidad"
+  to = "/privacidad.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

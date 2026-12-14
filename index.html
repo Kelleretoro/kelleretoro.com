@@ -85,7 +85,7 @@
     --nav-h:62px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; overflow-x:clip; scrollbar-gutter:stable; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  html{scroll-behavior:smooth; overflow-x:clip; max-width:100%; scrollbar-gutter:stable; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; text-size-adjust:100%}
   /* Centro fijo de la principal (Oscar, 2026-12-14): cada elemento
      anclado a la misma columna centrada, sin desborde horizontal
      que haga bailar el scroll. Solo anclaje: diseño intacto. */
@@ -94,7 +94,7 @@
     *{transition:none !important; animation:none !important}
   }
   body{
-    margin:0; width:100%; overflow-x:clip;
+    margin:0; width:100%; max-width:100%; overflow-x:clip; position:relative;
     background:var(--bg);
     color:var(--ink);
     font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -132,7 +132,7 @@
      chico arriba a la izquierda. Al bajar, la barra se queda fija hasta
      arriba, gana el fondo azul noche y todo el contenido pasa por debajo. */
   .site-nav{
-    position:sticky; top:0; z-index:40;
+    position:sticky; top:0; z-index:40; width:100%; max-width:100%; overflow-x:clip;
     margin-bottom:calc(-1 * var(--nav-h));
     background:transparent;
     border-bottom:1px solid transparent;
@@ -146,7 +146,7 @@
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:.02em; min-height:44px; flex:none}
   .brand img{width:96px; height:auto; object-fit:contain; filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
   .brand small{display:block; font-weight:500; color:var(--muted); font-size:.78rem; letter-spacing:.02em; line-height:1.2}
-  .site-nav nav{margin-left:auto; display:flex; gap:2px; flex-wrap:nowrap}
+  .site-nav nav{margin-left:auto; display:flex; gap:2px; flex-wrap:nowrap; min-width:0}
   .site-nav nav a{
     color:var(--ink-2); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap;
     padding:10px 12px; min-height:44px; display:inline-flex; align-items:center; border-radius:999px;
@@ -483,17 +483,22 @@
     .social-circles{gap:26px}
     .hero{padding:96px 18px 64px; min-height:calc(100svh + 64px)}
     /* Barra delgada como la del original en el celular: solo el logo chico y los enlaces cortos */
-    .brand img{width:76px}
+    /* Anclaje móvil (Oscar, video 2026-12-14): la barra completa
+       —logo más los cuatro enlaces— cabe en el ancho real del
+       teléfono sin empujar la página de lado. Solo escala de
+       barra: diseño, textos y orden intactos. */
+    .brand img{width:clamp(56px, 18vw, 76px)}
     .brand small{display:none}
-    .site-nav .wrap{gap:8px; padding:0 14px}
-    .site-nav nav a{padding:10px 7px; font-size:.86rem}
+    .site-nav .wrap{gap:6px; padding:0 12px; min-width:0}
+    .site-nav nav{gap:0}
+    .site-nav nav a{padding:10px 3px; font-size:clamp(.68rem, 3vw, .86rem)}
     .dots{margin:0}
     .slide-count{margin-left:auto}
     section{padding:48px 0 4px}
   }
   @media (max-width:380px){
-    .brand img{width:64px}
-    .site-nav nav a{padding:10px 5px; font-size:.8rem}
+    .brand img{width:clamp(50px, 17vw, 64px)}
+    .site-nav nav a{padding:10px 2px; font-size:clamp(.64rem, 3vw, .8rem)}
   }
 
   /* ---------- MUESTRA (por aprobar, NO es cambio final) ----------

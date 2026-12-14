@@ -25,7 +25,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   }
 
   function esc(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   /* Calibración de los titulares (misma técnica que la cabeza de la
@@ -1872,8 +1872,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return post;
   }
   function arrancar() {
-    var pBlog = fetch("/content/blog.json").then(function (r) { return r.json(); });
-    var pSite = fetch("/content/site.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
+    var pBlog = fetch("/content/blog.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
+    var pSite = fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
     var pViews = fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).catch(function () { return {}; });
     Promise.all([pBlog, pSite, pViews]).then(function (res) {
       POSTS = (res[0].entradas || []).map(adaptarEntrada);

@@ -34,3 +34,15 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+
+# Sin caché vieja del blog ni de su contenido (CMS): revalidar siempre,
+# para que una vista previa no muestre la versión anterior de las entradas.
+[[headers]]
+  for = "/blog/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -53,6 +53,7 @@
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="/blog/blog.css?v=20261214-2" />
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{
@@ -84,13 +85,16 @@
     --nav-h:62px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; overflow-x:clip; scrollbar-gutter:stable; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  /* Centro fijo de la principal (Oscar, 2026-12-14): cada elemento
+     anclado a la misma columna centrada, sin desborde horizontal
+     que haga bailar el scroll. Solo anclaje: diseño intacto. */
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *{transition:none !important; animation:none !important}
   }
   body{
-    margin:0;
+    margin:0; width:100%; overflow-x:clip;
     background:var(--bg);
     color:var(--ink);
     font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -136,7 +140,7 @@
        poco, como en el original (ver el script al final de la página) */
   }
   .site-nav .wrap{
-    max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px); height:var(--nav-h);
+    width:100%; max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px); height:var(--nav-h);
     display:flex; align-items:center; gap:14px; flex-wrap:nowrap;
   }
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:.02em; min-height:44px; flex:none}
@@ -222,7 +226,7 @@
      llega casi a las orillas de la pantalla en vez de quedarse en una
      columna angosta al centro con franjas vacías a los lados. En tablet
      y celular el relleno lateral se reduce solo, con el clamp */
-  main{max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px)}
+  main{width:100%; max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px)}
   section{padding:64px 0 8px}
   /* Títulos de sección: como en el sitio original, en turquesa,
      con la letra ancha (Lexend Mega) y centrados */
@@ -252,7 +256,7 @@
     background:transparent;
   }
   .about-media{
-    position:relative; width:min(540px, 100vw); margin:0 auto; aspect-ratio:11/10;
+    position:relative; width:min(540px, 100%); margin:0 auto; aspect-ratio:11/10;
   }
   .about-media img{
     display:block; width:100%; height:100%;
@@ -326,7 +330,7 @@
      color (#283431) y mismo grosor (3px), alrededor de cada foto
      de la galería (pedido de Oscar, 2026-12-05). */
   .ph{
-    display:block; width:100%; padding:0; border:3px solid #283431; background:none; cursor:zoom-in;
+    display:block; width:100%; aspect-ratio:16/9; padding:0; border:3px solid #283431; background:none; cursor:zoom-in;
     border-radius:var(--radius); overflow:hidden; position:relative; text-align:left;
   }
   .ph img{display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/9; background:var(--bg-soft)}
@@ -342,6 +346,8 @@
     /* Centrado y abarcando todo el ancho de la foto, como una base,
        no cargado hacia la izquierda */
     text-align:center; width:100%;
+    /* Alto reservado: el pie no empuja lo de abajo al cambiar de foto */
+    min-height:calc(1.65em * 2);
   }
   /* Controles del carrusel: como en el original, solo dos triangulitos
      discretos y semitransparentes sobre los bordes de la propia foto,
@@ -390,7 +396,10 @@
      galería (var(--radius)), misma lógica en todo (pedido de
      Oscar, 2026-12-05). */
   .blog-frame{
-    display:block; width:100%; height:auto;
+    display:block; width:100%; height:auto; margin:0 auto;
+    /* Alto reservado del nicho (foto principal 1600/1067 más su
+       encabezado y sumario): al montarse no empuja la página */
+    min-height:min(calc(66.7vw + 90px), 1160px);
     border:3px solid #283431; background:#000;
     border-radius:var(--radius); overflow:hidden;
   }
@@ -407,7 +416,7 @@
      la luna (pedido de Oscar, 2026-12-05). Puntas redondeadas con
      el mismo radio del carrusel de la galería (var(--radius)),
      misma lógica en todo (pedido de Oscar, 2026-12-05). */
-  .contact-photo{display:block; width:100%; height:auto; background:#000; border:3px solid #283431; border-radius:var(--radius)}
+  .contact-photo{display:block; width:100%; height:auto; aspect-ratio:1280/677; margin:0 auto; background:#000; border:3px solid #283431; border-radius:var(--radius)}
   .wa-btn{
     display:inline-flex; align-items:center; gap:9px;
     min-height:44px; margin-top:22px; padding:9px 18px;
@@ -467,7 +476,8 @@
   .lb-close{position:absolute; top:14px; right:14px}
 
   @media (max-width:720px){
-    .blog-frame{height:auto}
+    .blog-frame{height:auto; min-height:calc(66.7vw + 115px)}
+    .slideshow figcaption{min-height:calc(1.65em * 3)}
     .social-btn{width:88px; height:88px; min-height:88px}
     .social-btn svg{width:48px; height:48px}
     .social-circles{gap:26px}
@@ -822,6 +832,11 @@
   slideBtn.addEventListener('click', function(){ openLb(slide, slideBtn); });
   renderSlide(0);
   startAuto();
+  if (window.IntersectionObserver){
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) startAuto(); else stopAuto();
+    }, { threshold: 0.15 }).observe(showBox);
+  }
   document.getElementById('lbClose').addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', function(){ show(current - 1); });
   document.getElementById('lbNext').addEventListener('click', function(){ show(current + 1); });
@@ -897,18 +912,22 @@
     var bgBlobs = bgFx.querySelectorAll('i');
     var bgDepths = [26, -44, 16];
     var bgTX = 0, bgTY = 0, bgCX = 0, bgCY = 0;
-    window.addEventListener('pointermove', function(e){
-      bgTX = e.clientX / window.innerWidth - .5;
-      bgTY = e.clientY / window.innerHeight - .5;
-    }, { passive: true });
-    (function bgLoop(){
+    var bgRunning = false;
+    function bgLoop(){
       bgCX += (bgTX - bgCX) * .045;
       bgCY += (bgTY - bgCY) * .045;
       for (var b = 0; b < bgBlobs.length; b++){
         bgBlobs[b].style.transform = 'translate3d(' + (bgCX * bgDepths[b]).toFixed(1) + 'px,' + (bgCY * bgDepths[b]).toFixed(1) + 'px,0)';
       }
-      window.requestAnimationFrame(bgLoop);
-    })();
+      if (Math.abs(bgTX - bgCX) > .0005 || Math.abs(bgTY - bgCY) > .0005){
+        window.requestAnimationFrame(bgLoop);
+      } else { bgRunning = false; }
+    }
+    window.addEventListener('pointermove', function(e){
+      bgTX = e.clientX / window.innerWidth - .5;
+      bgTY = e.clientY / window.innerHeight - .5;
+      if (!bgRunning){ bgRunning = true; window.requestAnimationFrame(bgLoop); }
+    }, { passive: true });
   }
 
   /* Resaltar sección visible: se marca por posición, no por
@@ -962,7 +981,6 @@
   updateNav();
 })();
 </script>
-<link rel="stylesheet" href="/blog/blog.css?v=20261214-2">
 <script src="/blog/blog.js?v=20261214-2"></script>
 <script>
 fetch("/content/site.json").then(function(r){return r.json();}).then(function(s){

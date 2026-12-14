@@ -39,6 +39,26 @@ body::before {
   75% { opacity: 1; transform: scale(0.8) rotate(270deg); }
 }
 
+/* Capa de destellos adicional: el div existía en el HTML original
+   pero su CSS se perdió en la migración; se restaura con los mismos
+   colores y la misma animación sparkle del fondo, desfasada. */
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, rgba(141, 255, 233, 0.6), transparent),
+    radial-gradient(2px 2px at 35% 55%, rgba(75, 251, 214, 0.5), transparent),
+    radial-gradient(2px 2px at 55% 15%, rgba(1, 248, 254, 0.5), transparent),
+    radial-gradient(2px 2px at 75% 65%, rgba(141, 255, 233, 0.4), transparent),
+    radial-gradient(2px 2px at 85% 25%, rgba(75, 251, 214, 0.5), transparent),
+    radial-gradient(2px 2px at 25% 90%, rgba(1, 248, 254, 0.4), transparent);
+  animation: sparkle 6s ease-in-out infinite reverse;
+  animation-delay: -3s;
+  will-change: opacity, transform;
+}
+
 /* Animaciones para móvil */
 @keyframes fadeInOut {
   0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
@@ -95,6 +115,12 @@ body::before {
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
 }
+
+/* Color del cursor por sección: el JS aplica estas clases pero su CSS
+   se perdió en la migración; se restaura con la paleta del propio LENSMAN. */
+.cursor.cursor-section-1 { background: #01f8fe; box-shadow: 0 0 8px #01f8fe; }
+.cursor.cursor-section-2 { background: #4bfbd6; box-shadow: 0 0 8px #4bfbd6; }
+.cursor.cursor-section-3 { background: #8dffe9; box-shadow: 0 0 8px #8dffe9; }
 
 @keyframes glow {
   0%, 100% { text-shadow: 0 0 5px rgba(75, 251, 214, 0.8); }

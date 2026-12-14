@@ -61,3 +61,8 @@
   for = "/blog/"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/lensman.html"
+  [headers.values]
+    Cache-Control = "no-cache"

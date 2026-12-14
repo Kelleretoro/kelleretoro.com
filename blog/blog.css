@@ -4,12 +4,28 @@ a{color:var(--teal)}img{max-width:100%}
 .ks{max-width:1040px;margin:0 auto;padding:0 20px 64px}
 .ks-head{display:flex;align-items:center;gap:16px;padding:18px 0}
 .ks-title{font-family:"Lexend Mega",Archivo,sans-serif;font-size:24px;color:#fff;text-decoration:none;margin:0 auto}
-.ks-niche .ks-title{margin:0 auto 0 0}
-.ks-burger{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;min-height:44px}
-.ks-niche .ks-burger{font-size:30px}
-@media(min-width:641px){.ks-niche .ks-burger{font-size:38px}}
-.ks-menu{display:none;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);margin-bottom:20px}
-.ks-menu.open{display:block}.ks-menu a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+.ks-niche{position:relative}.ks-niche .ks-title{margin:0 auto 0 0}
+.ks-burger{margin-left:auto;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:8px;color:#fff;cursor:pointer;padding:0}
+.ks-burger:hover{color:var(--teal)}.ks-burger svg{width:26px;height:26px;display:block}
+.ks-niche .ks-burger svg{width:30px;height:30px}
+@media(min-width:641px){.ks-niche .ks-burger svg{width:38px;height:38px}}
+.ks-menu{display:none;position:fixed;top:0;right:0;z-index:50;width:min(340px,88vw);height:100dvh;background:#05090d;border-left:1px solid var(--line);overflow-y:auto;padding:18px 28px 36px}
+.ks-niche .ks-menu{position:absolute;width:min(340px,88%);height:100%}
+.ks-menu.open{display:block}
+.ks-menu-top{display:flex;justify-content:flex-end}
+.ks-menu-close{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer;padding:0;border-radius:8px}
+.ks-menu-close:hover{color:var(--teal)}.ks-menu-close svg{width:26px;height:26px;display:block}
+.ks-menu-logo{text-align:center;margin-top:10px}
+.ks-menu-logo span{display:block;width:200px;max-width:100%;margin:0 auto;overflow:hidden}
+.ks-menu-logo img{width:125%;max-width:none;height:auto;display:block}
+.ks-menu-section{border-top:1px solid var(--line);padding:20px 0 10px;margin-top:18px}
+.ks-tags-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:32px;font-family:"Lexend Mega",Archivo,sans-serif;font-size:16px;font-weight:700;color:var(--teal);background:none;border:0;cursor:pointer;padding:0;margin:0 0 10px;text-align:left}
+.ks-tags-toggle svg{width:20px;height:20px;flex:none;transition:transform .25s ease}
+.ks-tags-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ks-menu [data-ks-tags][hidden]{display:none}
+.ks-menu [data-ks-tags] a,.ks-menu a.ks-connect{display:flex;align-items:center;width:100%;min-height:44px;padding:6px 2px;font-size:16.5px;color:var(--teal);text-decoration:none;text-align:left}
+.ks-menu [data-ks-tags] a:hover,.ks-menu a.ks-connect:hover{text-decoration:underline}
+.ks-connect-title{font-family:"Lexend Mega",Archivo,sans-serif;font-size:13px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--teal);margin:0 0 10px}
 .ks-principal{border:3px solid var(--line);border-radius:14px;overflow:hidden}
 .ks-principal .foto{position:relative}.ks-principal .foto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .ks-principal h2{position:absolute;left:16px;right:16px;top:16px;margin:0;background:rgba(45,212,191,.88);color:#000;padding:14px 18px;border-radius:10px;font-family:"Lexend Mega",Archivo,sans-serif;font-size:22px;text-wrap:balance}

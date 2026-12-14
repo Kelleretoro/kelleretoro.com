@@ -20,16 +20,26 @@ function shareHTML(e,url){var u=encodeURIComponent(url),t=encodeURIComponent(e.t
 function tuboHTML(){if(!state.tubo)return"";var t=esc(state.tubo)+" • ";
  return '<div class="tubo" aria-hidden="true"><div class="tubo-texto">'+t.repeat(4)+'</div><div class="tubo-gusano"></div></div>';}
 function headHTML(niche){return '<div class="ks-head"><a class="ks-title" href="'+(niche?"#":"/blog/")+'" '+(niche?'data-ks-home="1"':"")+">Keller's Shots</a>"+
- '<button class="ks-burger" aria-label="Menú del blog" data-ks-menu="1">☰</button></div>'+
- '<nav class="ks-menu"><a href="/"><img src="/logo-keller.png" alt="KELLER" style="width:96px"></a>'+
- '<strong>Etiquetas</strong><span data-ks-tags></span>'+
- '<p><strong>Conéctate con •K e l £ ǝ r•</strong></p></nav>';}
+ '<button class="ks-burger" aria-label="Abrir menú del blog" aria-haspopup="true" aria-expanded="false" data-ks-menu="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>'+
+ '<nav class="ks-menu" aria-label="Menú del blog"><div class="ks-menu-top"><button class="ks-menu-close" aria-label="Cerrar menú del blog" data-ks-menu-close="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></button></div>'+
+ '<div class="ks-menu-logo"><span><img src="/logo-keller.png" alt="Letrero KELLER" width="1280" height="660"></span></div>'+
+ '<section class="ks-menu-section" aria-label="Etiquetas"><button class="ks-tags-toggle" aria-expanded="false" data-ks-tags-toggle="1"><span>Etiquetas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>'+
+ '<span data-ks-tags hidden></span></section>'+
+ '<section class="ks-menu-section" aria-label="Conéctate con •K e l £ ǝ r•"><h2 class="ks-connect-title">Conéctate con •K e l £ ǝ r•</h2>'+
+ '<a class="ks-connect" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener noreferrer">Instagram</a>'+
+ '<a class="ks-connect" href="https://www.facebook.com/kelleretoroph" target="_blank" rel="noopener noreferrer">Facebook</a>'+
+ '<a class="ks-connect" href="https://kelleretoro.com/" target="_blank" rel="noopener noreferrer">•K e l £ ǝ r• Site</a></section></nav>';}
 function menuTags(root,link){var tags=[];state.entradas.forEach(function(e){(e.etiquetas||[]).forEach(function(t){if(tags.indexOf(t)<0)tags.push(t);});});
  var box=root.querySelector("[data-ks-tags]");if(box)box.innerHTML=tags.map(function(t){return '<a href="'+link(t)+'">'+esc(t)+"</a>";}).join("")+
  '<a href="'+link("__todas")+'">Ver todas las etiquetas</a>';}
 function bindCommon(root,scroller){
  var menu=root.querySelector(".ks-menu");
- root.querySelector("[data-ks-menu]").addEventListener("click",function(){menu.classList.toggle("open");});
+ var burger=root.querySelector("[data-ks-menu]");
+ burger.addEventListener("click",function(){var open=menu.classList.toggle("open");burger.setAttribute("aria-expanded",open?"true":"false");});
+ var close=root.querySelector("[data-ks-menu-close]");
+ if(close)close.addEventListener("click",function(){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");});
+ var tt=root.querySelector("[data-ks-tags-toggle]");
+ if(tt)tt.addEventListener("click",function(){var list=root.querySelector("[data-ks-tags]");var open=list.hidden;list.hidden=!open;tt.setAttribute("aria-expanded",open?"true":"false");});
  root.querySelectorAll("[data-copy]").forEach(function(a){a.addEventListener("click",function(ev){ev.preventDefault();
    if(navigator.clipboard)navigator.clipboard.writeText(a.getAttribute("data-copy"));a.textContent="Vínculo copiado";});});
  var arrow=root.querySelector(".ks-arrow");

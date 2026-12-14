@@ -259,6 +259,7 @@
     object-fit:contain; object-position:center;
     background:transparent;
     border:0;
+    transform:translate(var(--coin-x, 0%), var(--coin-y, 0%)) scale(var(--coin-scale, 1));
   }
   /* Aro circular POR FUERA del círculo de cada foto: --rcx/--rcy son
      el centro del círculo y --rd su diámetro (con aire), calculados
@@ -616,8 +617,8 @@
     <div class="about-grid">
     <div class="about-block">
       <div class="about-media">
-        <img src="deidad-tequila.png" width="706" height="644" alt="Deidad en Tequila, Jalisco, fotografía de •K e l £ ǝ r•" loading="lazy" />
-        <span class="about-ring" style="--rcx:51.6%; --rcy:48.4%; --rd:88.5%" aria-hidden="true"></span>
+        <img src="deidad-tequila.png" width="706" height="644" style="--coin-scale:1.054; --coin-x:-1.69%; --coin-y:1.69%" alt="Deidad en Tequila, Jalisco, fotografía de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50%; --rcy:50%; --rd:93.1%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-mision" aria-label="Mostrar el texto de Misión">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -631,8 +632,8 @@
     </div>
     <div class="about-block">
       <div class="about-media">
-        <img src="juego-pelota-teotihuacan.png" width="906" height="809" alt="Juego de pelota en Teotihuacán, México, fotografía de •K e l £ ǝ r•" loading="lazy" />
-        <span class="about-ring" style="--rcx:49.7%; --rcy:49.9%; --rd:91.6%" aria-hidden="true"></span>
+        <img src="historia-moneda-transparente.png" width="2367" height="2367" alt="Juego de pelota en Teotihuacán, México, fotografía de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50%; --rcy:50%; --rd:93.1%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-historia" aria-label="Mostrar el texto de Historia">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -646,8 +647,8 @@
     </div>
     <div class="about-block">
       <div class="about-media">
-        <img src="cabeza-keller.png" width="841" height="803" alt="Cabeza de alienígena turquesa con el nombre KELLER en verde lima, arte de •K e l £ ǝ r•" loading="lazy" />
-        <span class="about-ring" style="--rcx:50.3%; --rcy:50.9%; --rd:91.6%" aria-hidden="true"></span>
+        <img src="cabeza-keller.png" width="841" height="803" style="--coin-scale:1.014; --coin-x:-0.30%; --coin-y:-0.91%" alt="Cabeza de alienígena turquesa con el nombre KELLER en verde lima, arte de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50%; --rcy:50%; --rd:93.1%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-enfoque" aria-label="Mostrar el texto de Enfoque">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>

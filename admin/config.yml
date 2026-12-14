@@ -1,0 +1,16 @@
+backend:
+  name: github
+  repo: Kelleretoro/kelleretoro.com
+  branch: despliegue-blog-cms
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+locale: "es"
+collections:
+  - name: "prueba"
+    label: "Prueba de acceso"
+    files:
+      - name: "prueba"
+        label: "Prueba"
+        file: "admin/prueba.json"
+        fields:
+          - { label: "Texto de prueba", name: "texto", widget: "string", required: false }

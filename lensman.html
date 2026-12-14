@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>by kellerEToro ▲ | •K e l £ ǝ r• Branding Report — LENSMAN</title><link rel="icon" href="favicon.ico" type="image/x-icon" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>by kellerEToro ▲ | •K e l £ ǝ r• Branding Report — LENSMAN</title><link rel="icon" href="favicon.ico" type="image/x-icon" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;500;700&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" /><link rel="stylesheet" href="/blog/blog.css?v=20261214-2" /><style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 
 body {
-  background: linear-gradient(135deg, #283431 0%, #2a302b 100%);
+  background: #0a1219; /* fondo de la pantalla del blog */
   color: white;
   font-family: 'JetBrains Mono', 'Courier New', monospace;
-  padding: 20px 20px 70px 20px;
+  padding: 0 0 70px 0;
   margin: 0;
   line-height: 1.8;
   min-height: 100vh;
@@ -372,9 +372,35 @@ body::before {
 .speed-slider {
   width: 60px;
 }
+
+/* Pantalla del blog como contenedor de LENSMAN (prueba aprobada por Oscar):
+   misma barra, fondo y centro fijo del blog; adentro LENSMAN fiel,
+   sin tocar colores de tipografía, distribución, efectos, controles ni audio. */
+.lensman-wrap{max-width:1080px;margin:0 auto;padding:28px 20px 0;position:relative;z-index:2;}
+.lensman-toolbar{min-height:58px;}
 </style></head><body><!-- Capa de destellos adicional -->
 <div class="sparkle-layer"></div>
 
+<div class="ks-scope ks-blog">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" aria-label="by kellerEToro ▲ | •K e l £ ǝ r• — página principal">
+      <img class="brand-logo" src="/logo-keller.png" width="1280" height="660" alt="Logo KELLER, cabeza de alienígena turquesa con el nombre KELLER en verde lima, de by kellerEToro ▲ | Keller's Shots" />
+      <span><small>by kellerEToro <span class="tri">▲</span> | Keller's Shots</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="/#acerca">Acerca de</a>
+      <a href="/#galeria">Galería</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#contacto">Comunícate</a>
+    </nav>
+  </div>
+</header>
+<div class="blog-toolbar lensman-toolbar">
+  <h1 class="blog-basic-title">LENSMAN</h1>
+</div>
+</div>
+<main class="lensman-wrap">
 <div class="terminal">
     <div class="terminal-header">▲ by kellerEToro</div>
     <div class="terminal-header">•K e l £ ǝ r• | Branding Report</div>
@@ -386,6 +412,8 @@ body::before {
         <a href="https://www.kelleretoro.com/" target="_blank" class="site-button">🌐 Visita www.kellerEToro.com</a>
     </div>
 </div>
+
+</main>
 
 <!-- Botón de controles -->
 <button class="controls-toggle" onclick="toggleControls()" id="controlsToggle">

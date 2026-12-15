@@ -378,6 +378,7 @@
      (fuente, interlineado, borde y apariencia del sistema) para que
      se vea exactamente como el óvalo de siempre. */
   .ks-scope button.chip {
+    min-height: 0;
     font-family: inherit;
     line-height: inherit;
     border: 0;
@@ -2207,6 +2208,7 @@
   .ks-scope .mounted-top-btn, .ks-scope .blog-top-btn {
     width: 34px;
     height: 34px;
+    min-height: 34px;
     margin: 0;
     padding: 0;
     display: inline-flex;

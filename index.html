@@ -665,6 +665,7 @@
    Instagram; sin token en Netlify muestra su estado, sin datos
    inventados. Solo esta sección. */
 main section#instagram{width:100%;max-width:none;margin-left:0;margin-right:0}
+main section#instagram .sec-head h2{color:#fff}
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;width:100%;max-width:none;margin:0;aspect-ratio:16/9}
 .ig-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;min-height:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--teal);text-decoration:none;overflow:hidden}
 .ig-tile svg{width:34px;height:34px}
@@ -673,15 +674,9 @@ main section#instagram{width:100%;max-width:none;margin-left:0;margin-right:0}
 .ig-estado{color:var(--muted);text-align:center;margin:18px auto 0;font-size:1rem;max-width:640px}
 .ig-estado a{color:var(--teal)}
 
-/* Selector temporal de vistas de «Lo último» (Oscar, 2026-12-15): solo para que elija; se quita al decidir. */
-.ig-vistas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
-.ig-vistas button{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);padding:7px 16px;font:inherit;font-size:.85rem;cursor:pointer;min-height:0}
-.ig-vistas button[aria-pressed="true"]{color:#06222a;background:var(--teal);border-color:var(--teal)}
-.ig-grid[data-vista="fila"]{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.ig-grid[data-vista="fila"] .ig-tile{flex:0 0 42%;height:100%;scroll-snap-align:start}
+/* Vista elegida por Oscar: grande con chicas, como collage. */
 .ig-grid[data-vista="grande"]{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
 .ig-grid[data-vista="grande"] .ig-tile:first-child{grid-column:span 2;grid-row:span 2}
-@media (max-width:640px){.ig-grid[data-vista="fila"] .ig-tile{flex-basis:62%}.ig-vistas button{font-size:.78rem;padding:6px 12px}}
 @media (max-width:640px){.ig-grid{gap:6px}.ig-tile svg{width:26px;height:26px}.ig-tile span{font-size:.72rem}}
 </style>
 </head>
@@ -811,12 +806,7 @@ main section#instagram{width:100%;max-width:none;margin-left:0;margin-right:0}
     <div class="sec-head">
       <h2>Lo último</h2>
     </div>
-    <div class="ig-vistas" role="group" aria-label="Vista de prueba de Lo último">
-      <button type="button" data-ig-vista="cuadricula" aria-pressed="true">Cuadrícula 3×2</button>
-      <button type="button" data-ig-vista="fila" aria-pressed="false">Fila de lado</button>
-      <button type="button" data-ig-vista="grande" aria-pressed="false">Grande con chicas</button>
-    </div>
-    <div class="ig-grid" id="igGrid" data-vista="cuadricula">
+    <div class="ig-grid" id="igGrid" data-vista="grande">
       <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
         <span>@kelleretoro</span>
@@ -1154,9 +1144,5 @@ fetch("/.netlify/functions/instagram").then(function(r){return r.json();}).then(
 }).catch(function(){});
 </script>
 
-<script>
-/* Selector temporal de vistas de «Lo último»: solo cambia la vista. */
-(function(){var g=document.getElementById("igGrid");if(!g)return;document.querySelectorAll("[data-ig-vista]").forEach(function(b){b.addEventListener("click",function(){g.dataset.vista=b.dataset.igVista;document.querySelectorAll("[data-ig-vista]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});});});})();
-</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Portado del modelo aprobado de Keller's Shots (JS íntegro) conectado a content/blog.json (CMS Decap), content/site.json (tubo) y contador de vistas. URLs /blog/<slug>. */
+/* Portado del modelo aprobado de Kellǝr's Shots (JS íntegro) conectado a content/blog.json (CMS Decap), content/site.json (tubo) y contador de vistas. URLs /blog/<slug>. */
 (function(){
 "use strict";
   var POSTS = [];
@@ -290,7 +290,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        las filas, para que al picar la foto, el título o la
        fecha la nota se abra dentro del nicho por el candado de
        siempre, sin salir; los enlaces se conservan intactos
-       (href="#/entrada/…"), para Google, y «- Ir a Keller's
+       (href="#/entrada/…"), para Google, y «- Ir a Kellǝr's
        Shots» sigue hasta el final como única salida. Las
        populares del blog solo y del índice se llaman sin
        inNiche y quedan como siempre, sin el atributo. */
@@ -318,10 +318,10 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      2) La principal (la más reciente, Roman) en grande ocupa
      todo el espacio visible del nicho y las demás entradas, en
      filas, se ven haciendo scroll dentro del nicho, sin
-     paginación, con «LEER MÁS · Ir a Keller´s Shots» partido en
+     paginación, con «LEER MÁS · Ir a Kellǝr´s Shots» partido en
      dos: al picar «LEER MÁS» esa leyenda se va, aparece
      «Entradas más populares» dentro del nicho e
-     «Ir a Keller´s Shots» sale del nicho al blog completo (el
+     «Ir a Kellǝr´s Shots» sale del nicho al blog completo (el
      índice de arriba).
      3) En fila horizontal: las entradas en tira, no en lista vertical.
      Es solo una previa del modelo: la vista del blog no cambia. */
@@ -340,9 +340,9 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      nicho (la copia inNiche de renderPopular, sin la entrada que
      se está viendo, excludeSlug, y con cada popular abriendo su
      nota dentro del nicho por el candado de siempre). Debajo,
-     cargada a la derecha y 2 px menor, «- Ir a Keller´s Shots»
+     cargada a la derecha y 2 px menor, «- Ir a Kellǝr´s Shots»
      en dos colores («- Ir a» en el claro grisáceo azulado de
-     «Entradas con la etiqueta» y «Keller´s Shots» en turquesa)
+     «Entradas con la etiqueta» y «Kellǝr´s Shots» en turquesa)
      conserva su enlace de siempre (href="#/"): es la salida del
      nicho al blog completo, y al aparecer las populares queda
      hasta el final, debajo de ellas, en la misma posición. Las
@@ -358,14 +358,14 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      «LEER MÁS» ya va en general al término del interior,
      acabando los botones de entrada anterior y más reciente
      (buildPostViewHtml), y al picarlo aparecen las populares
-     dentro del nicho, con «- Ir a Keller´s Shots» hasta el
+     dentro del nicho, con «- Ir a Kellǝr´s Shots» hasta el
      final como única salida. En la lista del nicho la leyenda
      partida queda como estaba. */
   function renderMountedMoreHtml(excludeSlug, inInterior) {
     return (
       '<p class="mounted-more">' +
         (inInterior ? '' : '<button type="button" class="read-more mounted-more-btn" data-mounted-more="1" aria-expanded="false" aria-controls="mountedMorePanel" aria-label="LEER MÁS: mostrar Entradas más populares sin salir del nicho">LEER MÁS</button>') +
-        '<a class="read-more mounted-more-go" href="/blog/"><span class="mounted-more-go-pre">- Ir a</span> <span class="mounted-more-go-name">Keller´s Shots</span></a>' +
+        '<a class="read-more mounted-more-go" href="/blog/"><span class="mounted-more-go-pre">- Ir a</span> <span class="mounted-more-go-name">Kellǝr´s Shots</span></a>' +
       '</p>' +
       (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>')
     );
@@ -398,7 +398,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        grande, ocupando todo el espacio visible del recuadro) y lo
        demás se ve haciendo scroll dentro del nicho: las demás
        entradas en filas y la línea partida «LEER MÁS · Ir a
-       Keller´s Shots» quedan dentro de la misma zona de scroll,
+       Kellǝr´s Shots» quedan dentro de la misma zona de scroll,
        debajo de la principal. Sin paginación. La altura de la
        zona la ajusta fitMountedOpt2() al alto exacto de la
        principal. La flecha de regreso va fuera de la zona de
@@ -413,7 +413,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     var opt2 =
       '<div class="mounted-niche">' +
       '<div class="mounted-niche-head">' +
-      "<p class=\"blog-basic-title mounted-basic-title\">Keller's Shots</p>" +
+      "<p class=\"blog-basic-title mounted-basic-title\">Kellǝr's Shots</p>" +
       '<button type="button" class="blog-menu-btn mounted-menu-btn" id="mountedMenuBtn" aria-label="Abrir menú del blog en el nicho" aria-haspopup="true" aria-expanded="false" aria-controls="mountedDrawer">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
       '</button>' +
@@ -483,7 +483,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      interior se pinta dentro del mismo recuadro de scroll, sin
      navegar a la vista del blog solo. De la línea partida, el
      único enlace que sigue saliendo del nicho es «Ir a
-     Keller´s Shots» (href="#/"), que no pasa por aquí; «LEER
+     Kellǝr´s Shots» (href="#/"), que no pasa por aquí; «LEER
      MÁS» hace aparecer «Entradas más populares» dentro del
      nicho. La opción 3 y
      la vista del blog no se tocan. El alto del nicho no cambia: sigue
@@ -503,7 +503,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      picarlo aparecen «Entradas más populares» dentro del nicho,
      con candado para no salir disparados. Debajo del interior van
      la vuelta a la lista del nicho y, hasta el final en la misma
-     posición, «- Ir a Keller´s Shots» como única salida. */
+     posición, «- Ir a Kellǝr´s Shots» como única salida. */
   function renderMountedPostHtml(post) {
     var index = 0;
     for (var i = 0; i < POSTS.length; i++) {
@@ -618,7 +618,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      navegación normal que abre la nota en grande. El enlace del
      título se conserva intacto en el HTML (href="#/entrada/…"),
      así que fuera del nicho —y para Google— el camino a la nota
-     sigue existiendo. De la línea partida, «Ir a Keller´s
+     sigue existiendo. De la línea partida, «Ir a Kellǝr´s
      Shots» (href="#/", dentro de .mounted-more) queda FUERA de
      este candado: sigue siendo la única salida del nicho y no
      se toca; «LEER MÁS» (data-mounted-more) se atiende aquí
@@ -684,7 +684,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      si se está dentro de una entrada abierta en el nicho, se
      regresa a la lista del nicho (la principal arriba), igual
      que con «← Volver». Nada más se mueve: las populares y
-     «- Ir a Keller´s Shots» quedan donde terminaron el viaje. */
+     «- Ir a Kellǝr´s Shots» quedan donde terminaron el viaje. */
   function goMountedTop(scroller) {
     if ((mountedOpt2CurrentSlug || mountedOpt2TagFilter) && mountedOpt2ListHtml) {
       closeMountedPost();
@@ -720,7 +720,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      atiende en captura sobre el propio nicho (bindMountedOpt2Lock)
      y aquí mismo se reconoce: el scroll que sube es el del
      nicho, las populares abren su nota dentro de él por el
-     candado de siempre y «- Ir a Keller´s Shots» queda hasta el final,
+     candado de siempre y «- Ir a Kellǝr´s Shots» queda hasta el final,
      en la misma posición, como única salida. Fuera del nicho
      sube la página, dejando el título bajo la barra del sitio
      (63 px). */
@@ -743,7 +743,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
 
   /* Solo opción 2 montada: al picar «LEER MÁS», esa leyenda se
      va, aparece «Entradas más populares» dentro del mismo nicho
-     y «- Ir a Keller´s Shots» queda hasta el final, debajo de
+     y «- Ir a Kellǝr´s Shots» queda hasta el final, debajo de
      las populares y cargada a la derecha en la misma posición,
      con sus dos colores y su tamaño, saliendo al blog completo.
      Así termina el viaje por el nicho, en móvil y escritorio,
@@ -797,7 +797,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
          leyenda se va y aparecen «Entradas más populares»
          dentro del nicho, sin navegar; cada popular abre su
          nota dentro del nicho por este mismo candado y la
-         única salida sigue siendo «- Ir a Keller´s Shots»
+         única salida sigue siendo «- Ir a Kellǝr´s Shots»
          hasta el final. */
       var postMoreBtn = postMoreBtnFrom(e.target, scroller);
       if (postMoreBtn) {
@@ -808,7 +808,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       }
       /* Solo «LEER MÁS» de la línea partida: al picarlo se va,
          aparece «Entradas más populares» dentro del nicho y
-         «- Ir a Keller´s Shots» queda hasta el final. Esa
+         «- Ir a Kellǝr´s Shots» queda hasta el final. Esa
          leyenda no lleva data-mounted-more y sigue su
          navegación de siempre, fuera del nicho. */
       var moreBtn = mountedMoreBtnFrom(e.target, scroller);
@@ -1140,7 +1140,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      índice por ella (el mismo data-tag de siempre) y «← Volver»
      regresa a la vista filtrada de la que se vino. */
   function renderAllTags() {
-    document.title = "By kellerEToro ▲ | Keller's Shots";
+    document.title = "By kellerEToro ▲ | Kellǝr's Shots";
     var items = TAGS.map(function (tag) {
       var isActive = tag === activeTag;
       return '<li><button type="button" class="tag-btn' + (isActive ? ' active' : '') + '" data-tag="' + esc(tag) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' + esc(tag) + '</button></li>';
@@ -1166,7 +1166,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return '<nav class="ks-pagination" aria-label="Paginación del blog">' + prev + '<span class="ks-page-num">Página ' + page + " de " + pages + "</span>" + next + "</nav>";
   }
   function renderIndex(page) {
-    document.title = "By kellerEToro ▲ | Keller's Shots";
+    document.title = "By kellerEToro ▲ | Kellǝr's Shots";
     page = page || currentPage || 1;
     var PER = 5;
     if (activeTag) {
@@ -1322,7 +1322,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        lado. Dentro del nicho (inNiche) cada botón lleva además
        data-mounted-open con su destino, para que el candado del
        nicho lo abra dentro de él sin sacar; la única salida
-       sigue siendo «- Ir a Keller's Shots». Fuera del nicho el
+       sigue siendo «- Ir a Kellǝr's Shots». Fuera del nicho el
        enlace es el de siempre. */
     var byDateNav = POSTS.slice().sort(function (a, b) {
       return a.dateISO < b.dateISO ? 1 : (a.dateISO > b.dateISO ? -1 : 0);
@@ -1362,7 +1362,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        solo y dentro del nicho. En el nicho la copia inNiche
        lleva su candado de siempre (cada popular abre su nota
        dentro del nicho) y la única salida sigue siendo
-       «- Ir a Keller´s Shots» hasta el final. Las populares
+       «- Ir a Kellǝr´s Shots» hasta el final. Las populares
        nacen cerradas (hidden) en su panel, fuera de .post-view
        como ya iban, para conservar su ancho de siempre. */
     var postMore =
@@ -1492,7 +1492,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      chequeo anterior y el que fallaba en móvil. El enlace se
      conserva en el HTML (el href queda intacto), así que fuera
      del nicho —y para Google— el camino a la nota sigue
-     existiendo; y «Ir a Keller´s Shots» (href="#/") no pasa
+     existiendo; y «Ir a Kellǝr´s Shots» (href="#/") no pasa
      por aquí: sigue siendo la única salida del nicho. «LEER
      MÁS» tampoco: es un botón y se atiende en el candado
      pegado al propio nicho.
@@ -1514,7 +1514,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
          enlace (la foto o el sumario de la fila, que no son
          enlaces) pero sí dentro de una fila con
          data-mounted-open, se abre esa nota dentro del nicho.
-         La línea partida «LEER MÁS · Ir a Keller´s Shots» no
+         La línea partida «LEER MÁS · Ir a Kellǝr´s Shots» no
          lleva data-mounted-open y no pasa por aquí. */
       var rowSlug = mountedOpenSlugFrom(t, scroller);
       if (!rowSlug) return;

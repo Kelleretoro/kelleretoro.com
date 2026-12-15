@@ -426,7 +426,7 @@
      fina y sutil, como el ejemplo de Oscar pero sin tanto elemento.
      Composición probada a petición de Oscar con los colores exactos
      ya presentes en la barra del encabezado de su captura: la
-     tipografía pasa al blanco de «by kellerEToro | Keller's Shots»
+     tipografía pasa al blanco de «by kellerEToro | Kellǝr's Shots»
      (var(--title)) con el ▲ en el azul claro de esa barra
      (var(--turq)), y la pantalla del tubo pasa a tener el color que
      antes llevaba la tipografía, el turquesa de «Blog» y su
@@ -2159,9 +2159,9 @@
      de siempre (.read-more); solo se le quitan los rasgos propios
      de un botón (fuente, fondo y borde del sistema) para que se
      vea igual que un enlace. Debajo, cargada a la derecha, va
-     «- Ir a Keller´s Shots», 2 px menor (13 px) y en dos colores:
+     «- Ir a Kellǝr´s Shots», 2 px menor (13 px) y en dos colores:
      «- Ir a» en el claro grisáceo azulado de «Entradas con la
-     etiqueta» (var(--muted)) y «Keller´s Shots» en el turquesa de
+     etiqueta» (var(--muted)) y «Kellǝr´s Shots» en el turquesa de
      la etiqueta (var(--turq)); sigue siendo el enlace que sale
      del nicho al blog completo. Al aparecer las populares,
      esa misma leyenda queda hasta el final, debajo de ellas y
@@ -2194,7 +2194,7 @@
      su lista— y no tapa el inicio cuando ya estamos en él.
      No ocupa
      lugar en el contenido: «LEER MÁS», «Entradas más
-     populares» y «- Ir a Keller´s Shots» quedan como estaban.
+     populares» y «- Ir a Kellǝr´s Shots» quedan como estaban.
      Versión como los botones de compartir del blog, para hacer
      juego, pedida por Oscar: mismo círculo casi transparente,
      mismo borde claro fino, mismo desenfoque detrás, flecha
@@ -2283,7 +2283,7 @@
   }
   .ks-scope .mounted-scroll:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
   /* Aire al final del contenido del nicho, solo para que la
-     flecha fija abajo a la derecha no tape «- Ir a Keller´s
+     flecha fija abajo a la derecha no tape «- Ir a Kellǝr´s
      Shots» al llegar al final del viaje: ese renglón queda
      arriba de la flecha, completo y picable, en su misma
      posición a la derecha. No cambia ningún texto, tamaño ni
@@ -2397,7 +2397,7 @@
     display: flex;
     justify-content: flex-end;
   }
-  /* Título básico del blog, «Keller's Shots», en el encabezado del
+  /* Título básico del blog, «Kellǝr's Shots», en el encabezado del
      blog donde marcó Oscar: centrado en la misma fila de las tres
      rayitas, en móvil y escritorio, en el blog solo y en el nicho
      (opción 2 montada). En el blog solo va en posición absoluta
@@ -2431,7 +2431,7 @@
   }
   /* Hamburguesa del nicho (opción 2 montada): las mismas tres
      rayitas del menú del blog, en el encabezado del nicho junto
-     al título «Keller's Shots», a la derecha y centradas con él,
+     al título «Kellǝr's Shots», a la derecha y centradas con él,
      en móvil y escritorio. El título del nicho va cargado a la
      izquierda de su encabezado (solo el del nicho; el del blog
      solo sigue centrado) y la hamburguesa va escalada en
@@ -2726,7 +2726,7 @@
   body.lightbox-open { overflow: hidden; }
 
   /* ---------- Pie del sitio: igual que el del sitio en vivo, con
-     «Keller's Shots» en lugar de •Kel£ǝr•, y la leyenda del modelo
+     «Kellǝr's Shots» en lugar de •Kel£ǝr•, y la leyenda del modelo
      previo al final ---------- */
   .ks-scope .site-footer {
     border-top: 1px solid var(--line);

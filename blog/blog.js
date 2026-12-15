@@ -1379,7 +1379,6 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
           '<header class="post-head">' +
             '<h1' + (principalPost() && post.slug === principalPost().slug ? ' class="featured-title"' : (post.slug === "hotel-california-todos-santos-mexico" ? ' class="hotel-cal-title"' : '')) + '>' + calibratedTitle(post, true, true) + '</h1>' +
             '<div class="post-meta"><time>' + esc(post.date) + '</time>' + metaAuthor + '</div>' +
-            '<p class="post-address">kelleretoro.com/blog/<span>' + post.slug + '</span></p>' +
           '</header>' +
           '<div class="post-body">' + body + '</div>' +
           tagChip +

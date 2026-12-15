@@ -24,6 +24,13 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return '<button type="button" class="chip" data-tag="' + esc(tag) + '" aria-label="Ver solo las entradas con la etiqueta ' + esc(tag) + '">' + esc(tag) + '</button>';
   }
 
+  /* Portada ligera para filas y populares del nicho: misma foto,
+     versión w800 de Blogger (se ve a ~300 px); la principal conserva
+     su s1600. Solo cambia el peso, no el diseño ni el contenido. */
+  function coverLigera(url) {
+    return String(url || "").replace("/s1600/", "/w800/");
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -291,7 +298,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       var openAttr = inNiche ? ' data-mounted-open="' + post.slug + '"' : '';
       return (
         '<article class="pop-card"' + openAttr + '>' +
-          '<a class="pop-card-photo" href="/blog/' + post.slug + '"><img src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" loading="lazy" /></a>' +
+          '<a class="pop-card-photo" href="/blog/' + post.slug + '"><img src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" /></a>' +
           '<h3 class="pop-card-title"><a href="/blog/' + post.slug + '">' + calibratedTitle(post) + '</a></h3>' +
           '<p class="pop-card-date"><time>' + esc(post.date) + '</time></p>' +
         '</article>'
@@ -382,7 +389,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
             '<p class="mounted-row-date"><time>' + esc(post.date) + '</time></p>' +
             '<p class="mounted-row-excerpt">' + esc(post.excerpt) + '</p>' +
           '</div>' +
-          '<img class="mounted-row-photo" src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" loading="lazy" />' +
+          '<img class="mounted-row-photo" src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" />' +
         '</article>'
       );
     }
@@ -415,7 +422,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       '<div class="mounted-scroll" id="mountedOpt2Scroll" tabindex="0" role="region" aria-label="Blog montado en el sitio: la principal ocupa el nicho y las demás entradas se ven haciendo scroll">' +
       '<article class="mounted-featured" data-mounted-open="' + featured.slug + '">' +
         '<div class="mounted-featured-photo">' +
-          '<img src="' + featured.cover + '" alt="' + esc(featured.coverAlt) + '" width="1600" height="1067" />' +
+          '<img src="' + featured.cover + '" alt="' + esc(featured.coverAlt) + '" width="1600" height="1067" fetchpriority="high" decoding="async" />' +
           '<h4 class="mounted-featured-title"><a href="/blog/' + featured.slug + '">' + calibratedTitle(featured, true) + '</a></h4>' +
           '<span class="mounted-featured-date"><time>' + esc(featured.date) + '</time></span>' +
         '</div>' +
@@ -435,7 +442,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
           '</button>' +
         '</div>' +
         '<div class="drawer-logo">' +
-          '<img src="/LETREROKELLER.png" alt="Letrero KELLER" width="1280" height="660">' +
+          '<img src="/LETREROKELLER.png" alt="Letrero KELLER" width="1280" height="660" loading="lazy" decoding="async">' +
         '</div>' +
         '<section class="blog-drawer-section" aria-label="Etiquetas">' +
           '<button type="button" class="tags-toggle" id="mountedTagsToggle" aria-expanded="false" aria-controls="mountedTagsList">' +
@@ -528,7 +535,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
             '<p class="mounted-row-date"><time>' + esc(post.date) + '</time></p>' +
             '<p class="mounted-row-excerpt">' + esc(post.excerpt) + '</p>' +
           '</div>' +
-          '<img class="mounted-row-photo" src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" loading="lazy" />' +
+          '<img class="mounted-row-photo" src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" />' +
         '</article>'
       );
     }).join("");
@@ -1872,13 +1879,27 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return post;
   }
   function arrancar() {
+    /* El nicho se pinta en cuanto llega blog.json: no espera al
+       contador de vistas (función Netlify, puede tardar en frío)
+       ni a site.json (solo lo usa el tubo del blog completo).
+       Las vistas llegan después y actualizan el orden de
+       populares si su panel aún no se abrió. */
     var pBlog = fetch("/content/blog.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
-    var pSite = fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
-    var pViews = fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).catch(function () { return {}; });
-    Promise.all([pBlog, pSite, pViews]).then(function (res) {
+    var pSite = IS_BLOG_PAGE
+      ? fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+      : Promise.resolve({});
+    fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).then(function (v) {
+      VISTAS = v || {};
+      aplicarVistas();
+      var panel = document.getElementById("mountedMorePanel");
+      if (panel && panel.hidden && POSTS.length) {
+        var principal = POSTS.slice().sort(function (a, b) { return a.dateISO < b.dateISO ? 1 : -1; })[0];
+        panel.innerHTML = renderPopular(principal.slug, true);
+      }
+    }).catch(function () {});
+    Promise.all([pBlog, pSite]).then(function (res) {
       POSTS = (res[0].entradas || []).map(adaptarEntrada);
       TUBO_TEXTO = (res[1] && res[1].tubo_texto) || "";
-      VISTAS = res[2] || {};
       aplicarVistas();
       if (IS_BLOG_PAGE) route();
       if (NICHE_EL) {

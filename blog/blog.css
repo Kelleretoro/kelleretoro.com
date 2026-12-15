@@ -200,7 +200,7 @@
   .ks-scope .featured-title {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: 26px;
+    font-size: var(--cms-tam-blog-esc-titulo-principal, 26px);
     line-height: 1.3;
     color: #000;
     background: rgba(104, 226, 236, 0.85);
@@ -290,7 +290,7 @@
      sumario de Día de Muertos en su tarjeta del índice: 17 px en
      escritorio y 9 px en móvil (regla de móvil abajo). Todos los
      sumarios del índice quedan igualados al de Muertos. */
-  .ks-scope .featured-panel .post-body .index-excerpt { text-align: justify; font-size: 17px; line-height: 1.5; margin: 0; }
+  .ks-scope .featured-panel .post-body .index-excerpt { text-align: justify; font-size: var(--cms-tam-blog-esc-sumario-principal, 17px); line-height: 1.5; margin: 0; }
   .ks-scope .featured-panel .post-actions { margin-top: 6px; }
   .ks-scope .share-menu--up { top: auto; bottom: calc(100% + 4px); }
   @media (max-width: 640px) {
@@ -313,8 +313,8 @@
     .ks-scope .featured-panel { padding: 8px 16px 6px; }
     .ks-scope .featured-panel .post-actions { margin-top: 2px; }
     .ks-scope .featured-panel .read-more { min-height: 20px; }
-    .ks-scope .featured-title { font-size: 13px; }
-    .ks-scope .featured-panel .post-body .index-excerpt { font-size: 9px; line-height: 1.4; }
+    .ks-scope .featured-title { font-size: var(--cms-tam-blog-mov-titulo-principal, 13px); }
+    .ks-scope .featured-panel .post-body .index-excerpt { font-size: var(--cms-tam-blog-mov-sumario-principal, 9px); line-height: 1.4; }
     .ks-scope .featured-head { top: 74px; left: 16px; max-width: 700px; }
     .ks-scope .featured-share { top: 12px; right: 12px; gap: 6px; }
     .ks-scope .featured-bottom { flex-direction: column; align-items: center; gap: 14px; }
@@ -326,7 +326,7 @@
   @media (hover: none) and (pointer: coarse) {
     .ks-scope .featured-share .share-icon-btn { width: 16px; height: 16px; }
     .ks-scope .featured-share .share-icon-btn svg { width: 7.5px; height: 7.5px; }
-    .ks-scope .featured-title { font-size: 13px; }
+    .ks-scope .featured-title { font-size: var(--cms-tam-blog-mov-titulo-principal, 13px); }
     .ks-scope .featured-date { font-size: 7px; padding: 3px 8px; }
     .ks-scope .featured-comments { font-size: 6.5px; }
     .ks-scope .featured-panel .read-more { font-size: 8px; }
@@ -1171,7 +1171,7 @@
        automático de texto del móvil. En escritorio no se
        toca nada: ahí el texto no lleva ese transform. */
     .ks-scope .tubo-texto {
-      font-size: 13px; letter-spacing: 0.39em; word-spacing: 0.26em;
+      font-size: var(--cms-tam-blog-tubo, 13px); letter-spacing: 0.39em; word-spacing: 0.26em;
       top: -2.5px;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
@@ -1205,7 +1205,7 @@
        sigue en 0.45 px y el ▲ sigue exento. */
     .ks-scope .tubo-trazo {
       -webkit-text-stroke-width: 0.45px;
-      font-size: 13px;
+      font-size: var(--cms-tam-blog-tubo, 13px);
       letter-spacing: 0.39em;
       word-spacing: 0.26em;
       line-height: 1.65;
@@ -1250,7 +1250,7 @@
   .ks-scope .index-post-title {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: clamp(18.5px, 3.24vw, 22px);
+    font-size: clamp(18.5px, 3.24vw, var(--cms-tam-blog-esc-titulo-indice, 22px));
     line-height: 1.3;
     color: var(--turq);
     margin: 14px 0 16px;
@@ -1266,7 +1266,7 @@
     padding: 10px 14px;
     border-radius: 6px;
   }
-  .ks-scope .post-body .index-excerpt { text-align: justify; font-size: 17px; }
+  .ks-scope .post-body .index-excerpt { text-align: justify; font-size: var(--cms-tam-blog-esc-sumario-indice, 17px); }
   /* El sumario de la principal de Roman, en el índice, también va en turquesa #2dd4bf. */
   .ks-scope .featured-panel .post-body .index-excerpt { color: #2dd4bf; }
   /* ---------- Índice: texto a la izquierda, foto de portada a la derecha (como en Blogger) ---------- */
@@ -1329,7 +1329,7 @@
        no se toca, y en escritorio tampoco. */
     .ks-scope .post-list + .popular, .ks-scope .tubo-recorrido + .popular { margin-top: 20px; }
     .ks-scope .index-post + .index-post { padding-top: 22px; }
-    .ks-scope .index-post .index-post-title { margin: 7px 0 8px; font-size: 11px; }
+    .ks-scope .index-post .index-post-title { margin: 7px 0 8px; font-size: var(--cms-tam-blog-mov-titulo-indice, 11px); }
     .ks-scope .index-post .post-head { padding-bottom: 3px; }
     /* Espacio de la fecha al sumario a la mitad: 3 px del relleno de
        .post-head + 6 px de este margen = 9 px (antes 3 + 15 = 18 px). */
@@ -1337,7 +1337,7 @@
     /* Espacio del sumario a los botones a la mitad: el margen de abajo
        del sumario baja de 26 px a 13 px y, junto con los 4 px de arriba
        de la fila de botones, suma 17 px (antes 26 + 9 = 35 px). */
-    .ks-scope .index-post .post-body .index-excerpt { text-align: left; line-height: 1.5; font-size: 9px; margin-bottom: 13px; }
+    .ks-scope .index-post .post-body .index-excerpt { text-align: left; line-height: 1.5; font-size: var(--cms-tam-blog-mov-sumario-indice, 9px); margin-bottom: 13px; }
     .ks-scope .index-post .post-meta { font-size: 5px; }
     .ks-scope .index-post .post-actions { margin-top: 4px; flex-wrap: nowrap; align-items: center; }
     .ks-scope .index-post .actions-left { flex: 1 1 auto; min-width: 0; align-items: center; }
@@ -1474,7 +1474,7 @@
   .ks-scope .post-head h1 {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: clamp(24px, 4.6vw, 38px);
+    font-size: clamp(24px, 4.6vw, var(--cms-tam-blog-esc-titulo-interior, 38px));
     line-height: 1.3;
     color: var(--turq);
     margin: 14px 0 16px;
@@ -1560,7 +1560,7 @@
      queda fuera de esta regla y se mantiene en 19 px en
      escritorio. */
   @media (min-width: 641px) and (hover: hover) and (pointer: fine) {
-    .ks-scope .post-view .post-body p:not(.dm-summary) { font-size: 26px; }
+    .ks-scope .post-view .post-body p:not(.dm-summary) { font-size: var(--cms-tam-blog-esc-cuerpo-interior, 26px); }
   }
   /* Prueba solo en escritorio real y solo en el interior de
      Día de Muertos: la cabeza (el título) sube de 38 px a 40 px.
@@ -1694,7 +1694,7 @@
        así que aplica igual a las 5 entradas. El sumario
        (.dm-summary) queda fuera de esta regla y se mantiene en
        11 px en móvil. */
-    .ks-scope .post-view .post-body p:not(.dm-summary) { font-size: 12px; }
+    .ks-scope .post-view .post-body p:not(.dm-summary) { font-size: var(--cms-tam-blog-mov-cuerpo-interior, 12px); }
     /* En móvil la letra del óvalo ya va a 7 px; su relleno también
        baja (de 9px 20px a 3px 10px) para que la charola no quede
        tan gruesa, en la misma proporción de la prueba de escritorio. */
@@ -1994,7 +1994,7 @@
   .ks-scope .pop-card-title {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: 7.5px;
+    font-size: var(--cms-tam-blog-esc-populares, 7.5px);
     line-height: 1.4;
     color: var(--turq);
     margin: 10px 0 6px;
@@ -2010,7 +2010,7 @@
      toca nada: rige el renglón único de 5 tarjetas de arriba. */
   @media (max-width: 640px) {
     .ks-scope .pop-card { flex-basis: calc(50% - 7px); }
-    .ks-scope .pop-card-title { font-size: 7.5px; }
+    .ks-scope .pop-card-title { font-size: var(--cms-tam-blog-esc-populares, 7.5px); }
     .ks-scope .pop-card-date { font-size: 6px; }
   }
 
@@ -2093,7 +2093,7 @@
      regla de móvil) y espacio al autor de 8 px a 6 px (5 px en
      móvil). Texto y tamaño de letra se conservan; los sumarios de
      las demás entradas del nicho no se tocan. */
-  .ks-scope .mounted-excerpt { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: #2dd4bf; }
+  .ks-scope .mounted-excerpt { margin: 10px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-principal, 20.5px); line-height: 1.5; color: #2dd4bf; }
   /* Solo opción 2 montada: el autor de la principal, debajo de su
      sumario, con el mismo aspecto del autor de la principal del
      blog solo (texto atenuado y nombre en color de texto
@@ -2101,7 +2101,7 @@
      .mounted-featured, así el ajuste de alto del nicho
      (fitMountedOpt2) lo incluye. El blog solo y la opción 3
      no se tocan. */
-  .ks-scope .mounted-featured-author { margin: 6px 0 0; font-size: 14px; color: var(--muted); text-align: right; }
+  .ks-scope .mounted-featured-author { margin: 6px 0 0; font-size: var(--cms-tam-nicho-esc-autor, 15.5px); color: var(--muted); text-align: right; }
   .ks-scope .mounted-featured-author strong { color: var(--text); font-weight: 600; }
   .ks-scope .mounted-row {
     display: flex;
@@ -2115,7 +2115,7 @@
   .ks-scope .mounted-row-title {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: 20px;
+    font-size: var(--cms-tam-nicho-esc-titulo-fila, 26px);
     line-height: 1.35;
     color: var(--turq);
     margin: 2px 0 8px;
@@ -2123,10 +2123,10 @@
   }
   .ks-scope .mounted-row-title a { color: inherit; text-decoration: none; }
   .ks-scope .mounted-row-title a:hover { text-decoration: underline; }
-  .ks-scope .mounted-row-date { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .ks-scope .mounted-row-date { color: var(--muted); font-size: var(--cms-tam-nicho-esc-fecha-fila, 13.5px); margin: 0; }
   /* Solo opción 2 montada: el sumario de cada entrada no principal,
      debajo de su fecha, con el mismo texto de su sumario. */
-  .ks-scope .mounted-row-excerpt { margin: 8px 0 0; font-size: 15px; }
+  .ks-scope .mounted-row-excerpt { margin: 8px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-fila, 20px); }
   /* Solo opción 2 montada: las 4 fotos en fila se muestran completas,
      sin recorte — conservan su 35% de ancho en escritorio (en móvil
      rige su propia regla, también de 35%) y el alto sigue su
@@ -2317,7 +2317,7 @@
   .ks-scope .mounted-post-title {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: 20px;
+    font-size: var(--cms-tam-nicho-esc-titulo-interior, 20px);
     line-height: 1.35;
     color: var(--turq);
     margin: 10px 0 8px;
@@ -2325,14 +2325,14 @@
   }
   .ks-scope .mounted-post-meta { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
   .ks-scope .mounted-post-meta strong { color: var(--text); font-weight: 600; }
-  .ks-scope .mounted-post-body p { font-size: 15px; line-height: 1.65; text-align: left; margin: 0 0 16px; }
+  .ks-scope .mounted-post-body p { font-size: var(--cms-tam-nicho-esc-cuerpo-interior, 15px); line-height: 1.65; text-align: left; margin: 0 0 16px; }
   .ks-scope .mounted-post-body figure { margin: 16px 0; text-align: center; }
   .ks-scope .mounted-post-body figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; }
   .ks-scope .mounted-post-body figcaption { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 8px; line-height: 1.5; text-align: center; }
   @media (max-width: 640px) {
-    .ks-scope .mounted-post-title { font-size: 17px; }
+    .ks-scope .mounted-post-title { font-size: var(--cms-tam-nicho-mov-titulo-interior, 17px); }
     .ks-scope .mounted-post-meta { font-size: 11.5px; }
-    .ks-scope .mounted-post-body p { font-size: 13.5px; }
+    .ks-scope .mounted-post-body p { font-size: var(--cms-tam-nicho-mov-cuerpo-interior, 13.5px); }
     .ks-scope .mounted-back-btn { font-size: 12.5px; min-height: 32px; }
   }
   /* Opción 3: entradas en fila horizontal (tira) */
@@ -2361,17 +2361,17 @@
   @media (max-width: 640px) {
     .ks-scope .mounted-frame { padding: 20px 12px 18px; }
     .ks-scope .mounted-box { padding: 14px; }
-    .ks-scope .mounted-featured-title { font-size: 12px; top: 10px; left: 10px; padding: 8px 10px; }
+    .ks-scope .mounted-featured-title { font-size: var(--cms-tam-nicho-mov-titulo-principal, 12px); top: 10px; left: 10px; padding: 8px 10px; }
     /* Solo opción 2 montada y solo en móvil: la fecha de la
        principal baja de 5.5 px a 3.5 px. El escritorio
        (13 px en la regla base), las fechas de las filas
        (.mounted-row-date), la opción 3 (.mounted-card-date) y la
        vista del blog solo no se tocan. */
     .ks-scope .mounted-featured-date { left: 10px; bottom: 10px; font-size: 3.5px; }
-    .ks-scope .mounted-excerpt { font-size: 12px; margin-top: 8px; }
+    .ks-scope .mounted-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-principal, 12px); margin-top: 8px; }
     /* Solo opción 2 montada y solo en móvil: el autor de la
        principal baja en proporción con su sumario (12 px). */
-    .ks-scope .mounted-featured-author { font-size: 10px; margin-top: 5px; }
+    .ks-scope .mounted-featured-author { font-size: var(--cms-tam-nicho-mov-autor, 10px); margin-top: 5px; }
     .ks-scope .mounted-row { gap: 12px; }
     /* Solo opción 2 montada y solo en móvil: las cabezas de las
        filas no principales bajan de 10 px a 9 px y sus sumarios
@@ -2379,9 +2379,9 @@
        y .mounted-excerpt), la opción 3 (.mounted-card-title), la
        vista del blog solo y el escritorio (20 px y 15 px en las
        reglas base) no se tocan. */
-    .ks-scope .mounted-row-title { font-size: 9px; }
-    .ks-scope .mounted-row-date { font-size: 11.5px; }
-    .ks-scope .mounted-row-excerpt { font-size: 7.5px; }
+    .ks-scope .mounted-row-title { font-size: var(--cms-tam-nicho-mov-titulo-fila, 9px); }
+    .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 11.5px); }
+    .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 7.5px); }
     .ks-scope .mounted-row-photo { flex-basis: 35%; width: 35%; }
     .ks-scope .mounted-card { flex-basis: calc(50% - 7px); }
     .ks-scope .mounted-card-title { font-size: 11.5px; }
@@ -2409,7 +2409,7 @@
      color son los de los títulos del blog; nada más se toca. */
   .ks-scope .blog-basic-title {
     font-family: "Lexend Mega", sans-serif;
-    font-size: 24px;
+    font-size: var(--cms-tam-blog-esc-titulo-blog, 24px);
     font-weight: 700;
     line-height: 1.15;
     color: var(--title);
@@ -2427,7 +2427,7 @@
   }
   .ks-scope .mounted-basic-title { text-align: center; margin: 0 0 14px; }
   @media (max-width: 640px) {
-    .ks-scope .blog-basic-title { font-size: 18px; }
+    .ks-scope .blog-basic-title { font-size: var(--cms-tam-blog-mov-titulo-blog, 18px); }
   }
   /* Hamburguesa del nicho (opción 2 montada): las mismas tres
      rayitas del menú del blog, en el encabezado del nicho junto

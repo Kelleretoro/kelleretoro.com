@@ -1880,6 +1880,17 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     if (e.sumario_interior) STD_SUMMARY[post.slug] = e.sumario_interior;
     return post;
   }
+  /* Tamaños de letra editables por Oscar en el CMS (content/site.json,
+     campos tam_* en px). Sin campo o con valor inválido rige el valor
+     actual del CSS, así nada cambia hasta que él lo mueva. */
+  var TAM_CMS = {"tam_nicho_esc_titulo_principal":"--cms-tam-nicho-esc-titulo-principal", "tam_nicho_esc_sumario_principal":"--cms-tam-nicho-esc-sumario-principal", "tam_nicho_esc_autor":"--cms-tam-nicho-esc-autor", "tam_nicho_esc_titulo_fila":"--cms-tam-nicho-esc-titulo-fila", "tam_nicho_esc_sumario_fila":"--cms-tam-nicho-esc-sumario-fila", "tam_nicho_esc_fecha_fila":"--cms-tam-nicho-esc-fecha-fila", "tam_nicho_esc_titulo_interior":"--cms-tam-nicho-esc-titulo-interior", "tam_nicho_esc_cuerpo_interior":"--cms-tam-nicho-esc-cuerpo-interior", "tam_nicho_mov_titulo_principal":"--cms-tam-nicho-mov-titulo-principal", "tam_nicho_mov_sumario_principal":"--cms-tam-nicho-mov-sumario-principal", "tam_nicho_mov_autor":"--cms-tam-nicho-mov-autor", "tam_nicho_mov_titulo_fila":"--cms-tam-nicho-mov-titulo-fila", "tam_nicho_mov_sumario_fila":"--cms-tam-nicho-mov-sumario-fila", "tam_nicho_mov_fecha_fila":"--cms-tam-nicho-mov-fecha-fila", "tam_nicho_mov_titulo_interior":"--cms-tam-nicho-mov-titulo-interior", "tam_nicho_mov_cuerpo_interior":"--cms-tam-nicho-mov-cuerpo-interior", "tam_blog_esc_titulo_blog":"--cms-tam-blog-esc-titulo-blog", "tam_blog_esc_titulo_principal":"--cms-tam-blog-esc-titulo-principal", "tam_blog_esc_sumario_principal":"--cms-tam-blog-esc-sumario-principal", "tam_blog_esc_titulo_indice":"--cms-tam-blog-esc-titulo-indice", "tam_blog_esc_sumario_indice":"--cms-tam-blog-esc-sumario-indice", "tam_blog_esc_titulo_interior":"--cms-tam-blog-esc-titulo-interior", "tam_blog_esc_cuerpo_interior":"--cms-tam-blog-esc-cuerpo-interior", "tam_blog_esc_populares":"--cms-tam-blog-esc-populares", "tam_blog_tubo":"--cms-tam-blog-tubo", "tam_blog_mov_titulo_blog":"--cms-tam-blog-mov-titulo-blog", "tam_blog_mov_titulo_principal":"--cms-tam-blog-mov-titulo-principal", "tam_blog_mov_sumario_principal":"--cms-tam-blog-mov-sumario-principal", "tam_blog_mov_titulo_indice":"--cms-tam-blog-mov-titulo-indice", "tam_blog_mov_sumario_indice":"--cms-tam-blog-mov-sumario-indice", "tam_blog_mov_cuerpo_interior":"--cms-tam-blog-mov-cuerpo-interior", "tam_carrusel_esc_pie":"--cms-tam-carrusel-esc-pie", "tam_carrusel_mov_pie":"--cms-tam-carrusel-mov-pie"};
+  function aplicarTamanos(s) {
+    if (!s) return;
+    Object.keys(TAM_CMS).forEach(function (k) {
+      var v = parseFloat(s[k]);
+      if (isFinite(v) && v > 0) document.documentElement.style.setProperty(TAM_CMS[k], v + "px");
+    });
+  }
   function arrancar() {
     /* El nicho se pinta en cuanto llega blog.json: no espera al
        contador de vistas (función Netlify, puede tardar en frío)
@@ -1887,9 +1898,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        Las vistas llegan después y actualizan el orden de
        populares si su panel aún no se abrió. */
     var pBlog = fetch("/content/blog.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
-    var pSite = IS_BLOG_PAGE
-      ? fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
-      : Promise.resolve({});
+    var pSite = fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
+    if (!IS_BLOG_PAGE) pSite.then(aplicarTamanos);
     fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).then(function (v) {
       VISTAS = v || {};
       aplicarVistas();
@@ -1899,7 +1909,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         panel.innerHTML = renderPopular(principal.slug, true);
       }
     }).catch(function () {});
-    Promise.all([pBlog, pSite]).then(function (res) {
+    Promise.all([pBlog, IS_BLOG_PAGE ? pSite : Promise.resolve({})]).then(function (res) {
+      aplicarTamanos(res[1]);
       POSTS = (res[0].entradas || []).map(adaptarEntrada);
       TUBO_TEXTO = (res[1] && res[1].tubo_texto) || "";
       aplicarVistas();

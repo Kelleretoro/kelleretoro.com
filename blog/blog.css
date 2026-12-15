@@ -2799,3 +2799,19 @@
   .ks-scope[data-ks-niche]{max-width:946px;margin-left:auto;margin-right:auto}
   .ks-scope[data-ks-niche] .mounted-top-btn{min-height:34px}
 }
+/* Nicho escritorio, px explícitos del modelo (Oscar, captura
+   2026-12-14): cabezas y sumarios se veían grandes, filas sin
+   foto visible y con mucho aire. Solo escritorio, solo nicho:
+   medidas del modelo forzadas sobre cualquier regla de la
+   principal. Móvil intacto. */
+@media (min-width:641px){
+  .ks-scope[data-ks-niche]{max-width:946px !important;margin-left:auto !important;margin-right:auto !important}
+  .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-title{font-size:20px !important;line-height:1.35 !important;margin:2px 0 8px !important}
+  .ks-scope[data-ks-niche] .mounted-row-date{font-size:13.5px !important;margin:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:15px !important;line-height:1.65 !important;margin:8px 0 0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-photo{display:block !important;flex:0 0 35% !important;width:35% !important;max-width:35% !important;height:auto !important}
+  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:22px !important}
+  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:15.5px !important;line-height:1.5 !important}
+}

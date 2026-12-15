@@ -65,4 +65,9 @@
 [[headers]]
   for = "/lensman.html"
   [headers.values]
-    Cache-Control = "no-cache"
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/lensman"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"

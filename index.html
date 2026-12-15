@@ -671,13 +671,24 @@ main section#instagram .sec-head h2{color:#fff;background-image:none;-webkit-tex
 .ig-tile svg{width:34px;height:34px}
 .ig-tile span{color:var(--muted);font-size:.85rem}
 .ig-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ig-estado{color:var(--muted);text-align:center;margin:18px auto 0;font-size:1rem;max-width:640px}
-.ig-estado a{color:var(--teal)}
 
 /* Vista elegida por Oscar: grande con chicas, como collage. */
 .ig-grid[data-vista="grande"]{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
 .ig-grid[data-vista="grande"] .ig-tile:first-child{grid-column:span 2;grid-row:span 2}
 @media (max-width:640px){.ig-grid{gap:6px}.ig-tile svg{width:26px;height:26px}.ig-tile span{font-size:.72rem}}
+</style>
+
+<style>
+/* Banner de cookies chico abajo, colores del sitio (Oscar, 2026-12-15):
+   el aviso lo inyecta Google AdSense (Privacy & messaging); aquí solo se
+   achica y se tiñe turquesa, sin ocultar botones ni texto. */
+.fc-consent-root .fc-dialog-container{inset:auto 12px 12px 12px !important;display:flex !important;justify-content:center !important;pointer-events:none}
+.fc-consent-root .fc-dialog{pointer-events:auto !important;width:min(560px,100%) !important;max-height:46vh !important;overflow:auto !important;background:#0d1722 !important;color:#e6f4f1 !important;border:1px solid #2dd4bf !important;border-radius:14px !important;box-shadow:0 10px 34px rgba(0,0,0,.45) !important;padding:14px 16px !important;font-size:14px !important}
+.fc-consent-root .fc-dialog-headline,.fc-consent-root .fc-dialog-body{font-size:14px !important;line-height:1.35 !important;color:#e6f4f1 !important}
+.fc-consent-root .fc-button{border-radius:999px !important;padding:8px 18px !important;font-size:14px !important;min-height:36px !important}
+.fc-consent-root .fc-cta-consent{background:#2dd4bf !important;color:#06231f !important;border:1px solid #2dd4bf !important}
+.fc-consent-root .fc-cta-do-not-consent,.fc-consent-root .fc-cta-manage-options{background:transparent !important;color:#2dd4bf !important;border:1px solid #2dd4bf !important}
+.fc-consent-root a{color:#2dd4bf !important}
 </style>
 </head>
 <body>
@@ -832,7 +843,6 @@ main section#instagram .sec-head h2{color:#fff;background-image:none;-webkit-tex
         <span>@kelleretoro</span>
       </a>
     </div>
-    <p class="ig-estado" id="igEstado">Fotos recientes de <a href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener">@kelleretoro</a>, aquí mismo sin salir del sitio. Sección preparada: falta conectar la API de Instagram.</p>
   </section>
 
   <section id="contacto">
@@ -1128,7 +1138,7 @@ fetch("/content/site.json").then(function(r){return r.json();}).then(function(s)
    Sin conexión, la sección conserva su estado preparado. */
 fetch("/.netlify/functions/instagram").then(function(r){return r.json();}).then(function(d){
   if(!d||!d.configured||!d.items||!d.items.length)return;
-  var grid=document.getElementById("igGrid"), estado=document.getElementById("igEstado");
+  var grid=document.getElementById("igGrid");
   if(!grid)return;
   grid.textContent="";
   d.items.slice(0,6).forEach(function(it){
@@ -1140,7 +1150,6 @@ fetch("/.netlify/functions/instagram").then(function(r){return r.json();}).then(
     img.alt=(it.caption||"Foto de Instagram de @kelleretoro").slice(0,140);
     a.appendChild(img);grid.appendChild(a);
   });
-  if(estado)estado.innerHTML='Fotos recientes de <a href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener">@kelleretoro</a>, aquí mismo sin salir del sitio.';
 }).catch(function(){});
 </script>
 

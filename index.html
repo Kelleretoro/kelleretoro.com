@@ -76,7 +76,16 @@
   .ks-scope[data-ks-niche] .mounted-row-photo{display:block !important;flex:0 0 35% !important;width:35% !important;max-width:35% !important;height:auto !important}
   .ks-scope[data-ks-niche] .mounted-featured-title{font-size:22px !important}
   .ks-scope[data-ks-niche] .mounted-excerpt{font-size:15.5px !important;line-height:1.5 !important}
+  /* Solo nicho escritorio (Oscar, 2026-12-14): subir 3px
+     «- Ir a Keller's Shots». Nada más se mueve. */
+  .ks-scope[data-ks-niche] .mounted-more-go{transform:translateY(-3px)}
 }
+/* Nicho móvil y escritorio (Oscar, 2026-12-14): ya montado, el
+   marco mide lo que mide su contenido, como el modelo, sin el
+   cacho vacío de abajo que dejaba el alto reservado. El alto
+   reservado sigue rigiendo antes de montarse, para no empujar
+   la página al cargar. Solo nicho. */
+.ks-scope[data-ks-niche]:has(.mounted-niche){min-height:0 !important}
 </style>
 <script defer src="/blog/blog.js?v=20261214-6"></script>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />

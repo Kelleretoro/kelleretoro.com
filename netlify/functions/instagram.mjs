@@ -4,6 +4,8 @@
 // (INSTAGRAM_ACCESS_TOKEN); nunca en el código ni en el navegador.
 // Opcional: INSTAGRAM_USER_ID si el token es de inicio de sesión con
 // Facebook (Graph API); sin él se usa Instagram Login (graph.instagram.com).
+// INSTAGRAM_USER_ID guardado en Netlify el 2026-12-15; este despliegue
+// aplica las variables nuevas.
 // Sin token responde {configured:false} y la sección muestra su estado
 // preparado, sin datos inventados.
 export default async () => {

@@ -16,6 +16,7 @@
 <meta property="og:url" content="https://kelleretoro.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="kellerEToro" />
+<meta property="fb:app_id" content="1162014953081394" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="by kellerEToro ▲ | •K e l £ ǝ r•" />
 <meta name="twitter:description" content="Capturando México ▲ | Tiempo, escenarios ǝ instantes" />
@@ -52,7 +53,63 @@
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://blogger.googleusercontent.com" />
+<link rel="preload" href="/content/blog.json" as="fetch" />
+<link rel="stylesheet" href="/blog/blog.css?v=20261215-9" />
+<style>
+/* Nicho escritorio estable (Oscar, 2026-12-14): medidas del
+   modelo en línea, para que no dependan de caché ni del orden
+   de carga de blog.css. Solo escritorio, solo nicho. */
+@media (min-width:641px){
+  /* Alto del nicho como el modelo (Oscar, captura 2026-12-14):
+     el marco reservaba hasta 1160px y dejaba aire vacío tras
+     LEER MÁS; el modelo mide el alto de la principal más su
+     encabezado y relleno (~775px a ancho completo). Solo
+     escritorio; móvil intacto. */
+  .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-title{font-size:var(--cms-tam-nicho-esc-titulo-fila,26px) !important;line-height:1.35 !important;margin:2px 0 8px !important}
+  .ks-scope[data-ks-niche] .mounted-row-date{font-size:var(--cms-tam-nicho-esc-fecha-fila,13.5px) !important;margin:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:var(--cms-tam-nicho-esc-sumario-fila,20px) !important;line-height:1.65 !important;margin:8px 0 0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-photo{display:block !important;flex:0 0 35% !important;width:35% !important;max-width:35% !important;height:auto !important}
+  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:var(--cms-tam-nicho-esc-titulo-principal,28px) !important}
+  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:var(--cms-tam-nicho-esc-sumario-principal,20.5px) !important;line-height:1.5 !important}
+  .ks-scope[data-ks-niche] .mounted-featured-author{font-size:var(--cms-tam-nicho-esc-autor,15.5px) !important}
+  /* Solo nicho escritorio (Oscar, 2026-12-14): subir 3px
+     «- Ir a Kellǝr's Shots». Nada más se mueve. */
+  .ks-scope[data-ks-niche] .mounted-more-go{transform:translateY(-3px)}
+}
+/* Nicho móvil y escritorio (Oscar, 2026-12-14): ya montado, el
+   marco mide lo que mide su contenido, como el modelo, sin el
+   cacho vacío de abajo que dejaba el alto reservado. El alto
+   reservado sigue rigiendo antes de montarse, para no empujar
+   la página al cargar. Solo nicho. */
+.ks-scope[data-ks-niche]:has(.mounted-niche){min-height:0 !important}
+/* Nicho del tamaño del carrusel de galería (Oscar, 2026-12-15):
+   el carrusel (.ph) mide todo el ancho de la columna con
+   proporción 16/9, en móvil y escritorio; el marco del nicho
+   toma ese mismo ancho y esa misma proporción. El contenido
+   interno solo se adapta: encabezado fijo arriba y su zona de
+   scroll llena el resto del marco. Nada más se mueve. */
+.ks-scope[data-ks-niche]{position:relative !important;width:100% !important;max-width:none !important;aspect-ratio:16/9 !important;height:auto !important;min-height:0 !important;margin-left:auto !important;margin-right:auto !important}
+.ks-scope[data-ks-niche] .mounted-niche{position:absolute !important;inset:22px !important;display:flex !important;flex-direction:column !important}
+.ks-scope[data-ks-niche] .mounted-niche-head{flex:none !important}
+.ks-scope[data-ks-niche] .mounted-scroll-wrap{flex:1 1 auto !important;min-height:0 !important}
+.ks-scope[data-ks-niche] .mounted-scroll{height:100% !important}
+@media (min-width:641px){
+  /* Cuadro morado de Oscar (2026-12-15): el nicho abarca el ancho
+     completo como el carrusel y su contenido ocupa ese marco,
+     sin caja centrada chica ni aire a los lados. Solo escritorio. */
+  .ks-scope[data-ks-niche]{width:100% !important;max-width:none !important}
+  .ks-scope[data-ks-niche] .mounted-niche{left:22px !important;right:22px !important;width:auto !important;max-width:none !important}
+  .ks-scope[data-ks-niche] .mounted-featured,.ks-scope[data-ks-niche] .mounted-row,.ks-scope[data-ks-niche] .mounted-scroll{width:100% !important;max-width:none !important}
+}
+@media (max-width:640px){
+  .ks-scope[data-ks-niche] .mounted-niche{inset:14px !important}
+}
+</style>
+<script defer src="/blog/blog.js?v=20261215-9"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{
     /* Tema oscuro fijo, como el sitio en vivo de •K e l £ ǝ r•:
@@ -83,13 +140,16 @@
     --nav-h:62px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; overflow-x:clip; max-width:100%; scrollbar-gutter:stable; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  /* Centro fijo de la principal (Oscar, 2026-12-14): cada elemento
+     anclado a la misma columna centrada, sin desborde horizontal
+     que haga bailar el scroll. Solo anclaje: diseño intacto. */
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *{transition:none !important; animation:none !important}
   }
   body{
-    margin:0;
+    margin:0; width:100%; max-width:100%; overflow-x:clip; position:relative;
     background:var(--bg);
     color:var(--ink);
     font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -127,7 +187,7 @@
      chico arriba a la izquierda. Al bajar, la barra se queda fija hasta
      arriba, gana el fondo azul noche y todo el contenido pasa por debajo. */
   .site-nav{
-    position:sticky; top:0; z-index:40;
+    position:sticky; top:0; z-index:40; width:100%; max-width:100%; overflow-x:clip;
     margin-bottom:calc(-1 * var(--nav-h));
     background:transparent;
     border-bottom:1px solid transparent;
@@ -135,13 +195,13 @@
        poco, como en el original (ver el script al final de la página) */
   }
   .site-nav .wrap{
-    max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px); height:var(--nav-h);
+    width:100%; max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px); height:var(--nav-h);
     display:flex; align-items:center; gap:14px; flex-wrap:nowrap;
   }
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:.02em; min-height:44px; flex:none}
   .brand img{width:96px; height:auto; object-fit:contain; filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
   .brand small{display:block; font-weight:500; color:var(--muted); font-size:.78rem; letter-spacing:.02em; line-height:1.2}
-  .site-nav nav{margin-left:auto; display:flex; gap:2px; flex-wrap:nowrap}
+  .site-nav nav{margin-left:auto; display:flex; gap:2px; flex-wrap:nowrap; min-width:0}
   .site-nav nav a{
     color:var(--ink-2); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap;
     padding:10px 12px; min-height:44px; display:inline-flex; align-items:center; border-radius:999px;
@@ -221,7 +281,7 @@
      llega casi a las orillas de la pantalla en vez de quedarse en una
      columna angosta al centro con franjas vacías a los lados. En tablet
      y celular el relleno lateral se reduce solo, con el clamp */
-  main{max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px)}
+  main{width:100%; max-width:1600px; margin:0 auto; padding:0 clamp(20px, 3.5vw, 56px)}
   section{padding:64px 0 8px}
   /* Títulos de sección: como en el sitio original, en turquesa,
      con la letra ancha (Lexend Mega) y centrados */
@@ -251,13 +311,14 @@
     background:transparent;
   }
   .about-media{
-    position:relative; width:min(430px, 86vw); margin:0 auto; aspect-ratio:11/10;
+    position:relative; width:min(540px, 100%); margin:0 auto; aspect-ratio:11/10;
   }
   .about-media img{
     display:block; width:100%; height:100%;
     object-fit:contain; object-position:center;
     background:transparent;
     border:0;
+    transform:translate(var(--coin-x, 0%), var(--coin-y, 0%)) scale(var(--coin-scale, 1));
   }
   /* Aro circular POR FUERA del círculo de cada foto: --rcx/--rcy son
      el centro del círculo y --rd su diámetro (con aire), calculados
@@ -314,7 +375,7 @@
   @media (min-width:901px){
     .about-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:30px; align-items:start}
     .about-grid .about-block{padding-top:8px}
-    .about-grid .about-media{width:100%}
+    .about-grid .about-media{width:calc(107.4% + 21px); margin-left:50%; transform:translateX(-50%)}
     .about-grid .about-panel p{max-width:none; font-size:.98rem}
   }
 
@@ -324,7 +385,7 @@
      color (#283431) y mismo grosor (3px), alrededor de cada foto
      de la galería (pedido de Oscar, 2026-12-05). */
   .ph{
-    display:block; width:100%; padding:0; border:3px solid #283431; background:none; cursor:zoom-in;
+    display:block; width:100%; aspect-ratio:16/9; padding:0; border:3px solid #283431; background:none; cursor:zoom-in;
     border-radius:var(--radius); overflow:hidden; position:relative; text-align:left;
   }
   .ph img{display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/9; background:var(--bg-soft)}
@@ -336,10 +397,12 @@
   }
   .ph:hover::after,.ph:focus-visible::after{opacity:1}
   .slideshow figcaption{
-    color:var(--ink-2); font-size:1rem; margin-top:14px;
+    color:var(--ink-2); font-size:var(--cms-tam-carrusel-esc-pie,16px); margin-top:14px;
     /* Centrado y abarcando todo el ancho de la foto, como una base,
        no cargado hacia la izquierda */
     text-align:center; width:100%;
+    /* Alto reservado: el pie no empuja lo de abajo al cambiar de foto */
+    min-height:calc(1.65em * 2);
   }
   /* Controles del carrusel: como en el original, solo dos triangulitos
      discretos y semitransparentes sobre los bordes de la propia foto,
@@ -371,12 +434,12 @@
   .dot[aria-current="true"]{background:var(--teal)}
   .slide-count{color:var(--muted); font-size:.9rem; margin:0; min-width:52px; text-align:right}
 
-  /* ---------- Blog: KELLER'S SHOTS, el Blogger real incrustado ----------
+  /* ---------- Blog: KELLǝR'S SHOTS, el Blogger real incrustado ----------
      Como en el sitio original: el blog de Blogger vive dentro de la
      página, con su propio entorno (su encabezado, su menú, su scroll),
      y al navegar dentro de él te quedas aquí, sin salir a Blogspot.
      Y como en el original, el recuadro es bajo: de entrada solo se ve
-     la cabeza del blog —su titular KELLER'S SHOTS y su frase— y las
+     la cabeza del blog —su titular KELLǝR'S SHOTS y su frase— y las
      entradas quedan dentro del recuadro, bajando con su propio scroll.
      La altura sale de la captura del sitio en vivo: el recuadro mide
      ≈44% de su ancho (1040px de ancho → ≈460px de alto) */
@@ -388,7 +451,10 @@
      galería (var(--radius)), misma lógica en todo (pedido de
      Oscar, 2026-12-05). */
   .blog-frame{
-    display:block; width:100%; height:460px;
+    display:block; width:100%; height:auto; margin:0 auto;
+    /* Alto reservado del nicho (foto principal 1600/1067 más su
+       encabezado y sumario): al montarse no empuja la página */
+    min-height:min(calc(66.7vw + 90px), 1160px);
     border:3px solid #283431; background:#000;
     border-radius:var(--radius); overflow:hidden;
   }
@@ -405,7 +471,7 @@
      la luna (pedido de Oscar, 2026-12-05). Puntas redondeadas con
      el mismo radio del carrusel de la galería (var(--radius)),
      misma lógica en todo (pedido de Oscar, 2026-12-05). */
-  .contact-photo{display:block; width:100%; height:auto; background:#000; border:3px solid #283431; border-radius:var(--radius)}
+  .contact-photo{display:block; width:100%; height:auto; aspect-ratio:1280/677; margin:0 auto; background:#000; border:3px solid #283431; border-radius:var(--radius)}
   .wa-btn{
     display:inline-flex; align-items:center; gap:9px;
     min-height:44px; margin-top:22px; padding:9px 18px;
@@ -465,23 +531,29 @@
   .lb-close{position:absolute; top:14px; right:14px}
 
   @media (max-width:720px){
-    .blog-frame{height:300px}
+    .blog-frame{height:auto; min-height:calc(66.7vw + 115px)}
+    .slideshow figcaption{font-size:var(--cms-tam-carrusel-mov-pie,10px); min-height:calc(1.65em * 3)}
     .social-btn{width:88px; height:88px; min-height:88px}
     .social-btn svg{width:48px; height:48px}
     .social-circles{gap:26px}
     .hero{padding:96px 18px 64px; min-height:calc(100svh + 64px)}
     /* Barra delgada como la del original en el celular: solo el logo chico y los enlaces cortos */
-    .brand img{width:76px}
+    /* Anclaje móvil (Oscar, video 2026-12-14): la barra completa
+       —logo más los cuatro enlaces— cabe en el ancho real del
+       teléfono sin empujar la página de lado. Solo escala de
+       barra: diseño, textos y orden intactos. */
+    .brand img{width:clamp(56px, 18vw, 76px)}
     .brand small{display:none}
-    .site-nav .wrap{gap:8px; padding:0 14px}
-    .site-nav nav a{padding:10px 7px; font-size:.86rem}
+    .site-nav .wrap{gap:6px; padding:0 12px; min-width:0}
+    .site-nav nav{gap:0}
+    .site-nav nav a{padding:10px 3px; font-size:clamp(.68rem, 3vw, .86rem)}
     .dots{margin:0}
     .slide-count{margin-left:auto}
     section{padding:48px 0 4px}
   }
   @media (max-width:380px){
-    .brand img{width:64px}
-    .site-nav nav a{padding:10px 5px; font-size:.8rem}
+    .brand img{width:clamp(50px, 17vw, 64px)}
+    .site-nav nav a{padding:10px 2px; font-size:clamp(.64rem, 3vw, .8rem)}
   }
 
   /* ---------- MUESTRA (por aprobar, NO es cambio final) ----------
@@ -571,6 +643,42 @@
     }
   }
 </style>
+<style>
+/* Nicho escritorio a ancho completo, corrección de raíz
+   (Oscar, captura 2026-12-15): el nicho seguía en caja centrada
+   chica. Esta regla va al final de la cascada, después de todo
+   el CSS de la principal y de blog.css, y quita cualquier tope:
+   marco y contenido abarcan el cuadro morado, ancho completo
+   como el carrusel. El relleno de 22px del marco se quita en
+   escritorio porque el contenido ya lleva su aire de 22px
+   (inset); antes se sumaban los dos. Solo escritorio, solo
+   nicho; móvil intacto. */
+@media (min-width:641px){
+  main section#blog .blog-frame.ks-scope[data-ks-niche]{width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;aspect-ratio:16/9 !important;height:auto !important;min-height:0 !important}
+  main section#blog .ks-scope[data-ks-niche] .mounted-niche{position:absolute !important;inset:22px !important;width:auto !important;max-width:none !important;margin:0 !important}
+  main section#blog .ks-scope[data-ks-niche] .mounted-niche-head,main section#blog .ks-scope[data-ks-niche] .mounted-scroll-wrap,main section#blog .ks-scope[data-ks-niche] .mounted-scroll,main section#blog .ks-scope[data-ks-niche] .mounted-featured,main section#blog .ks-scope[data-ks-niche] .mounted-row{width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important}
+}
+</style>
+<style>
+/* Instagram debajo del nicho (Oscar, 2026-12-15): sección propia con
+   fotos recientes sin salir del sitio. Preparada para la API de
+   Instagram; sin token en Netlify muestra su estado, sin datos
+   inventados. Solo esta sección. */
+main section#instagram{width:100%;max-width:none;margin-left:0;margin-right:0}
+main section#instagram .sec-head h2{color:#fff;background-image:none;-webkit-text-fill-color:#fff}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;width:100%;max-width:none;margin:0;aspect-ratio:16/9}
+.ig-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;min-height:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--teal);text-decoration:none;overflow:hidden}
+.ig-tile svg{width:34px;height:34px}
+.ig-tile span{color:var(--muted);font-size:.85rem}
+.ig-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ig-estado{color:var(--muted);text-align:center;margin:18px auto 0;font-size:1rem;max-width:640px}
+.ig-estado a{color:var(--teal)}
+
+/* Vista elegida por Oscar: grande con chicas, como collage. */
+.ig-grid[data-vista="grande"]{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.ig-grid[data-vista="grande"] .ig-tile:first-child{grid-column:span 2;grid-row:span 2}
+@media (max-width:640px){.ig-grid{gap:6px}.ig-tile svg{width:26px;height:26px}.ig-tile span{font-size:.72rem}}
+</style>
 </head>
 <body>
 
@@ -598,7 +706,7 @@
   <div class="hero-content">
     <h1>•Kel£ǝr• | Fotógrafo</h1>
     <p class="tagline">Capturando México ▲ | Tiempo, escenarios ǝ instantes</p>
-    <a class="lensman" href="lensman.html" target="_blank" rel="noopener">LENSMAN</a>
+    <a class="lensman" href="lensman.html?v=20261214-3" target="_blank" rel="noopener">LENSMAN</a>
   </div>
   <a class="hero-down" id="heroDown" href="#acerca" aria-label="Bajar a la sección Acerca de">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
@@ -615,8 +723,8 @@
     <div class="about-grid">
     <div class="about-block">
       <div class="about-media">
-        <img src="deidad-tequila.png" width="706" height="644" alt="Deidad en Tequila, Jalisco, fotografía de •K e l £ ǝ r•" loading="lazy" />
-        <span class="about-ring" style="--rcx:51.6%; --rcy:48.4%; --rd:88.5%" aria-hidden="true"></span>
+        <img src="deidad-tequila.png" width="706" height="644" style="--coin-scale:1.054; --coin-x:-1.69%; --coin-y:1.69%" alt="Deidad en Tequila, Jalisco, fotografía de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50%; --rcy:50%; --rd:93.1%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-mision" aria-label="Mostrar el texto de Misión">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -630,8 +738,8 @@
     </div>
     <div class="about-block">
       <div class="about-media">
-        <img src="juego-pelota-teotihuacan.png" width="906" height="809" alt="Juego de pelota en Teotihuacán, México, fotografía de •K e l £ ǝ r•" loading="lazy" />
-        <span class="about-ring" style="--rcx:49.7%; --rcy:49.9%; --rd:91.6%" aria-hidden="true"></span>
+        <img src="historia-moneda-transparente.png" width="2367" height="2367" alt="Juego de pelota en Teotihuacán, México, fotografía de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50%; --rcy:50%; --rd:93.1%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-historia" aria-label="Mostrar el texto de Historia">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -645,8 +753,8 @@
     </div>
     <div class="about-block">
       <div class="about-media">
-        <img src="cabeza-keller.png" width="841" height="803" alt="Cabeza de alienígena turquesa con el nombre KELLER en verde lima, arte de •K e l £ ǝ r•" loading="lazy" />
-        <span class="about-ring" style="--rcx:50.3%; --rcy:50.9%; --rd:91.6%" aria-hidden="true"></span>
+        <img src="cabeza-keller.png" width="841" height="803" style="--coin-scale:1.014; --coin-x:-0.30%; --coin-y:-0.91%" alt="Cabeza de alienígena turquesa con el nombre KELLER en verde lima, arte de •K e l £ ǝ r•" loading="lazy" />
+        <span class="about-ring" style="--rcx:50%; --rcy:50%; --rd:93.1%" aria-hidden="true"></span>
         <button class="about-toggle" type="button" aria-expanded="false" aria-controls="panel-enfoque" aria-label="Mostrar el texto de Enfoque">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
         </button>
@@ -691,7 +799,40 @@
     <div class="sec-head">
       <h2>•Kel£ǝr• por México</h2>
     </div>
-    <iframe class="blog-frame" src="https://blog.kelleretoro.com/" title="KELLER'S SHOTS, el blog de •Kel£ǝr• en Blogger, incrustado en esta página" loading="lazy"></iframe>
+    <div class="blog-frame ks-scope" data-ks-niche style="background:#0a1219"></div>
+  </section>
+
+<section id="instagram">
+    <div class="sec-head">
+      <h2>Lo último</h2>
+    </div>
+    <div class="ig-grid" id="igGrid" data-vista="grande">
+      <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        <span>@kelleretoro</span>
+      </a>
+      <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        <span>@kelleretoro</span>
+      </a>
+      <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        <span>@kelleretoro</span>
+      </a>
+      <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        <span>@kelleretoro</span>
+      </a>
+      <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        <span>@kelleretoro</span>
+      </a>
+      <a class="ig-tile" href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener" aria-label="Instagram, @kelleretoro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        <span>@kelleretoro</span>
+      </a>
+    </div>
+    <p class="ig-estado" id="igEstado">Fotos recientes de <a href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener">@kelleretoro</a>, aquí mismo sin salir del sitio. Sección preparada: falta conectar la API de Instagram.</p>
   </section>
 
   <section id="contacto">
@@ -820,6 +961,11 @@
   slideBtn.addEventListener('click', function(){ openLb(slide, slideBtn); });
   renderSlide(0);
   startAuto();
+  if (window.IntersectionObserver){
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) startAuto(); else stopAuto();
+    }, { threshold: 0.15 }).observe(showBox);
+  }
   document.getElementById('lbClose').addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', function(){ show(current - 1); });
   document.getElementById('lbNext').addEventListener('click', function(){ show(current + 1); });
@@ -895,18 +1041,22 @@
     var bgBlobs = bgFx.querySelectorAll('i');
     var bgDepths = [26, -44, 16];
     var bgTX = 0, bgTY = 0, bgCX = 0, bgCY = 0;
-    window.addEventListener('pointermove', function(e){
-      bgTX = e.clientX / window.innerWidth - .5;
-      bgTY = e.clientY / window.innerHeight - .5;
-    }, { passive: true });
-    (function bgLoop(){
+    var bgRunning = false;
+    function bgLoop(){
       bgCX += (bgTX - bgCX) * .045;
       bgCY += (bgTY - bgCY) * .045;
       for (var b = 0; b < bgBlobs.length; b++){
         bgBlobs[b].style.transform = 'translate3d(' + (bgCX * bgDepths[b]).toFixed(1) + 'px,' + (bgCY * bgDepths[b]).toFixed(1) + 'px,0)';
       }
-      window.requestAnimationFrame(bgLoop);
-    })();
+      if (Math.abs(bgTX - bgCX) > .0005 || Math.abs(bgTY - bgCY) > .0005){
+        window.requestAnimationFrame(bgLoop);
+      } else { bgRunning = false; }
+    }
+    window.addEventListener('pointermove', function(e){
+      bgTX = e.clientX / window.innerWidth - .5;
+      bgTY = e.clientY / window.innerHeight - .5;
+      if (!bgRunning){ bgRunning = true; window.requestAnimationFrame(bgLoop); }
+    }, { passive: true });
   }
 
   /* Resaltar sección visible: se marca por posición, no por
@@ -960,5 +1110,39 @@
   updateNav();
 })();
 </script>
+<script>
+fetch("/content/site.json").then(function(r){return r.json();}).then(function(s){
+  var TAM_CMS={"tam_nicho_esc_titulo_principal":"--cms-tam-nicho-esc-titulo-principal", "tam_nicho_esc_sumario_principal":"--cms-tam-nicho-esc-sumario-principal", "tam_nicho_esc_autor":"--cms-tam-nicho-esc-autor", "tam_nicho_esc_titulo_fila":"--cms-tam-nicho-esc-titulo-fila", "tam_nicho_esc_sumario_fila":"--cms-tam-nicho-esc-sumario-fila", "tam_nicho_esc_fecha_fila":"--cms-tam-nicho-esc-fecha-fila", "tam_nicho_esc_titulo_interior":"--cms-tam-nicho-esc-titulo-interior", "tam_nicho_esc_cuerpo_interior":"--cms-tam-nicho-esc-cuerpo-interior", "tam_nicho_mov_titulo_principal":"--cms-tam-nicho-mov-titulo-principal", "tam_nicho_mov_sumario_principal":"--cms-tam-nicho-mov-sumario-principal", "tam_nicho_mov_autor":"--cms-tam-nicho-mov-autor", "tam_nicho_mov_titulo_fila":"--cms-tam-nicho-mov-titulo-fila", "tam_nicho_mov_sumario_fila":"--cms-tam-nicho-mov-sumario-fila", "tam_nicho_mov_fecha_fila":"--cms-tam-nicho-mov-fecha-fila", "tam_nicho_mov_titulo_interior":"--cms-tam-nicho-mov-titulo-interior", "tam_nicho_mov_cuerpo_interior":"--cms-tam-nicho-mov-cuerpo-interior", "tam_blog_esc_titulo_blog":"--cms-tam-blog-esc-titulo-blog", "tam_blog_esc_titulo_principal":"--cms-tam-blog-esc-titulo-principal", "tam_blog_esc_sumario_principal":"--cms-tam-blog-esc-sumario-principal", "tam_blog_esc_titulo_indice":"--cms-tam-blog-esc-titulo-indice", "tam_blog_esc_sumario_indice":"--cms-tam-blog-esc-sumario-indice", "tam_blog_esc_titulo_interior":"--cms-tam-blog-esc-titulo-interior", "tam_blog_esc_cuerpo_interior":"--cms-tam-blog-esc-cuerpo-interior", "tam_blog_esc_populares":"--cms-tam-blog-esc-populares", "tam_blog_tubo":"--cms-tam-blog-tubo", "tam_blog_mov_titulo_blog":"--cms-tam-blog-mov-titulo-blog", "tam_blog_mov_titulo_principal":"--cms-tam-blog-mov-titulo-principal", "tam_blog_mov_sumario_principal":"--cms-tam-blog-mov-sumario-principal", "tam_blog_mov_titulo_indice":"--cms-tam-blog-mov-titulo-indice", "tam_blog_mov_sumario_indice":"--cms-tam-blog-mov-sumario-indice", "tam_blog_mov_cuerpo_interior":"--cms-tam-blog-mov-cuerpo-interior", "tam_carrusel_esc_pie":"--cms-tam-carrusel-esc-pie", "tam_carrusel_mov_pie":"--cms-tam-carrusel-mov-pie"};
+  Object.keys(TAM_CMS).forEach(function(k){var v=parseFloat(s[k]);if(isFinite(v)&&v>0)document.documentElement.style.setProperty(TAM_CMS[k],v+"px");});
+  if(s.hero_titulo)document.querySelector(".hero h1").textContent=s.hero_titulo;
+  if(s.hero_tagline)document.querySelector(".hero .tagline").textContent=s.hero_tagline;
+  var panels=document.querySelectorAll(".about-panel p");
+  if(panels[0]&&s.mision)panels[0].textContent=s.mision;
+  if(panels[1]&&s.historia)panels[1].textContent=s.historia;
+  if(panels[2]&&s.enfoque)panels[2].textContent=s.enfoque;
+}).catch(function(){});
+</script>
+<script>
+/* Instagram (Oscar, 2026-12-15): pide las fotos recientes a la función
+   del sitio; el token vive solo en Netlify, nunca en el navegador.
+   Sin conexión, la sección conserva su estado preparado. */
+fetch("/.netlify/functions/instagram").then(function(r){return r.json();}).then(function(d){
+  if(!d||!d.configured||!d.items||!d.items.length)return;
+  var grid=document.getElementById("igGrid"), estado=document.getElementById("igEstado");
+  if(!grid)return;
+  grid.textContent="";
+  d.items.slice(0,6).forEach(function(it){
+    var a=document.createElement("a");
+    a.className="ig-tile";a.href=it.permalink||"https://www.instagram.com/kelleretoro/";
+    a.target="_blank";a.rel="noopener";
+    var img=document.createElement("img");
+    img.src=it.thumbnail_url||it.media_url;img.loading="lazy";
+    img.alt=(it.caption||"Foto de Instagram de @kelleretoro").slice(0,140);
+    a.appendChild(img);grid.appendChild(a);
+  });
+  if(estado)estado.innerHTML='Fotos recientes de <a href="https://www.instagram.com/kelleretoro/" target="_blank" rel="noopener">@kelleretoro</a>, aquí mismo sin salir del sitio.';
+}).catch(function(){});
+</script>
+
 </body>
 </html>

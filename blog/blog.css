@@ -1,0 +1,2853 @@
+/* Portado del modelo aprobado (CSS íntegro, acotado a .ks-scope para no mover la principal). */
+
+  .ks-scope {
+    --bg: #0a1219;
+    --surface: #111e2c;
+    --surface-2: #0e1824;
+    --line: #22374d;
+    --text: #eef3f7;
+    --muted: #9db4c6;
+    --title: #f5f5f5;
+    --turq: #68e2ec;
+    --teal: #2dd4bf;
+    --radius: 14px;
+  }
+  .ks-scope * { box-sizing: border-box; }
+  .ks-scope { scroll-behavior: smooth; }
+  .ks-scope {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ks-scope a { color: var(--turq); }
+  .ks-scope img { max-width: 100%; display: block; }
+
+  /* ---------- Barra MODELO PREVIO ---------- */
+  
+  
+
+  /* ---------- Encabezado del sitio ---------- */
+  .ks-scope .site-header {
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 18, 25, 0.92);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+  .ks-scope .site-header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    height: 62px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .ks-scope .brand {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--title);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ks-scope .brand .tri { color: var(--turq); }
+  /* Logo y texto de marca expuestos todo el tiempo, también en escritorio;
+     el logo se dimensiona para caber en la barra de 63 px. */
+  .ks-scope .brand-logo { display: block; width: 96px; height: auto; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55)); }
+  .ks-scope .brand small { font: inherit; }
+  .ks-scope .main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .ks-scope .main-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 10px 14px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+  }
+  .ks-scope .main-nav a:hover { color: var(--turq); }
+  .ks-scope .main-nav a.active {
+    color: var(--turq);
+    box-shadow: inset 0 -2px 0 var(--turq);
+    border-radius: 8px 8px 0 0;
+  }
+  /* ---------- Encabezado en celular: exactamente como el en vivo (su @media max-width:720px) ----------
+     Barra delgada de 63 px de alto total (62 px de barra + 1 px de línea divisoria):
+     solo el logo chico de 76 px y los enlaces cortos; el texto chico de la marca queda oculto. */
+  @media (max-width: 720px) {
+    .ks-scope .site-header-inner { height: 62px; padding: 0 14px; gap: 8px; flex-wrap: nowrap; }
+    .ks-scope .brand-logo { display: block; width: 76px; height: auto; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55)); }
+    .ks-scope .brand span { display: none; }
+    .ks-scope .main-nav { flex-wrap: nowrap; gap: 2px; }
+    .ks-scope .main-nav a { font-size: .86rem; padding: 10px 7px; }
+  }
+
+  /* ---------- Contenedor ---------- */
+  .ks-scope .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 72px; }
+
+  /* ---------- Portada del blog ---------- */
+  .ks-scope .blog-hero { text-align: center; padding: 56px 0 8px; }
+  .ks-scope .blog-hero h1 {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 6vw, 52px);
+    line-height: 1.15;
+    color: var(--title);
+    margin: 0 0 14px;
+  }
+  .ks-scope .blog-hero .subtitle {
+    font-size: clamp(15px, 2.6vw, 19px);
+    color: var(--turq);
+    margin: 0 0 10px;
+    font-weight: 500;
+  }
+  .ks-scope .blog-hero .byline { color: var(--muted); font-size: 15px; margin: 0; }
+  .ks-scope .blog-hero .byline strong { color: var(--text); font-weight: 600; }
+  .ks-scope .hero-rule {
+    width: 72px; height: 3px; border: 0; border-radius: 2px;
+    background: linear-gradient(90deg, var(--turq), var(--teal));
+    margin: 26px auto 0;
+  }
+  .ks-scope .blog-address {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+    margin: 22px 0 0;
+  }
+  .ks-scope .blog-address span { color: var(--teal); }
+
+  /* ---------- Área destacada (entrada principal, Roman): la foto es lo principal ---------- */
+  .ks-scope .featured-post {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1600 / 1067;
+  }
+  .ks-scope .featured-photo {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+  .ks-scope .featured-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ks-scope .featured-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 18, 25, 0.42) 0%, rgba(10, 18, 25, 0) 34%, rgba(10, 18, 25, 0) 62%, rgba(10, 18, 25, 0.38) 100%);
+  }
+  .ks-scope .featured-content {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 30px;
+    padding: 36px 30px 26px;
+  }
+  .ks-scope .featured-top { text-align: center; }
+  .ks-scope .featured-top h1 {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 6vw, 52px);
+    line-height: 1.15;
+    color: var(--title);
+    margin: 0 0 14px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+  }
+  .ks-scope .featured-top .byline { color: var(--muted); font-size: 15px; margin: 0; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); }
+  .ks-scope .featured-top .byline strong { color: var(--text); font-weight: 600; }
+  .ks-scope .featured-top .hero-rule { margin-top: 18px; }
+  .ks-scope .featured-top .blog-address { margin-top: 14px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); }
+  /* La cabeza es hija de .featured-post, antes de la foto: en escritorio queda
+     encima de la foto, arriba a la izquierda, en el mismo punto y con el mismo
+     ancho que tenía dentro de .featured-content (relleno de 36px 30px y
+     252px reservados a la derecha para los botones de compartir). */
+  .ks-scope .featured-head {
+    position: absolute;
+    top: 36px;
+    left: 30px;
+    z-index: 2;
+    max-width: min(700px, calc(100% - 312px));
+  }
+  .ks-scope .featured-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: var(--cms-tam-blog-esc-titulo-principal, 26px);
+    line-height: 1.3;
+    color: #000;
+    background: rgba(104, 226, 236, 0.85);
+    padding: 12px 14px 10px;
+    border-radius: 6px;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .ks-scope .featured-title a { color: inherit; text-decoration: none; }
+  .ks-scope .featured-title a:hover { text-decoration: underline; }
+  .ks-scope .featured-date {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--text);
+    background: rgba(10, 18, 25, 0.55);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  /* ---------- Compartir en la principal: botones casi transparentes con logos, esquina superior derecha de la foto ---------- */
+  .ks-scope .featured-share {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+  }
+  .ks-scope .share-icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(10, 18, 25, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .ks-scope .share-icon-btn svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+  .ks-scope .share-icon-btn:hover { background: rgba(104, 226, 236, 0.9); border-color: rgba(104, 226, 236, 0.9); color: #06222b; }
+  .ks-scope .share-icon-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  /* ---------- Fila inferior de la foto principal: autor centrado y «PUBLICAR COMENTARIOS» en la esquina inferior derecha ---------- */
+  .ks-scope .featured-bottom { display: flex; align-items: flex-end; gap: 16px; }
+  .ks-scope .fb-spacer { flex: 1 1 0; }
+  .ks-scope .featured-bottom .featured-top { flex: 0 1 auto; }
+  .ks-scope .fb-side { flex: 1 1 0; text-align: right; }
+  .ks-scope .featured-comments {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    background: rgba(10, 18, 25, 0.55);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+  }
+  .ks-scope .featured-comments:hover { color: var(--teal); }
+  .ks-scope .post-actions.post-actions--featured { justify-content: flex-end; }
+  /* El sumario va fuera de la foto: bloque propio, pegado justo debajo de ella.
+     Apretado un poco a petición de Oscar, solo el sumario de la
+     principal en el índice, en móvil y escritorio y también en el
+     nicho (.mounted-excerpt): interlineado de 1.65 a 1.5 y
+     espacios un poco menores (relleno de la charola de 20/14 px a
+     16/10 px y separación al «LEER MÁS» de 10 px a 6 px; en móvil,
+     en la regla de abajo). Texto, tamaño de letra, fondo del
+     sitio y «LEER MÁS» se conservan; los sumarios de las demás
+     entradas no se tocan. */
+  .ks-scope .featured-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-top: 0;
+    padding: 16px 24px 10px;
+  }
+  .ks-scope .featured-panel .post-body { margin-top: 0; }
+  /* El sumario de la principal lleva el mismo tamaño de letra que el
+     sumario de Día de Muertos en su tarjeta del índice: 17 px en
+     escritorio y 9 px en móvil (regla de móvil abajo). Todos los
+     sumarios del índice quedan igualados al de Muertos. */
+  .ks-scope .featured-panel .post-body .index-excerpt { text-align: justify; font-size: var(--cms-tam-blog-esc-sumario-principal, 17px); line-height: 1.5; margin: 0; }
+  .ks-scope .featured-panel .post-actions { margin-top: 6px; }
+  .ks-scope .share-menu--up { top: auto; bottom: calc(100% + 4px); }
+  @media (max-width: 640px) {
+    .ks-scope .featured-post { margin-top: 24px; aspect-ratio: auto; }
+    /* Celular: la foto se respeta completa en su proporción real (1600×1067);
+       va en flujo, sin object-fit que la recorte, y el texto queda como capa encima. */
+    .ks-scope .featured-photo { min-height: 0; display: grid; background: #04070a; }
+    .ks-scope .featured-bg { position: static; grid-area: 1 / 1; align-self: start; width: 100%; height: auto; }
+    .ks-scope .featured-content { grid-area: 1 / 1; }
+    .ks-scope .featured-content { padding: 26px 16px 18px; gap: 22px; }
+    /* Recorte combinado solo en móvil y solo en la charola del sumario
+       de la principal de Roman: relleno de 16 px arriba y 10 px abajo
+       a 10 px arriba y 8 px abajo; separación entre el sumario y
+       «LEER MÁS» de 10 px a 4 px; interlineado del sumario de 1.65
+       a 1.5; alto mínimo de «LEER MÁS» de 40 px a 20 px.
+       Apretado un poco más a petición de Oscar, en móvil y
+       escritorio: relleno de 10/8 px a 8/6 px, separación al
+       «LEER MÁS» de 4 px a 2 px e interlineado de 1.5 a 1.4,
+       conservando texto, tamaño de letra y «LEER MÁS». */
+    .ks-scope .featured-panel { padding: 8px 16px 6px; }
+    .ks-scope .featured-panel .post-actions { margin-top: 2px; }
+    .ks-scope .featured-panel .read-more { min-height: 20px; }
+    .ks-scope .featured-title { font-size: var(--cms-tam-blog-mov-titulo-principal, 13px); }
+    .ks-scope .featured-panel .post-body .index-excerpt { font-size: var(--cms-tam-blog-mov-sumario-principal, 9px); line-height: 1.4; }
+    .ks-scope .featured-head { top: 74px; left: 16px; max-width: 700px; }
+    .ks-scope .featured-share { top: 12px; right: 12px; gap: 6px; }
+    .ks-scope .featured-bottom { flex-direction: column; align-items: center; gap: 14px; }
+    .ks-scope .fb-spacer { display: none; }
+    .ks-scope .fb-side { align-self: flex-end; }
+  }
+
+  /* ---------- Principal en móviles táctiles: botones de compartir de 16 px y título (la cabeza) de 13 px, solo en dispositivos táctiles sin hover (Apple o Android, grandes o chicos); en escritorio no se mueve nada ---------- */
+  @media (hover: none) and (pointer: coarse) {
+    .ks-scope .featured-share .share-icon-btn { width: 16px; height: 16px; }
+    .ks-scope .featured-share .share-icon-btn svg { width: 7.5px; height: 7.5px; }
+    .ks-scope .featured-title { font-size: var(--cms-tam-blog-mov-titulo-principal, 13px); }
+    .ks-scope .featured-date { font-size: 7px; padding: 3px 8px; }
+    .ks-scope .featured-comments { font-size: 6.5px; }
+    .ks-scope .featured-panel .read-more { font-size: 8px; }
+    .ks-scope .featured-top .byline { font-size: 8px; }
+    /* La cabeza sale de la foto: va en flujo, arriba de ella, y su recuadro
+       turquesa queda sólido, sin transparencia. Los botones de compartir no
+       se mueven: siguen encima de la foto, arriba a la derecha. La cabeza
+       queda en position:relative sin desplazamiento (top/left en auto)
+       solo para servir de referencia a la fecha. */
+    .ks-scope .featured-head { position: relative; top: auto; left: auto; margin-top: 0; padding: 16px 16px 12px; }
+    .ks-scope .featured-head .featured-title { background: var(--turq); }
+    /* Solo la fecha baja dentro de la foto, arriba a la izquierda, centrada
+       verticalmente con los botones de compartir: top:100% es el borde
+       inferior de la cabeza, es decir, el borde superior de la foto; los
+       23.5 px son el centro de los botones (16 px de su parte superior +
+       7.5 px, la mitad de sus 15 px de alto), y el translateY(-50%) centra
+       la fecha sobre ese punto sin importar su propio alto. */
+    .ks-scope .featured-date {
+      position: absolute;
+      left: 16px;
+      top: calc(100% + 23.5px);
+      transform: translateY(-50%);
+      margin: 0;
+      z-index: 2;
+    }
+  }
+  /* En pantallas táctiles de hasta 640 px los botones de compartir van a
+     12 px de la parte superior de la foto (no a 16 px), así que su centro
+     —y el de la fecha— queda a 12 + 7.5 = 19.5 px de ese borde. */
+  @media (hover: none) and (pointer: coarse) and (max-width: 640px) {
+    .ks-scope .featured-date { top: calc(100% + 19.5px); }
+  }
+
+  /* ---------- Índice de entradas (como en Blogger: título, fecha, foto de portada y resumen con «LEER MÁS») ---------- */
+  .ks-scope .chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #06222b;
+    background: var(--teal);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  /* El óvalo de etiqueta es un botón que filtra el índice por esa
+     etiqueta, con el mismo filtro del menú lateral. Su aspecto no
+     cambia: se le quitan solo los rasgos propios de un botón
+     (fuente, interlineado, borde y apariencia del sistema) para que
+     se vea exactamente como el óvalo de siempre. */
+  .ks-scope button.chip {
+    min-height: 0;
+    font-family: inherit;
+    line-height: inherit;
+    border: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .ks-scope button.chip:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  /* Etiquetas al final del interior de cada entrada: el título
+     «Etiquetas:» (sin emoji) y luego los óvalos. */
+  .ks-scope .post-tags { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  /* Solo las etiquetas del índice: van debajo de la fila COMPARTIR /
+     PUBLICAR COMENTARIO / LEER MÁS, arriba de la línea separadora de
+     la tarjeta. Solo se les da su separación de arriba; su texto y su
+     función de filtrar no cambian. Las etiquetas del interior no se
+     tocan. */
+  .ks-scope .index-post .index-tags { margin-top: 16px; }
+  /* Solo los óvalos de las etiquetas del índice: letra de 8 px en
+     escritorio (antes 10 px). En móvil bajan a 3.5 px con la regla del
+     bloque @media de abajo. Su posición, su texto y su función de
+     filtrar no cambian; los óvalos del interior no se tocan. */
+  .ks-scope .index-post .chip { font-size: 8px; }
+  /* «Etiquetas:» a 10 px, en móvil y en escritorio (regla base,
+     sin @media: rige en los dos). */
+  .ks-scope .post-tags-label { font-weight: 600; font-size: 10px; }
+  /* Solo los óvalos al final del interior de cada entrada (dentro de
+     .post-view, junto a «Etiquetas:»): a la mitad de tamaño, en móvil
+     y en escritorio — letra de 12 px a 6 px y relleno de 3px 10px a
+     1.5px 5px. El texto, la función de filtrar y todo lo demás no
+     cambian; los óvalos del índice no se tocan. */
+  .ks-scope .post-view .post-tags .chip { font-size: 6px; padding: 1.5px 5px; }
+  /* Solo en escritorio: «Etiquetas:» sube de 10 px a 15 px y los
+     óvalos al final de las entradas suben de 6 px a 9 px — por
+     proporción con móvil: 15 por 6 entre 10 = 9. En móvil no se
+     toca nada: rigen las reglas base de arriba («Etiquetas:» a
+     10 px y óvalos a 6 px). Los óvalos del índice y su función de
+     filtrar no cambian. */
+  @media (min-width: 641px) {
+    .ks-scope .post-tags-label { font-size: 15px; }
+    .ks-scope .post-view .post-tags .chip { font-size: 9px; }
+  }
+  /* ---------- Tubo separador entre la principal y las no principales ----------
+     Solo en el índice, entre la charola de la principal y la primera
+     entrada no principal, en móvil y escritorio. Pantalla futurista
+     fina y sutil, como el ejemplo de Oscar pero sin tanto elemento.
+     Composición probada a petición de Oscar con los colores exactos
+     ya presentes en la barra del encabezado de su captura: la
+     tipografía pasa al blanco de «by kellerEToro | Kellǝr's Shots»
+     (var(--title)) con el ▲ en el azul claro de esa barra
+     (var(--turq)), y la pantalla del tubo pasa a tener el color que
+     antes llevaba la tipografía, el turquesa de «Blog» y su
+     subrayado en la barra (var(--turq)), más brillante y nítido
+     sobre el fondo oscuro de la barra (rgba(10, 18, 25, …)),
+     sin destellos de luz: nada de resplandores difusos, el brillo
+     va en el borde, las esquinas HUD, la retícula de puntos y el
+     degradado interior, como una pantalla futurista.
+     Ajuste pedido por Oscar (opción 1): los colores deben
+     asemejarse al blog / sitio en vivo, sin pasar a la paleta
+     exacta LENSMAN. Por eso solo el fondo —retícula de puntos,
+     degradado interior y sombra interior— usa el turquesa ya
+     presente en el blog, var(--turq) #68e2ec
+     (rgba(104, 226, 236, …)), el mismo del borde y de «Blog»
+     en la barra. Borde, esquinas HUD, texto, ▲ y animación
+     quedan como estaban.
+     Última prueba pedida por Oscar: solo la película
+     semitransparente del tubo —los dos tramos centrales del
+     degradado interior— va al color del sumario principal,
+     #2dd4bf (rgba(45, 212, 191, …)), pero casi invisible:
+     su presencia baja de 0.88 y 0.94 a 0.05 y 0.07, en las
+     mismas posiciones (42% y 74%). Retícula, borde,
+     esquinas HUD, sombra interior, texto, ▲ y animación
+     no se tocan.
+     Prueba pedida por Oscar: se quita del todo la
+     película general de brillo de la pantalla, todo el
+     degradado de veladura —los tramos centrales en el
+     color del sumario principal y también el degradado
+     turquesa de fondo que quedaba debajo (0.3 a 0.2)—
+     y el resplandor interior, para ver si ese doble
+     brillo es el ruido. La pantalla queda con su fondo
+     oscuro sin veladura; retícula, borde, esquinas HUD,
+     brillo propio de la letra, su resplandor corto,
+     filo, texto, velocidades, gusano y corchetes no
+     se tocan.
+     Ajuste pedido por Oscar: a los azules turquesa del
+     fondo, la retícula de puntos, se les permite un
+     poquito de brillo leve solo en los puntos, en móvil
+     y escritorio (regla base, sin @media): el núcleo de
+     cada punto sube un poco (0.38 → 0.50 y 0.22 → 0.32)
+     y cada punto lleva un halo corto pegado a él que se
+     apaga del todo a los 2.6 px, antes de tocar al punto
+     vecino, para no regresar la película general ni la
+     veladura ni el doble brillo que era el ruido. Letra,
+     gusano, texto, velocidades, corchetes, borde, filo,
+     logos, nombres y animación en lo demás no se tocan.
+     Ajuste pedido por Oscar: no se cancela el brillo de
+     los puntos; se reduce solo el brillo hacia afuera de
+     los mismos, el halo alrededor de cada punto, en móvil
+     y escritorio (regla base, sin @media). El núcleo de
+     cada punto queda intacto (0.50 y 0.32 hasta 1.0625 px)
+     y solo bajan y se recogen los tramos exteriores del
+     halo (0.14 → 0.06 y 0.04 → 0.015; 0.09 → 0.04 y
+     0.03 → 0.01), apagándose del todo a los 2.2 px en vez
+     de a los 2.6 px, sin regresar la película general ni
+     la veladura. Nada más se toca. */
+  /* Opción A elegida por Oscar: solo el filo/marco de la pantalla
+     toma las orillas del ejemplo de pantalla futurista que
+     adjuntó, adaptadas a nuestros colores (turquesa var(--turq)
+     y teal del sumario sobre el fondo oscuro del sitio); el
+     resto de la pantalla queda como el nuestro. Las tapas
+     laterales sobresalen un poco arriba y abajo, como en el
+     ejemplo, y las reglitas de marcas van fuera, centradas
+     arriba y abajo, así que el tubo ya no recorta su marco
+     (overflow visible); el texto sigue recortado por su
+     ventana. La ventana del texto se recoge hacia adentro,
+     tras la línea interior de la pantalla, con margen para
+     que el filo no se coma el texto al entrar ni al salir.
+     Tipografía digital, su color y su brillo en la letra, la
+     película, el fondo en lo demás y la animación no se tocan.
+     Ajuste pedido por Oscar: la orilla de la pantalla va al
+     mismo grueso que la línea de la charola de sumario, que
+     mide 1 px. El borde del tubo ya mide 1 px, pero las dos
+     sombras interiores de 1 px (arriba y abajo) lo duplicaban
+     a la vista, así que se quitan solo esas dos líneas de
+     sombra y la orilla queda en 1 px, en móvil y escritorio
+     (regla base, sin @media). Los corchetes laterales no se
+     tocan, ni el color de la orilla, ni el resplandor
+     interior del fondo, ni la línea interior, ni la
+     tipografía digital, su color o su brillo, ni la
+     película, ni el fondo en lo demás, ni la animación. */
+  /* Pantalla apretada un poquito en vertical a petición de Oscar:
+     el alto baja de 38.25 px a 34.25 px en escritorio y de 30 px
+     a 27 px en móvil (regla de móvil abajo), sin apretar la letra:
+     texto, tamaño, su posición medio punto arriba, gusano, puntos
+     y corchetes se conservan tal cual; la línea interior se
+     recoge con la pantalla porque su inset no cambia. */
+  .ks-scope .tubo-separador {
+    position: relative;
+    max-width: 990px;
+    margin: 24px auto 0;
+    height: 34.25px;
+    overflow: visible;
+    border: 1px solid rgba(104, 226, 236, 0.9);
+    border-radius: 4.25px;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle, rgba(104, 226, 236, 0.50) 1.0625px, rgba(104, 226, 236, 0.06) 1.45px, rgba(104, 226, 236, 0.015) 1.9px, transparent 2.2px),
+      radial-gradient(circle, rgba(104, 226, 236, 0.32) 1.0625px, rgba(104, 226, 236, 0.04) 1.45px, rgba(104, 226, 236, 0.01) 1.9px, transparent 2.2px);
+    background-position: 0 0, 3.7188px 3.7188px;
+    background-size: 7.4375px 7.4375px, 7.4375px 7.4375px;
+  }
+  /* Línea interior de la pantalla, como la del ejemplo: un
+     rectángulo fino insetado del marco. Sus lados verticales
+     marcan hasta dónde llega el filo; el texto corre por
+     dentro de ella, sin tocarla. */
+  .ks-scope .tubo-separador::before {
+    content: "";
+    position: absolute;
+    inset: 4.25px 42.5px;
+    border: 1px solid rgba(104, 226, 236, 0.4);
+    border-radius: 2.125px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  /* Orillas laterales del ejemplo, adaptadas: tapa en forma de
+     corchete con brazos arriba y abajo, cortes diagonales,
+     muescas en el borde exterior y rayitas de ventilación en
+     la barra vertical, en el turquesa de «Blog» y su subrayado
+     en la barra, con el interior oscuro del sitio y un acento
+     teal. La derecha es la misma tapa espejada. Sobresalen
+     4 px arriba y abajo del tubo, como en el ejemplo. */
+  .ks-scope .tubo-orilla {
+    position: absolute;
+    top: 50%;
+    width: 38.25px;
+    height: 46.75px;
+    transform: translateY(-50%);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .ks-scope .tubo-orilla--izq { left: -2.125px; }
+  .ks-scope .tubo-orilla--der { right: -2.125px; transform: translateY(-50%) scaleX(-1); }
+  /* Brillo de los corchetes subido a petición de Oscar (opción B):
+     solo el relleno y las rayitas pasan a versiones más luminosas
+     de sus mismos colores —el turquesa de var(--turq) a #a3f2fb y
+     el teal del acento a #7ff5dc—, sin resplandor alrededor y sin
+     tocar su forma, su tamaño ni la orilla de la pantalla. */
+  .ks-scope .tubo-orilla .orilla-marco { fill: #a3f2fb; }
+  .ks-scope .tubo-orilla .orilla-interior { fill: var(--bg); }
+  .ks-scope .tubo-orilla .orilla-corte { fill: var(--bg); }
+  .ks-scope .tubo-orilla .orilla-raya { stroke: #a3f2fb; stroke-width: 1.4; stroke-linecap: round; }
+  .ks-scope .tubo-orilla .orilla-acento { fill: #7ff5dc; }
+  /* Reglitas de marcas del ejemplo, centradas fuera de la
+     pantalla, arriba y abajo, desvanecidas en sus extremos.
+     Alargadas a petición de Oscar: primero de la primera
+     raya morada de su captura (~19 % del ancho del tubo) a
+     la segunda (~83 %), es decir 64 % centradas, y luego
+     un poco más de ambos lados, a 72 % centradas (de ~14 %
+     a ~86 %), en móvil y escritorio. El gusano corre en
+     sentido contrario a las letras: ellas van a la
+     izquierda y las marcas a la derecha, desplazando el
+     fondo un periodo completo (6 px) en bucle sin salto.
+     Su velocidad era la que llevaban las letras antes de
+     bajarlas a la mitad: la cinta medía ~911 px por copia
+     a 16 px y tardaba 32 s en recorrerla, ~28.5 px/s, así
+     que cada periodo de 6 px tardaba 6 / 28.5 ≈ 0.211 s en
+     escritorio; en móvil la copia medía ~740 px a 13 px
+     en 24 s, ~30.8 px/s, y el periodo tardaba ≈ 0.195 s
+     (regla de móvil abajo). A petición de Oscar, ambas
+     velocidades bajaron luego a la mitad: el periodo del
+     gusano pasa a 0.422 s en escritorio y a 0.39 s en
+     móvil. Antes del sondeo con familia y amigos, ambas
+     velocidades bajan otra vez a la mitad: el periodo del
+     gusano pasa a 0.844 s en escritorio y a 0.78 s en
+     móvil, conservando los sentidos contrarios. Agregado
+     tras esa disminución, pedido por Oscar: ambas
+     velocidades bajan de nuevo a la mitad, así que el
+     periodo del gusano pasa a 1.688 s en escritorio y a
+     1.56 s en móvil, conservando los sentidos contrarios.
+     Solo
+     cambian el largo y esta velocidad; texto,
+     color, brillo, corchetes, orilla y
+     su grueso, triángulo, tipografía digital, película y
+     fondo en lo demás no se tocan. Igualación pedida
+     por Oscar: le gustan mucho ambas velocidades en
+     móvil y pide igualarlas en escritorio, así que el
+     periodo del gusano en escritorio pasa de 1.688 s
+     a 1.56 s, el mismo de móvil; como el periodo
+     desplaza 6 px en ambas, la velocidad en px/s
+     queda igual que en móvil, conservando el sentido
+     contrario a las letras. Móvil no se toca, ni nada
+     más del gusano. Pedido por Oscar: solo el gusano
+     más lento, móvil y escritorio, a la mitad de su
+     velocidad de ahora, como en las bajadas anteriores:
+     el periodo de móvil pasa de 1.56 s a 3.12 s (regla
+     base y regla de móvil de abajo) y el de escritorio
+     de 4.68 s a 9.36 s, conservando el sentido contrario
+     a las letras y las ramitas como quedaron. La
+     velocidad del texto corredizo y todo lo demás del
+     tubo no se tocan. */
+  .ks-scope .tubo-regla {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72%;
+    height: 5.3125px;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(104, 226, 236, 0.75) 0 1px, transparent 1px 6px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    animation: tubo-regla-corre 3.12s linear infinite;
+  }
+  .ks-scope .tubo-regla--arriba { top: -9.5625px; }
+  .ks-scope .tubo-regla--abajo { bottom: -9.5625px; }
+  @keyframes tubo-regla-corre {
+    from { background-position: 0 0; }
+    to { background-position: 6px 0; }
+  }
+  /* Ramitas quitadas solo en escritorio, pedido por Oscar:
+     ahí el tubo es más ancho y se le ven más que en móvil,
+     y pide que quede como lo tiene móvil, sin tantas. Solo
+     en escritorio el periodo de las reglitas pasa de 9 px
+     a 18 px, es decir la mitad de las ramitas que quedaban
+     (de ~79 a ~40 en los ~713 px de reglita del tubo de
+     990 px, cantidad parecida a la de móvil en su tubo
+     más angosto), conservando su mismo grueso de 1 px, su
+     color, su alto, su largo y su distancia. Para que la
+     velocidad igualada no cambie, el ciclo desplaza el
+     nuevo periodo completo (18 px) y su duración crece en
+     la misma proporción (1.56 × 18/6 = 4.68 s), así el
+     gusano sigue corriendo a los mismos px/s que en móvil
+     y en sentido contrario a las letras. En móvil no se
+     toca nada: rigen la regla base y la de móvil de abajo,
+     con periodo de 6 px y ciclo de 1.56 s. Velocidades
+     igualadas en lo demás, texto, espacio entre
+     caracteres, brillo, su intensidad y su expansión,
+     trazo fino interno negro, relleno, filo verde, el
+     gusano en lo demás, corchetes, orilla de la pantalla
+     y su grueso, triángulo, tipografía digital en lo
+     demás, película, fondo, logos, nombres, tipografía
+     general, el nicho, las etiquetas y todo lo demás no
+     se tocan. */
+  @media (min-width: 641px) {
+    .ks-scope .tubo-regla {
+      background: repeating-linear-gradient(90deg, rgba(104, 226, 236, 0.75) 0 1px, transparent 1px 18px);
+      animation: tubo-regla-corre-escritorio 9.36s linear infinite;
+    }
+    @keyframes tubo-regla-corre-escritorio {
+      from { background-position: 0 0; }
+      to { background-position: 18px 0; }
+    }
+  }
+  /* Ventana del texto recogida hacia adentro: empieza tras las
+     tapas laterales y la línea interior, con margen interior,
+     y el desvanecido de entrada y salida ocurre dentro de ese
+     margen, para que el filo de la pantalla no se coma el
+     texto. La cinta solo se recorta en una ventana más
+     angosta; su velocidad bajó a la mitad a petición de
+     Oscar (de 32 s a 64 s por vuelta en escritorio y de
+     24 s a 48 s en móvil), y el gusano quedó corriendo a
+     la velocidad que llevaban las letras antes. Luego
+     ambas bajaron otra vez a la mitad: las letras pasan
+     a 128 s por vuelta en escritorio y a 96 s en móvil,
+     conservando los sentidos contrarios. Antes del sondeo
+     con familia y amigos, ambas velocidades bajan otra vez
+     a la mitad: las letras pasan a 272 s por vuelta en
+     escritorio y a 192 s en móvil, conservando los
+     sentidos contrarios. Agregado tras esa disminución,
+     pedido por Oscar: ambas velocidades bajan de nuevo
+     a la mitad, así que las letras pasan a 544 s por
+     vuelta en escritorio y a 384 s en móvil, conservando
+     los sentidos contrarios. Igualación pedida por
+     Oscar: las letras en escritorio pasan a la misma
+     velocidad en px/s que en móvil. Como la copia de
+     escritorio es más ancha en la proporción de la
+     letra (17 px frente a 13 px, con las separaciones
+     en em), su duración no copia los 384 s de móvil
+     —eso las haría más rápidas en px/s que en móvil—,
+     sino 384 × 17/13 = 502.1538 s por vuelta,
+     conservando el sentido contrario al gusano. Móvil
+     no se toca, ni nada más de las letras. */
+  .ks-scope .tubo-ventana {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 46.75px;
+    right: 46.75px;
+    z-index: 1;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 23.375px, #000 calc(100% - 23.375px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 23.375px, #000 calc(100% - 23.375px), transparent);
+  }
+  .ks-scope .tubo-cinta {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    align-items: center;
+    animation: tubo-corre 502.1538s linear infinite;
+    will-change: transform;
+  }
+  /* Pausa en su totalidad al apuntar o tocar la pantalla,
+     como en escritorio: ahí el hover pausa y al retirar
+     el puntero vuelve a funcionar. En móvil el hover se
+     quedaba pegado tras tocarla y ya no volvía a
+     funcionar, así que el hover solo rige con puntero
+     fino que sí puede hover, y en táctil la pausa dura
+     solo mientras el dedo está sobre la pantalla
+     (:active y la clase tubo-tocado que pone el toque):
+     al levantarlo, letras y gusano vuelven a funcionar,
+     como en escritorio. Nada más se toca. */
+  @media (hover: hover) and (pointer: fine) {
+    .ks-scope .tubo-separador:hover .tubo-cinta, .ks-scope .tubo-separador:hover .tubo-regla { animation-play-state: paused; }
+  }
+  .ks-scope .tubo-separador:active .tubo-cinta, .ks-scope .tubo-separador:active .tubo-regla, .ks-scope .tubo-separador.tubo-tocado .tubo-cinta, .ks-scope .tubo-separador.tubo-tocado .tubo-regla { animation-play-state: paused; }
+  /* Opción C elegida por Oscar: el blanco se perdía sobre la
+     pantalla brillante, así que el texto va más grueso y con un
+     resplandor oscuro detrás que lo separa de la pantalla, sin
+     tocar la pantalla ni ningún otro elemento.
+     Prueba pedida por Oscar: ese filo estaba muy hacia afuera y
+     oscurecía el tubo, así que se recoge más pegado a la letra
+     (de 2/6/12px a 1/3px de desenfoque), conservando la
+     separación del texto. Solo cambia este text-shadow.
+     Prueba pedida por Oscar: la tipografía del tubo pasa de
+     Share Tech Mono (mono tecnológica) a DotGothic16, matriz
+     de puntos sencilla tipo pantalla digital / letrero LED,
+     que trae la é y el ▲ en ese mismo estilo. Solo cambia la
+     tipografía de este texto: familia, tamaño (16px en
+     escritorio, su retícula nativa), peso (400, su único peso,
+     sin negrita sintética que embarre los puntos) y
+     espaciado entre letras, ajustado para que el ancho total
+     de la cinta —y con él la velocidad de la animación, que
+     no se toca— quede como estaba. El filo (text-shadow),
+     la película, el fondo y todo lo demás quedan intactos.
+     Color elegido por Oscar: solo el color del texto del tubo
+     pasa del blanco al color del sumario principal, #2dd4bf,
+     en móvil y escritorio (regla base, sin @media). El ▲
+     conserva su turquesa y el filo no se toca.
+     Más galleta al brillo, pedido por Oscar, aplicado a la
+     letra misma y no alrededor: el brillo va en el relleno
+     de la letra, que pasa de #2dd4bf a su versión más
+     luminosa #6bf2d8, y se quitan las capas de resplandor
+     de color que rodeaban el texto. El filo oscuro pegado
+     a la letra se conserva tal cual, en móvil y escritorio.
+     Fuente, película, fondo y animación no se tocan.
+     Brillo de la tipografía subido otra vez a petición de
+     Oscar (opción A, junto con el de los corchetes): solo el
+     relleno de la letra pasa de #6bf2d8 a su versión aún más
+     luminosa #9ffbe7, en móvil y escritorio, sin resplandor
+     alrededor. El ▲ conserva su turquesa y el filo oscuro,
+     la fuente, la película, el fondo y la animación no se
+     tocan.
+     Más galleta todavía, pedido por Oscar: solo el relleno
+     de la letra sube de #9ffbe7 a #d2fff2, en móvil y
+     escritorio, sin resplandor alrededor. Corchetes, orilla
+     y su grueso, el ▲, el filo oscuro, la fuente, la
+     película, el fondo y la animación no se tocan.
+     Corrección pedida por Oscar: esos pasos blanquearon la
+     letra y corrieron el tono hacia el verde-amarillo
+     (#d2fff2, tono 162.7°). Solo el relleno de la letra
+     —y su punto separador, que va del mismo color— regresa
+     al tono exacto del verde del sumario principal
+     (#2dd4bf, tono 172.5°) y desde ahí sube en brillo y
+     fuerza sin agregar blanco: #19ffe2 conserva ese mismo
+     tono 172.5°, con el verde al máximo (212 → 255) y más
+     saturación (78.8 % → 90.2 %), en móvil y escritorio
+     (regla base, sin @media), con el brillo en la letra
+     misma y sin resplandor alrededor. Sumario principal,
+     corchetes, orilla y su grueso, el ▲, el filo oscuro,
+     la fuente, la película, el fondo y la animación no se
+     tocan.
+     Otro poco más de brillo, pedido por Oscar, como el de
+     esa corrección: solo el relleno de la letra —y su punto
+     separador— sube de #19ffe2 a #32ffe5, en móvil y
+     escritorio (regla base, sin @media). El verde sigue al
+     máximo (255) y el tono se conserva en el del sumario
+     principal (172.4° frente a 172.5°), sin correrse a
+     amarillo ni blanquearse: sube la luminosidad
+     (54.9 % → 59.8 %) en la letra misma, sin resplandor
+     alrededor. Sumario principal, corchetes, orilla y su
+     grueso, el ▲, el filo oscuro, la fuente, la película,
+     el fondo y la animación no se tocan.
+     Brillo al doble, pedido por Oscar («más galleta, sin
+     miedo»): solo el relleno de la letra —y su punto
+     separador— sube de #32ffe5 a #66ffec, en móvil y
+     escritorio (regla base, sin @media). Es el doble del
+     paso anterior de luminosidad (59.8 % → 70.0 %, frente
+     al +4.9 % de la vez pasada) conservando el tono exacto
+     del verde del sumario principal (172.5°) y la
+     saturación al máximo (100 %), sin correrse a amarillo
+     ni blanquearse, con el brillo en la letra misma y sin
+     resplandor alrededor. Velocidades del gusano y de las
+     letras, el gusano, corchetes, orilla y su grueso, el
+     ▲, el filo oscuro, la fuente, la película, el fondo
+     y todo lo demás no se tocan.
+     Opción A elegida por Oscar: el brillo propio de la
+     letra en pantalla encendida, como resplandor pegado
+     a la letra y corto, sin irse lejos alrededor. Solo
+     se agregan capas de luz en el mismo verde —el de la
+     letra, #66ffec, pegado a ella, y el del sumario
+     principal, #2dd4bf, en la capa corta de afuera—,
+     conservando el filo oscuro de 1 px que define los
+     puntos y la sombra de abajo. En móvil el resplandor
+     va un poco más corto, en proporción a la letra. El
+     ▲ conserva su sombra anterior tal cual, para que no
+     cambie. Color de la letra, velocidades del gusano y
+     de las letras, el gusano, corchetes, orilla y su
+     grueso, la fuente, la película, el fondo y todo lo
+     demás no se tocan.
+     Filo del mismo verde a cada carácter, idea de Oscar
+     para contrarrestar que el brillo casi se va a blanco
+     y afirmar y dar carácter al texto: cada carácter
+     —incluido el punto separador— lleva un filo de 1 px
+     en el verde del sumario principal, #2dd4bf, el mismo
+     tono de la letra pero saturado y más profundo, así
+     el centro sigue luminoso como pantalla encendida y
+     el borde lo afirma en verde. El resplandor corto
+     pegado a la letra se conserva tal cual. En móvil el
+     filo va un poco más fino, en proporción a la letra.
+     El ▲ queda exento del filo y conserva su sombra
+     anterior tal cual, para que no cambie. Color de la
+     letra en lo demás, velocidades del gusano y de las
+     letras, el gusano, corchetes, orilla y su grueso, la
+     tipografía digital en lo demás, la película, el
+     fondo y todo lo demás no se tocan.
+     Prueba B y C elegida por Oscar: el brillo quedó
+     perfecto pero junta los caracteres y no se distingue
+     cada uno. Sin bajar el brillo ni tocar el relleno
+     (#66ffec) ni el resplandor, solo dos cosas: B) un
+     poco más de separación entre caracteres
+     (letter-spacing 0.04em → 0.09em, en móvil y
+     escritorio) y C) el filo de cada carácter en un
+     verde un poco más oscuro, de #2dd4bf a #14b8a6
+     (mismo tono, un paso más profundo), para que cada
+     carácter se recorte contra el brillo. El grosor del
+     filo no cambia (1 px escritorio, 0.85 px móvil; en
+     móvil solo se declara el grosor y el color se hereda
+     de la regla base). El ▲ queda exento del filo y
+     conserva su sombra tal cual. Brillo y color de la
+     letra en lo demás, velocidades del gusano y de las
+     letras, el gusano, corchetes, orilla y su grueso, el
+     triángulo, la tipografía digital en lo demás, la
+     película, el fondo y todo lo demás no se tocan.
+     Trazo fino interno azul noche, idea de Oscar para que
+     cada carácter se distinga sin bajar el brillo: una
+     copia exacta del texto va encima, en posición absoluta
+     para no mover el ancho de la cinta ni su velocidad,
+     con el relleno transparente y solo un trazo fino
+     (0.6 px en escritorio) en azul noche #0b1d4d pegado
+     al borde interno de cada carácter —incluido el punto
+     separador—. Como el trazo es más fino que el filo
+     verde de 1 px, el verde sigue asomando por fuera y el
+     azul noche recorta cada carácter por dentro. El ▲
+     queda exento también de este trazo y conserva su
+     sombra tal cual. Brillo, relleno, resplandor,
+     separación entre caracteres y filo verde en lo demás,
+     velocidades del gusano y de las letras, el gusano,
+     corchetes, orilla y su grueso, el triángulo, la
+     tipografía digital en lo demás, la película, el
+     fondo y todo lo demás no se tocan.
+     Expansión del brillo reducida un poco, leve, pedido
+     por Oscar: el resplandor entre caracteres se juntaba
+     y no ayudaba a distinguirlos. Sin tocar su intensidad
+     —mismos colores y mismas opacidades en cada capa—,
+     solo se recogen un poco los radios exteriores del
+     resplandor (escritorio: 5 → 4 px y 8 → 6 px; móvil:
+     4 → 3 px y 6 → 4.5 px). La capa pegada de 2 px, el
+     filo oscuro de 1 px y la sombra de abajo quedan tal
+     cual. Intensidad del brillo, trazo fino interno
+     negro, relleno, separación entre caracteres, filo
+     verde, velocidades del gusano y de las letras, el
+     gusano, corchetes, orilla y su grueso, el triángulo,
+     la tipografía digital en lo demás, la película, el
+     fondo y todo lo demás no se tocan.
+     Un poco más de espacio entre carácter y carácter,
+     pedido por Oscar (letter-spacing 0.09em → 0.13em, en
+     móvil y escritorio), para que cada carácter se
+     distinga mejor. La copia del trazo fino interno lo
+     hereda, así que sigue pegada al texto. Brillo, su
+     intensidad y su expansión, trazo fino interno negro,
+     relleno, filo verde, velocidades del gusano y de las
+     letras, el gusano, corchetes, orilla y su grueso, el
+     triángulo, la tipografía digital en lo demás, la
+     película, el fondo y todo lo demás no se tocan.
+     Otro espacio igual al aplicado entre cada carácter,
+     pedido por Oscar: la separación entre caracteres se
+     duplica (letter-spacing 0.13em → 0.26em, en móvil y
+     escritorio) y los espacios naturales del texto
+     también reciben ese espacio extra (word-spacing
+     0.13em), para que las palabras se separen a la par.
+     La copia del trazo fino interno hereda ambas
+     separaciones, así que sigue pegada al texto. Brillo,
+     su intensidad y su expansión, trazo fino interno
+     negro, relleno, filo verde, velocidades del gusano y
+     de las letras, el gusano, corchetes, orilla y su
+     grueso, el triángulo, la tipografía digital en lo
+     demás, la película, el fondo y todo lo demás no se
+     tocan.
+     Un espacio más en general a todo el texto, pedido
+     por Oscar para probar: otro espacio igual (0.13em)
+     entre cada carácter, sin olvidar uno solo
+     (letter-spacing 0.26em → 0.39em, en móvil y
+     escritorio), y también a los espacios naturales
+     del texto (word-spacing 0.13em → 0.26em). La copia
+     del trazo fino interno hereda ambas separaciones,
+     así que sigue pegada al texto. Brillo, su
+     intensidad y su expansión, trazo fino interno
+     negro, relleno, filo verde, velocidades del gusano
+     y de las letras, el gusano, corchetes, orilla y su
+     grueso, el triángulo, la tipografía digital en lo
+     demás, la película, el fondo y todo lo demás no se
+     tocan.
+     Letra 1 px más grande, aprobado por Oscar: la
+     letra sube de 16 a 17 px en escritorio y de 13 a
+     14 px en móvil, y toda la infraestructura de la
+     pantalla sube a la par en la misma proporción
+     (×17/16 en escritorio, ×14/13 en móvil) para que
+     quepa: alto del tubo, línea interior, corchetes,
+     reglitas y su distancia, ventana y su desvanecido,
+     retícula, radios y sombra interior. El espacio
+     entre caracteres y entre palabras va en em, así
+     que conserva su proporción solo; el brillo
+     conserva colores e intensidad y solo sus radios
+     crecen en proporción, igual que el filo verde y
+     el trazo fino interno negro. La cinta se ensancha
+     en la misma proporción, así que su duración crece
+     en esa proporción (128 → 136 s en escritorio,
+     96 → 103.3846 s en móvil) para que la velocidad
+     de las letras en px/s quede exactamente como
+     estaba; el gusano conserva periodo y duración,
+     así que su velocidad tampoco cambia. La orilla
+     sigue en 1 px, como la línea de la charola, y el
+     ancho del tubo y sus márgenes no cambian, para
+     seguir alineado con la columna. Texto, relleno,
+     logos, nombres, tipografía general, el nicho, las
+     etiquetas y todo lo demás fuera de la pantalla
+     del tubo no se tocan.
+     Ajuste pedido por Oscar: el aumento de 1 px le vino
+     bien a escritorio y ahí se queda (17 px, con su
+     infraestructura como quedó), pero en móvil regresa
+     (14 → 13 px, con la infraestructura de la pantalla
+     de vuelta a su proporción anterior solo en móvil,
+     en la regla de móvil de abajo). Y en móvil y
+     escritorio se reduce otro poco la expansión del
+     brillo, sin tocar su intensidad —mismos colores y
+     mismas opacidades en cada capa—: solo se recogen
+     un poco los radios exteriores del resplandor
+     (escritorio: 4.25 → 3.71875 px y 6.375 → 5.3125 px;
+     móvil, ya de vuelta a su proporción: 3 → 2.625 px
+     y 4.5 → 3.75 px). La capa pegada, el filo oscuro
+     y la sombra de abajo quedan tal cual, y el ▲
+     conserva su sombra tal cual. Texto en lo demás,
+     espacio entre caracteres en proporción, trazo fino
+     interno negro en lo demás, relleno, filo verde en
+     lo demás, velocidades del gusano y de las letras
+     en lo demás, logos, nombres, tipografía general,
+     el nicho, las etiquetas y todo lo demás fuera de
+     la pantalla del tubo no se tocan. */
+  /* Texto un tantito hacia arriba en vertical, pedido por
+     Oscar, en móvil y escritorio: en escritorio sube 1 px
+     con top (el texto ya es relative, así la copia del
+     trazo sube con él sin capa transformada) y en móvil
+     sube 1 px más sobre el que ya llevaba (de -1 a -2 px,
+     en la regla de móvil de abajo). Medio punto más hacia
+     arriba, menos que el tantito anterior: escritorio de
+     -1 a -1.5 px y móvil de -2 a -2.5 px. Tamaño,
+     tipografía, color, brillo, filo, velocidades, gusano,
+     puntos turquesa y todo lo demás del tubo no se tocan. */
+  .ks-scope .tubo-texto {
+    position: relative;
+    top: -1.5px;
+    white-space: nowrap;
+    padding-right: 3.5em;
+    font-family: "DotGothic16", "IBM Plex Mono", monospace;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.39em;
+    word-spacing: 0.26em;
+    color: #66ffec;
+    -webkit-text-stroke: 1.0625px #14b8a6;
+    text-shadow:
+      0 0 1.0625px rgba(2, 8, 12, 0.95),
+      0 0 2.125px rgba(102, 255, 236, 0.95),
+      0 0 3.71875px rgba(45, 212, 191, 0.85),
+      0 0 5.3125px rgba(45, 212, 191, 0.45),
+      0 1.0625px 1.0625px rgba(0, 0, 0, 0.9);
+  }
+  .ks-scope .tubo-texto .tubo-punto { color: #66ffec; }
+  .ks-scope .tubo-texto .tubo-tri {
+    color: var(--turq);
+    -webkit-text-stroke: 0 transparent;
+    text-shadow:
+      0 0 1.0625px rgba(2, 8, 12, 0.95),
+      0 0 3.1875px rgba(2, 8, 12, 0.85),
+      0 1.0625px 1.0625px rgba(0, 0, 0, 0.9);
+  }
+  /* Copia del texto que lleva solo el trazo fino interno
+     azul noche: relleno transparente y sin sombra, para
+     no tocar el brillo, el relleno ni el resplandor de
+     la letra de abajo. Va en posición absoluta sobre el
+     texto, con su mismo relleno y alineación, así que no
+     cambia el ancho de la cinta ni la separación entre
+     caracteres. El punto separador lleva el trazo como
+     un carácter más; el ▲ queda exento. */
+  .ks-scope .tubo-trazo {
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    white-space: inherit;
+    text-align: inherit;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.6375px #000;
+    text-shadow: none;
+    pointer-events: none;
+  }
+  .ks-scope .tubo-trazo .tubo-punto { color: transparent; }
+  .ks-scope .tubo-trazo .tubo-tri {
+    color: transparent;
+    -webkit-text-stroke: 0 transparent;
+    text-shadow: none;
+  }
+  @keyframes tubo-corre {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  /* Anclaje de la pantalla, pedido por Oscar: cuando el scroll
+     llega a ella se queda fija debajo de la barra del sitio
+     (63 px: 62 de barra + 1 de su línea) y el contenido pasa
+     por debajo, en móvil y escritorio. La pantalla y la línea
+     de abajo van en una banda opaca del color del fondo, para
+     que el contenido desaparezca al cruzar esa línea —la misma
+     que divide cada nota en el índice: 1 px de var(--line) al
+     ancho de las notas, 990 px— y no se transparente tras el
+     tubo ni en los huecos de arriba y abajo. El recorrido de
+     la banda es solo el de las notas: su contenedor termina
+     donde termina la lista, justo antes de «Entradas más
+     populares», así que ahí se suelta y sube con la página en
+     vez de seguir hasta el final. En reposo nada se mueve: el
+     aire de arriba del tubo sigue sumando 24 px (10 del
+     contenedor + 14 de relleno de la banda, que de paso deja
+     la reglita de arriba sin meterse bajo la barra) y el de
+     abajo sigue sumando 20 px (12 hasta la línea + 1 de la
+     línea + 7 hasta la lista). Texto, espacio entre
+     caracteres, brillo, trazo, relleno, filo, velocidades,
+     gusano y sus ramitas, corchetes, orilla y su grueso,
+     triángulo, tipografía digital, película, fondo del tubo
+     y todo lo demás no se tocan. */
+  .ks-scope .tubo-recorrido { margin-top: 10px; }
+  .ks-scope .tubo-ancla {
+    position: sticky;
+    top: 63px;
+    z-index: 15;
+    background: var(--bg);
+    padding-top: 14px;
+  }
+  .ks-scope .tubo-ancla .tubo-separador { margin-top: 0; }
+  .ks-scope .tubo-linea {
+    max-width: 990px;
+    margin: 12px auto 0;
+    border-top: 1px solid var(--line);
+  }
+  /* Con el tubo en medio, la lista de no principales ya no necesita
+     todo su margen de arriba: el aire total se reparte entre el
+     tubo, su línea y la lista. Solo rige tras el tubo; en el
+     filtrado por etiquetas (sin tubo) la lista queda como estaba. */
+  .ks-scope .tubo-ancla + .post-list { margin-top: 7px; }
+  @media (max-width: 640px) {
+    .ks-scope .tubo-separador { height: 27px; margin-top: 18px; }
+    /* En móvil las orillas del ejemplo se achican con el tubo y
+       el margen interior del texto se recoge en proporción,
+       para que el filo tampoco se coma el texto en pantalla
+       chica. */
+    .ks-scope .tubo-separador::before { inset: 3px 32px; }
+    .ks-scope .tubo-orilla { width: 29px; height: 38px; }
+    .ks-scope .tubo-regla { width: 72%; height: 4px; animation-duration: 3.12s; }
+    .ks-scope .tubo-regla--arriba { top: -8px; }
+    .ks-scope .tubo-regla--abajo { bottom: -8px; }
+    .ks-scope .tubo-ventana {
+      left: 36px;
+      right: 36px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+    }
+    /* En móvil la letra es más chica, así que el filo recogido
+       va todavía más pegado a la letra. Centrado vertical
+       pedido por Oscar solo en móvil: el texto se veía
+       ligeramente cargado hacia abajo, así que sube 1 px
+       (translateY(-1px)) para quedar centrado en sentido
+       ↕️ dentro del tubo. En escritorio no se toca: rige la
+       regla base. Color de la letra, corchetes,
+       orilla y su grueso, triángulo, tipografía en lo demás,
+       película, fondo y animación no cambian. El resplandor
+       de la opción A también va en móvil, un poco más corto
+       en proporción a la letra, y el ▲ conserva su sombra
+       anterior de móvil tal cual. El filo verde de cada
+       carácter también va en móvil, un poco más fino en
+       proporción a la letra, y el ▲ queda exento. La prueba
+       B y C también va en móvil: misma separación extra
+       entre caracteres (hoy 0.26em) y el filo en el verde un
+       poco más oscuro (#14b8a6, heredado de la regla base;
+       aquí solo se declara el grosor). El trazo fino
+       interno azul noche también va en móvil, un poco más
+       fino en proporción a la letra (0.45 px; el color se
+       hereda de la regla base), y el ▲ queda exento. La
+       reducción leve de la expansión del brillo también
+       va en móvil (4 → 3 px y 6 → 4.5 px), con la misma
+       intensidad en cada capa y sin tocar nada más. El
+       poco más de espacio entre carácter y carácter
+       también va en móvil (0.09em → 0.13em), sin tocar
+       nada más. El otro espacio igual al aplicado entre
+       cada carácter también va en móvil (letter-spacing
+       0.13em → 0.26em), y los espacios naturales del
+       texto también reciben ese espacio extra
+       (word-spacing 0.13em), sin tocar nada más. El
+       espacio más en general a todo el texto también va
+       en móvil (letter-spacing 0.26em → 0.39em), y los
+       espacios naturales también reciben ese espacio
+       más (word-spacing 0.13em → 0.26em), sin tocar
+       nada más. La letra 1 px más grande también va en
+       móvil (13 → 14 px), con toda la infraestructura
+       de la pantalla en proporción (×14/13), el espacio
+       entre caracteres y el brillo en proporción, y la
+       duración de la cinta en proporción para que la
+       velocidad de las letras no cambie, sin tocar
+       nada más. Ajuste pedido por Oscar: en móvil la
+       letra regresa de 14 a 13 px y la infraestructura
+       de la pantalla regresa a su proporción anterior
+       solo en móvil (alto del tubo, línea interior,
+       corchetes, reglitas y su distancia, ventana y su
+       desvanecido, filo verde, trazo fino interno negro
+       y duración de la cinta, para que la velocidad de
+       las letras quede como estaba), y la expansión del
+       brillo se reduce otro poco sin tocar su
+       intensidad (radios exteriores 3 → 2.625 px y
+       4.5 → 3.75 px, ya en la proporción de vuelta).
+       En escritorio la letra se queda en 17 px con su
+       infraestructura como quedó, y ahí también se
+       reduce un poco la expansión del brillo. Sin tocar
+       nada más. */
+    /* Descuadre en móvil tras el anclaje, reportado por Oscar
+       con captura: la letra turquesa quedó en su sitio pero
+       la copia del trazo negro se despegó de ella, bajó
+       media línea y se estiró a lo ancho. En móvil el texto
+       subía 1 px con transform, y esa capa transformada
+       dentro de la banda anclada es la que descuadraba la
+       copia en el navegador del móvil. El mismo 1 px hacia
+       arriba va ahora con top (el texto ya es relative),
+       que mueve letra y copia juntas sin capa transformada,
+       y el tamaño de la letra se fija contra el inflado
+       automático de texto del móvil. En escritorio no se
+       toca nada: ahí el texto no lleva ese transform. */
+    .ks-scope .tubo-texto {
+      font-size: var(--cms-tam-blog-tubo, 13px); letter-spacing: 0.39em; word-spacing: 0.26em;
+      top: -2.5px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-text-stroke-width: 0.85px;
+      text-shadow:
+        0 0 1px rgba(2, 8, 12, 0.95),
+        0 0 2px rgba(102, 255, 236, 0.95),
+        0 0 2.625px rgba(45, 212, 191, 0.85),
+        0 0 3.75px rgba(45, 212, 191, 0.45),
+        0 1px 1px rgba(0, 0, 0, 0.9);
+    }
+    /* Solo el ▲ de abajo, hijo directo del texto: el de
+       la copia del trazo fino interno va exento, como en
+       escritorio. Sin el hijo directo, esta sombra de
+       móvil también caía sobre esa copia transparente y
+       su silueta oscura dejaba el triángulo negro en
+       móvil; así conserva su color turquesa, como en
+       escritorio, y su sombra de móvil tal cual. */
+    .ks-scope .tubo-texto > .tubo-tri {
+      color: var(--turq);
+      text-shadow:
+        0 0 1px rgba(2, 8, 12, 0.95),
+        0 0 2px rgba(2, 8, 12, 0.85),
+        0 1px 1px rgba(0, 0, 0, 0.9);
+    }
+    /* La copia del trazo, en móvil, con su tamaño, sus
+       separaciones y su posición fijados en explícito
+       —los mismos valores que hereda— para que quede
+       pegada a la letra turquesa y no se infle ni se
+       desplace dentro de la banda anclada. Su grueso
+       sigue en 0.45 px y el ▲ sigue exento. */
+    .ks-scope .tubo-trazo {
+      -webkit-text-stroke-width: 0.45px;
+      font-size: var(--cms-tam-blog-tubo, 13px);
+      letter-spacing: 0.39em;
+      word-spacing: 0.26em;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      left: 0;
+      top: 0;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      height: 100%;
+    }
+    .ks-scope .tubo-cinta { animation-duration: 384s; }
+    /* El anclaje también va en móvil, con los aires de móvil
+       intactos en reposo: arriba suman los 18 px de siempre
+       (6 del contenedor + 12 de relleno de la banda, que deja
+       la reglita de arriba sin meterse bajo la barra) y abajo
+       los 14 px de siempre (10 hasta la línea + 1 de la línea
+       + 3 hasta la lista). */
+    .ks-scope .tubo-recorrido { margin-top: 6px; }
+    .ks-scope .tubo-ancla { padding-top: 12px; }
+    .ks-scope .tubo-linea { margin-top: 10px; }
+    .ks-scope .tubo-ancla + .post-list { margin-top: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ks-scope .tubo-separador { height: auto; }
+    .ks-scope .tubo-ventana { position: static; margin: 0 46.75px; -webkit-mask-image: none; mask-image: none; }
+    .ks-scope .tubo-cinta { animation: none; width: auto; }
+    .ks-scope .tubo-regla { animation: none; }
+    .ks-scope .tubo-texto { white-space: normal; text-align: center; padding: 7.4375px 8.5px; }
+    .ks-scope .tubo-texto[aria-hidden="true"] { display: none; }
+  }
+  .ks-scope .post-list { margin-top: 40px; }
+  .ks-scope .index-post {
+    max-width: 990px;
+    margin: 0 auto;
+    padding: 6px 0 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ks-scope .index-post:last-child { border-bottom: 0; padding-bottom: 10px; }
+  .ks-scope .index-post + .index-post { padding-top: 24px; }
+  .ks-scope .index-post-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: clamp(18.5px, 3.24vw, var(--cms-tam-blog-esc-titulo-indice, 22px));
+    line-height: 1.3;
+    color: var(--turq);
+    margin: 14px 0 16px;
+    text-shadow: 0 0 20px rgba(104, 226, 236, 0.3), 0 0 52px rgba(45, 212, 191, 0.15);
+    text-wrap: balance;
+  }
+  .ks-scope .index-post-title a { color: inherit; text-decoration: none; }
+  .ks-scope .index-post-title a:hover { text-decoration: underline; }
+  .ks-scope .index-post-title--featured {
+    background: var(--turq);
+    color: #000;
+    text-shadow: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+  .ks-scope .post-body .index-excerpt { text-align: justify; font-size: var(--cms-tam-blog-esc-sumario-indice, 17px); }
+  /* El sumario de la principal de Roman, en el índice, también va en turquesa #2dd4bf. */
+  .ks-scope .featured-panel .post-body .index-excerpt { color: #2dd4bf; }
+  /* ---------- Índice: texto a la izquierda, foto de portada a la derecha (como en Blogger) ---------- */
+  .ks-scope .index-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .ks-scope .index-main { flex: 1 1 auto; min-width: 0; }
+  .ks-scope .index-post .post-head { text-align: left; padding-top: 0; }
+  .ks-scope .index-post .post-meta { justify-content: flex-start; }
+  /* Prueba en escritorio: la foto sube al 40% del ancho útil tras el
+     gap de 28 px (antes 37%); el resto del ancho es
+     para la columna de texto, que sigue con flex: 1 1 auto. En móvil
+     no se toca: la foto ya va al 35% en su propia regla. */
+  .ks-scope .index-cover {
+    flex: 0 0 calc((100% - 28px) * 0.40);
+    margin: 8px 0 0;
+  }
+  .ks-scope .index-cover img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  /* La foto del índice abre la foto misma, en grande (visor), no la
+     entrada: el botón ocupa toda la foto sin cambiar su tamaño
+     (la figura sigue con su 40% en escritorio y 35% en móvil). */
+  .ks-scope .index-cover button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  @media (max-width: 640px) {
+    /* En móvil la foto vuelve a la derecha del texto, lado a lado como en
+       escritorio: texto a la izquierda y foto a la derecha en el mismo
+       renglón, con la foto a un ancho que cabe junto al texto. */
+    .ks-scope .index-layout { flex-direction: row; gap: 16px; }
+    .ks-scope .index-cover { flex: 0 0 35%; margin-top: 0; }
+    /* Índice compacto solo en móvil: el sumario pasa a la izquierda con
+       interlineado 1.5 y los espacios verticales dentro de cada entrada
+       y entre entradas bajan aproximadamente a la mitad. LEER MÁS ya no
+       queda solo en un segundo renglón: la fila de acciones no se parte
+       y LEER MÁS se queda en el primer renglón, a la derecha. */
+    /* Espacio debajo del óvalo de la etiqueta, entre el óvalo y la
+       línea separadora de la tarjeta: el relleno de abajo de la
+       tarjeta baja de 27 px a 13 px, solo en móvil. En escritorio
+       no se toca nada: rige el relleno base de 54 px. El tamaño, el
+       texto, la posición y la función de las etiquetas no cambian. */
+    .ks-scope .index-post { padding-bottom: 13px; }
+    /* La última tarjeta no lleva línea propia (su borde de abajo es
+       0): la línea que se ve debajo de su óvalo es la de «Entradas
+       más populares», y el hueco entre el óvalo y esa línea lo forma
+       en su mayor parte el margen de arriba de esa sección
+       (56 px). Solo en móvil y solo cuando la sección va tras el
+       índice (.post-list), ese margen baja de 56 px a 20 px; en el
+       interior de las entradas la sección no sigue a .post-list y
+       no se toca, y en escritorio tampoco. */
+    .ks-scope .post-list + .popular, .ks-scope .tubo-recorrido + .popular { margin-top: 20px; }
+    .ks-scope .index-post + .index-post { padding-top: 22px; }
+    .ks-scope .index-post .index-post-title { margin: 7px 0 8px; font-size: var(--cms-tam-blog-mov-titulo-indice, 11px); }
+    .ks-scope .index-post .post-head { padding-bottom: 3px; }
+    /* Espacio de la fecha al sumario a la mitad: 3 px del relleno de
+       .post-head + 6 px de este margen = 9 px (antes 3 + 15 = 18 px). */
+    .ks-scope .index-post .post-body { margin-top: 6px; }
+    /* Espacio del sumario a los botones a la mitad: el margen de abajo
+       del sumario baja de 26 px a 13 px y, junto con los 4 px de arriba
+       de la fila de botones, suma 17 px (antes 26 + 9 = 35 px). */
+    .ks-scope .index-post .post-body .index-excerpt { text-align: left; line-height: 1.5; font-size: var(--cms-tam-blog-mov-sumario-indice, 9px); margin-bottom: 13px; }
+    .ks-scope .index-post .post-meta { font-size: 5px; }
+    .ks-scope .index-post .post-actions { margin-top: 4px; flex-wrap: nowrap; align-items: center; }
+    .ks-scope .index-post .actions-left { flex: 1 1 auto; min-width: 0; align-items: center; }
+    /* Solo en móvil y solo en las entradas del índice: el envoltorio de
+       COMPARTIR (.share-wrap) deja de aportar su alto extra (la línea de
+       texto heredada, más alta que el botón de 20 px, lo empujaba hacia
+       abajo) y la fila alinea los tres botones por el centro, sobre el
+       mismo eje. El botón no cambia de tamaño, orden, color ni
+       comportamiento, y en escritorio no se toca nada. */
+    .ks-scope .index-post .share-wrap { display: flex; }
+    .ks-scope .index-post .read-more { white-space: nowrap; }
+    /* Solo en móvil y solo en las entradas del índice: los tres botones
+       (COMPARTIR, PUBLICAR COMENTARIO y LEER MÁS) bajan de 15 px a 8 px
+       y su altura mínima baja a la mitad, de 40 px a 20 px, para que no
+       dejen tanto aire. En escritorio quedan en 15 px con 40 px de
+       altura mínima y la principal Roman no se toca. */
+    .ks-scope .index-post .action-link, .ks-scope .index-post .read-more { font-size: 8px; min-height: 20px; }
+    /* Solo en móvil y solo en las entradas del índice: las etiquetas
+       (por ejemplo EXPOSICIONES) bajan a 3.5 px, para probar.
+       En escritorio quedan en 8 px, la vista de entrada no se toca
+       y la principal Roman no se toca. */
+    .ks-scope .index-post .chip { font-size: 3.5px; }
+    /* Solo en móvil: la fila de etiquetas del índice, ya debajo de
+       los botones, lleva una separación de arriba menor, acorde
+       con los espacios compactos del índice en móvil. */
+    .ks-scope .index-post .index-tags { margin-top: 10px; }
+  }
+  .ks-scope .read-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 2px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .ks-scope .read-more:hover { text-decoration: underline; }
+
+  /* ---------- Fila de acciones del índice (COMPARTIR · PUBLICAR COMENTARIO · LEER MÁS) ---------- */
+  .ks-scope .post-actions {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .ks-scope .actions-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px 26px;
+    flex-wrap: wrap;
+  }
+  .ks-scope .action-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 2px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .ks-scope .action-link:hover { text-decoration: underline; }
+  .ks-scope .share-wrap { position: relative; }
+  .ks-scope .share-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 30;
+    min-width: 224px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  }
+  .ks-scope .share-menu[hidden] { display: none; }
+  .ks-scope .share-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+  .ks-scope .share-item:hover { background: var(--surface-2); color: var(--turq); }
+
+  /* ---------- Comentarios (vista de entrada) ---------- */
+  .ks-scope .comments {
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .ks-scope .comments h2 {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--title);
+    margin: 0 0 10px;
+  }
+  .ks-scope .comments p { color: var(--muted); margin: 0; }
+  .ks-scope .comments .fb-comments { display: block; width: 100%; }
+
+  /* ---------- Entrada completa ---------- */
+  .ks-scope .post-view { max-width: 760px; margin: 0 auto; }
+  .ks-scope .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 4px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    margin-top: 22px;
+  }
+  .ks-scope .back-link:hover { text-decoration: underline; }
+  .ks-scope .post-head { text-align: center; padding: 18px 0 6px; }
+  .ks-scope .post-head h1 {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 4.6vw, var(--cms-tam-blog-esc-titulo-interior, 38px));
+    line-height: 1.3;
+    color: var(--turq);
+    margin: 14px 0 16px;
+    text-shadow: 0 0 20px rgba(104, 226, 236, 0.3), 0 0 52px rgba(45, 212, 191, 0.15);
+    text-wrap: balance;
+  }
+  .ks-scope .post-head h1.featured-title {
+    background: var(--turq);
+    color: #000;
+    text-shadow: none;
+    padding: 14px 16px;
+    border-radius: 6px;
+  }
+  /* Solo en móvil y solo la cabeza del interior de la principal
+     (Roman, la del recuadro turquesa): baja de 24 px a 18 px. La
+     regla va dentro de @media (max-width: 640px) y solo alcanza
+     al h1 con la clase .featured-title, que en el interior solo
+     lleva la principal; las demás cabezas de interior se quedan
+     en 24 px en móvil, la cabeza de la principal en el índice usa
+     otras reglas y no cambia, y en escritorio no se toca nada. */
+  @media (max-width: 640px) {
+    .ks-scope .post-head h1.featured-title { font-size: 18px; }
+  }
+  /* Solo en móvil hasta 410 px y solo la cabeza del interior de
+     Hotel California (la única con la clase .hotel-cal-title):
+     baja de 24 px a 21 px, como estaba, para que con su
+     calibración de espacios duros quede en 2 renglones («Hotel
+     California,» / «Todos Santos, México»), sin partir «Todos
+     Santos» ni «México». Las demás cabezas de interior se quedan
+     en 24 px en móvil, el índice no se toca y en escritorio no
+     se toca nada: fuera de este @media rige el tamaño general
+     de .post-head h1. */
+  @media (max-width: 410px) {
+    .ks-scope .post-head h1.hotel-cal-title { font-size: 21px; }
+  }
+  .ks-scope .post-meta {
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; flex-wrap: wrap;
+    color: var(--muted); font-size: 14.5px;
+  }
+  .ks-scope .post-address {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    word-break: break-all;
+  }
+  .ks-scope .post-address span { color: var(--teal); }
+  /* Solo al interior de las entradas: cabeza (título, fecha, autor y
+     dirección) alineada a la izquierda. El índice ya va a la izquierda
+     con sus reglas .index-post; la destacada de Roman usa otras clases. */
+  .ks-scope .post-view .post-head { text-align: left; }
+  .ks-scope .post-view .post-meta { justify-content: flex-start; }
+  /* Las cabezas de interior van al tamaño general de .post-head h1
+     (24 px en pantallas angostas), con una sola excepción: la de
+     Hotel California, que hasta 410 px baja a 21 px (regla
+     .hotel-cal-title de arriba). Su cabeza va calibrada con
+     espacios duros en calibratedTitle: en el interior los bloques
+     son «Hotel California,» y «Todos Santos, México»; a 21 px
+     miden 247.8 px y 317 px en Lexend Mega 700 (medido con la
+     fuente real, con kerning), así que caben en el contenedor
+     móvil más angosto de ese rango (320 px en un teléfono de
+     360 px) y el corte queda en 2 renglones: «Hotel California,»
+     / «Todos Santos, México», sin partir «Todos Santos» ni
+     «México», sin palabra sola en el último renglón y sin
+     renglón terminado en preposición ni artículo. Al crecer el
+     contenedor el corte se mantiene, igual que en escritorio
+     (448.3 y 573.6 px a 38 px en los 760 px del interior). */
+  .ks-scope .post-body { margin-top: 30px; }
+  .ks-scope .post-body p {
+    text-align: justify;
+    margin: 0 0 26px;
+    font-size: 17.5px;
+  }
+  /* Cuerpo de TODAS las entradas igualado al de Día de Muertos,
+     solo en escritorio real: 26 px. La regla va sobre .post-view
+     (el interior de cualquier entrada), así que aplica igual a
+     las 5 entradas: Roman, Día de Muertos, Luna Rosa, Shakira y
+     Hotel California. Solo se activa con hover y puntero fino
+     (escritorio real), así que nunca se aplica en teléfono, ni
+     en horizontal ni en modo escritorio, donde el cuerpo se
+     queda en 17.5 px, como estaba. El sumario (.dm-summary)
+     queda fuera de esta regla y se mantiene en 19 px en
+     escritorio. */
+  @media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+    .ks-scope .post-view .post-body p:not(.dm-summary) { font-size: var(--cms-tam-blog-esc-cuerpo-interior, 26px); }
+  }
+  /* Prueba solo en escritorio real y solo en el interior de
+     Día de Muertos: la cabeza (el título) sube de 38 px a 40 px.
+     Se activa con la misma condición del cuerpo (hover y puntero
+     fino), así que en móvil no se aplica y la cabeza se queda en
+     24 px, como estaba. Las demás entradas no llevan la clase
+     .dm-post-view y no cambian. */
+  @media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+    .ks-scope .dm-post-view .post-head h1 { font-size: 40px; }
+  }
+  /* Prueba solo en el interior de Día de Muertos: SOLO las fotos
+     del cuerpo que van DESPUÉS de la charola del sumario bajan del
+     100% al 90% de ancho, centradas y sin recorte, en móvil y en
+     escritorio (sin @media: rige en los dos). La primera foto (la
+     de arriba, con el botón Compartir) queda FUERA de esta regla y
+     se mantiene al 100% de ancho, como estaba: va antes de la
+     charola, así que el selector de hermanos (.dm-summary-block ~
+     figure) no la alcanza. Se achica la figura completa y la
+     imagen la llena al 100%, así su proporción no cambia. Solo se
+     tocan el ancho y los márgenes laterales: los márgenes
+     verticales de 34 px no cambian, y el margen inferior de la
+     primera foto sigue en 0 (la charola va pegada a ella). Las
+     demás entradas no llevan la clase .dm-post-view y no
+     cambian. */
+  .ks-scope .dm-post-view .post-body .dm-summary-block ~ figure {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ks-scope .post-body a.hl-link { color: #68e2ec; font-weight: bold; text-decoration: none; }
+  .ks-scope .post-body .hl { color: #68e2ec; font-weight: bold; text-decoration: none; }
+  /* ---------- Sumario del interior de Día de Muertos (ajuste final fijo) ---------- */
+  /* La charola (cuadro con borde redondeado) es la misma de la principal
+     de Roman: mismo fondo, borde, radio y relleno del .featured-panel.
+     Dentro de la charola: el sumario en turquesa #2dd4bf, 19 px,
+     seminegritas, a la izquierda; y el autor a la derecha, dentro de un
+     óvalo visible con borde claro, alineado abajo junto a la última
+     línea del sumario. Ajuste final fijo: la charola va pegada a la
+     foto de arriba (sin margen arriba y sin el margen inferior de esa
+     foto) y con separación abajo, entre la charola y el cuerpo. */
+  .ks-scope .post-body figure:has(+ .dm-summary-block) { margin-bottom: 0; }
+  .ks-scope .dm-summary-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 24px 14px;
+    margin: 0 0 24px;
+  }
+  .ks-scope .post-body p.dm-summary {
+    color: #2dd4bf;
+    font-size: 19px;
+    font-weight: 600;
+    font-style: normal;
+    text-align: left;
+    line-height: 1.55;
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  /* Autor dentro de la charola, a la derecha, en un óvalo visible con
+     borde: conserva su aspecto de siempre (14.5 px, texto atenuado y
+     nombre en color de texto seminegritas), ahora centrado en el óvalo.
+     Prueba a petición de Oscar: el óvalo se reduce solo en su relleno
+     (de 9px 20px a 5px 14px) para que la charola no quede tan gruesa;
+     la letra, el borde y su posición no cambian. */
+  .ks-scope .dm-summary-block .dm-author-oval {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--text);
+    border-radius: 999px;
+    padding: 5px 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ks-scope .dm-summary-block .dm-author-oval strong { color: var(--text); font-weight: 600; }
+  /* Logos de compartir dentro de la charola del sumario (solo
+     móvil): por defecto están ocultos, así en escritorio la
+     charola queda como estaba (sumario + autor, sin logos) y
+     Compartir sigue sobre la foto. En móvil (regla @media de
+     abajo) se muestran abajo a la izquierda de la charola, en su
+     segundo renglón. Esta regla base va ANTES del bloque @media
+     de abajo para que la regla de móvil, con la misma
+     especificidad y escrita después, sí la gane en la cascada. */
+  .ks-scope .dm-share-in-summary {
+    display: none;
+    position: relative;
+    flex: 0 0 auto;
+    margin-right: auto;
+    text-align: left;
+  }
+  /* Solo escritorio (aprobado por Oscar): la charola deja de ser una
+     fila de dos columnas. El sumario ocupa el 100% del ancho de la
+     charola, como ya hace en móvil, y el óvalo del autor baja a un
+     segundo renglón dentro de la misma charola, abajo a la derecha,
+     conservando su estilo y su tamaño de 14.5 px. El sumario se queda
+     en 19 px, turquesa #2dd4bf, seminegritas, a la izquierda, y
+     Compartir se queda arriba a la derecha de la foto. En móvil no
+     se toca nada: rigen las reglas del bloque @media de abajo. */
+  @media (min-width: 641px) {
+    .ks-scope .dm-summary-block { flex-wrap: wrap; }
+    .ks-scope .post-body p.dm-summary { flex: 1 1 100%; }
+    .ks-scope .dm-summary-block .dm-author-oval { margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    /* Solo en móvil: la charola pasa a rejilla de dos columnas en su
+       segundo renglón. El sumario ocupa todo el ancho arriba
+       (columna 1 / -1). Abajo, en el segundo renglón, los 6 logos
+       solos de compartir quedan en la primera columna, a la
+       izquierda, y el óvalo del autor va en la segunda columna
+       centrado dentro de ella (justify-self: center, sin
+       desplazamiento). En escritorio no se
+       toca: rige el bloque min-width: 641px de arriba, con el autor
+       abajo a la derecha en su segundo renglón, como estaba, y sin
+       logos en la charola. */
+    .ks-scope .dm-summary-block { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 14px; align-items: center; }
+    .ks-scope .dm-share-in-summary { grid-column: 1; margin-right: 0; }
+    .ks-scope .dm-summary-block .dm-author-oval { grid-column: 2; justify-self: center; margin-left: 0; transform: none; }
+    /* Sumario en móvil a 11 px y autor del óvalo a 7 px, a petición
+       de Oscar. El cuerpo de todas las entradas baja a 12 px solo
+       en móvil (regla de abajo); en escritorio real el cuerpo es
+       de 26 px y el sumario de 19 px, sin tocarlos. */
+    .ks-scope .post-body p.dm-summary { font-size: 11px; grid-column: 1 / -1; }
+    /* Solo en móvil: el cuerpo de TODAS las entradas baja de
+       17.5 px a 12 px, igual que el de Día de Muertos. La regla
+       va sobre .post-view (el interior de cualquier entrada),
+       así que aplica igual a las 5 entradas. El sumario
+       (.dm-summary) queda fuera de esta regla y se mantiene en
+       11 px en móvil. */
+    .ks-scope .post-view .post-body p:not(.dm-summary) { font-size: var(--cms-tam-blog-mov-cuerpo-interior, 12px); }
+    /* En móvil la letra del óvalo ya va a 7 px; su relleno también
+       baja (de 9px 20px a 3px 10px) para que la charola no quede
+       tan gruesa, en la misma proporción de la prueba de escritorio. */
+    .ks-scope .dm-summary-block .dm-author-oval { font-size: 7px; padding: 3px 10px; }
+    /* Solo en móvil: Compartir ya no va sobre la foto; dentro de
+       la charola del sumario van solo los 6 logos, sin nombres,
+       abajo a la izquierda, debajo del sumario, frente al óvalo
+       del autor centrado en su columna (ver la rejilla de arriba). En
+       escritorio no se toca: Compartir se queda arriba a la
+       derecha de la foto y no se ponen logos en la charola. */
+    .ks-scope .share-wrap.dm-share-wrap { display: none; }
+    .ks-scope .dm-share-in-summary { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    /* Solo en móvil y solo los logos de dentro de la charola:
+       cada botón mide 16 px con el logo de 10 px, sin fondo ni
+       borde, solo el logo, y con un poco más de separación entre
+       uno y otro (gap de 4 px a 8 px). El Compartir de escritorio,
+       arriba a la derecha de la foto, no se toca: estas reglas solo
+       aplican a los botones dentro de .dm-share-in-summary y solo
+       dentro de este @media de móvil. */
+    .ks-scope .dm-share-in-summary .share-icon-btn {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .ks-scope .dm-share-in-summary .share-icon-btn svg { width: 10px; height: 10px; }
+    .ks-scope .dm-share-in-summary .share-icon-btn:hover { background: transparent; border-color: transparent; color: var(--teal); }
+    /* Solo en móvil y solo la esquina inferior derecha de la
+       charola del sumario: la esquina va hacia adentro, cóncava,
+       invertida. Un cuarto de círculo del color del fondo se
+       coloca sobre esa esquina (tapa el borde redondeado normal
+       de la esquina) y su único borde visible es el arco, que
+       curva hacia el interior de la charola. El radio del arco
+       es de 36 px. El sumario, los botones de compartir y el
+       óvalo del autor no se tocan, y en escritorio no se aplica
+       nada: fuera de este @media la charola queda como estaba. */
+    .ks-scope .dm-summary-block { position: relative; }
+    .ks-scope .dm-summary-block::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 36px;
+      height: 36px;
+      background: var(--bg);
+      border: 0 solid var(--line);
+      border-top-width: 1px;
+      border-left-width: 1px;
+      border-top-left-radius: 36px;
+      pointer-events: none;
+    }
+  }
+  .ks-scope .post-body figure { margin: 34px 0; text-align: center; }
+  /* ---------- Menú Compartir sobre la foto interior de Día de Muertos:
+     botón en la esquina superior derecha de la primera foto; al abrir
+     muestra el menú alineado a la derecha. ---------- */
+  .ks-scope .post-body figure.dm-photo { position: relative; }
+  .ks-scope .share-wrap.dm-share-wrap {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    text-align: left;
+  }
+  .ks-scope .photo-share-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(10, 18, 25, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .ks-scope .photo-share-toggle svg { width: 18px; height: 18px; fill: currentColor; display: block; flex: none; }
+  .ks-scope .photo-share-toggle:hover { background: rgba(104, 226, 236, 0.9); border-color: rgba(104, 226, 236, 0.9); color: #06222b; }
+  .ks-scope .photo-share-toggle:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .share-menu--right { left: auto; right: 0; }
+  /* Solo en el menú Compartir de la foto interior de Día de Muertos:
+     cada opción lleva su logo a la izquierda y su nombre. */
+  .ks-scope .share-menu--right .share-item { display: flex; align-items: center; gap: 10px; }
+  .ks-scope .share-menu--right .share-item svg { width: 18px; height: 18px; fill: currentColor; display: block; flex: none; }
+  .ks-scope .post-body figure img {
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .ks-scope .post-body figcaption {
+    color: var(--muted);
+    font-size: 14.5px;
+    font-style: italic;
+    margin-top: 12px;
+    text-align: center;
+    line-height: 1.55;
+  }
+  .ks-scope .post-foot {
+    text-align: center;
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .ks-scope .post-foot .site-url {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 15px;
+    color: var(--turq);
+    letter-spacing: 0.02em;
+  }
+  /* Botones al término de cada interior: la flecha y el lado
+     coinciden con lo que promete la leyenda —a la izquierda
+     «← Entrada anterior» (hacia atrás, la más vieja) y a la
+     derecha «Entrada más reciente →» (hacia adelante, la más
+     nueva)—, cada uno con, debajo y en letra más chica y
+     atenuada, el título de la nota a la que lleva, para saber
+     el destino sin saturar. Cada botón ocupa media fila (en
+     los extremos queda un solo botón, en su lado), así la
+     dirección se lee también por la posición, en móvil y
+     escritorio, igual en el blog solo y dentro del nicho. */
+  .ks-scope .post-nav {
+    display: flex; justify-content: space-between; gap: 14px;
+    margin-top: 34px; flex-wrap: nowrap; align-items: stretch;
+  }
+  .ks-scope .post-nav a {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-height: 44px;
+    flex: 0 1 calc(50% - 7px); min-width: 0;
+    display: inline-flex; flex-direction: column;
+    align-items: flex-start; justify-content: center; gap: 4px;
+    text-decoration: none; font-weight: 600; font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .ks-scope .post-nav a:hover { border-color: var(--turq); }
+  .ks-scope .post-nav a:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .post-nav a.next { margin-left: auto; text-align: right; align-items: flex-end; }
+  /* La flecha queda en el primer renglón de su leyenda, pegada a
+     su lado, aunque la leyenda se parta en móvil: nunca cae sola
+     a un segundo renglón. */
+  .ks-scope .post-nav-label {
+    width: 100%; display: flex; align-items: baseline; gap: 0.35em;
+  }
+  .ks-scope .post-nav a.next .post-nav-label { justify-content: flex-end; }
+  /* El título debajo de la leyenda lleva la misma calibración
+     de corte que las demás cabezas: renglones parejos
+     (text-wrap: balance, como .index-post-title y
+     .post-head h1) sobre todo el ancho del botón, y las
+     frases unidas con espacios duros de calibratedNavTitle,
+     para que ningún renglón termine en preposición, artículo
+     o pronombre ni quede una palabra sola en el último.
+     Tamaño, color, lado y destino no cambian. */
+  .ks-scope .post-nav-title {
+    width: 100%;
+    font-size: 12.5px; font-weight: 400; line-height: 1.45;
+    color: var(--muted); overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  @media (max-width: 640px) {
+    .ks-scope .post-nav { gap: 10px; }
+    .ks-scope .post-nav a {
+      flex-basis: calc(50% - 5px);
+      padding: 10px 12px; font-size: 13.5px;
+    }
+    .ks-scope .post-nav-title { font-size: 11.5px; }
+  }
+
+  /* Tope al término de cada interior, acabando los botones de
+     entrada anterior y más reciente, en general (blog solo y
+     dentro del nicho), en móvil y escritorio: «LEER MÁS» al
+     centro, con el mismo aspecto de siempre (.read-more); al
+     picarlo esa leyenda se va y aparece «Entradas más
+     populares», que nace cerrada (hidden) en su panel. Solo se
+     le quitan al botón los rasgos propios de un botón (fuente,
+     fondo y borde del sistema) para que se vea igual que un
+     enlace, como el «LEER MÁS» del nicho. El aire de arriba
+     (22 px, el mismo de la leyenda del nicho) más el de las
+     populares dentro del panel (34 px) suma los 56 px que las
+     populares ya llevaban tras los botones, así al aparecer
+     quedan donde estaban. Los botones de anterior y más
+     reciente no se tocan. */
+  .ks-scope .post-more { display: flex; flex-direction: column; align-items: center; margin-top: 22px; }
+  .ks-scope .post-more-btn {
+    font-family: inherit;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ks-scope .post-more-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .post-more-panel { width: 100%; text-align: left; }
+  .ks-scope .post-more-panel[hidden] { display: none; }
+  .ks-scope .post-more-panel .popular { margin-top: 34px; }
+  .ks-scope .post-more-panel:focus { outline: none; }
+
+  /* ---------- Entradas más populares ---------- */
+  .ks-scope .popular {
+    max-width: 760px;
+    margin: 56px auto 0;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .ks-scope .popular h2 {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--title);
+    margin: 0 0 8px;
+  }
+  .ks-scope .popular-list { list-style: none; margin: 0; padding: 0; }
+  .ks-scope .popular-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ks-scope .popular-item:last-child { border-bottom: 0; }
+  .ks-scope .popular-rank {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--teal);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+  .ks-scope .popular-thumb {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .ks-scope .popular-main { flex: 1 1 auto; min-width: 0; }
+  .ks-scope .popular-title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }
+  .ks-scope .popular-title a { color: var(--text); text-decoration: none; }
+  .ks-scope .popular-title a:hover { color: var(--turq); text-decoration: underline; }
+  .ks-scope .popular-views {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .ks-scope .popular-views svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+  @media (max-width: 640px) {
+    .ks-scope .popular-thumb { flex-basis: 56px; width: 56px; height: 56px; }
+    .ks-scope .popular-item { gap: 12px; }
+  }
+
+  /* ---------- Entradas más populares: tira horizontal
+     (opción 3) hasta abajo, después de la lista de entradas ----------
+     La versión más completa (clase .popular--strip): las
+     populares con foto, título y fecha por tarjeta, como la
+     opción 3 montada, igual en el blog en general y dentro
+     del nicho de la opción 2, a petición de Oscar. Dentro
+     del nicho cada tarjeta lleva además data-mounted-open,
+     para que abra su nota dentro del nicho por el candado
+     de siempre, sin salir.
+     En escritorio las 5 tarjetas caben en un solo renglón (flex
+     parejo). En móvil la tira se queda como originalmente es la
+     propuesta 3: las tarjetas se acomodan de dos en dos y se
+     desglosan hacia abajo, sin flechas ni recorrido horizontal;
+     como la sección ya va hasta abajo, ese desglose no amontona
+     la parte de arriba del blog. */
+  .ks-scope .popular--strip { max-width: 1040px; }
+  .ks-scope .pop-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .ks-scope .pop-card { flex: 1 1 0; min-width: 0; }
+  .ks-scope .pop-card-photo { display: block; }
+  .ks-scope .pop-card-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .ks-scope .pop-card-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: var(--cms-tam-blog-esc-populares, 7.5px);
+    line-height: 1.4;
+    color: var(--turq);
+    margin: 10px 0 6px;
+    text-wrap: balance;
+  }
+  .ks-scope .pop-card-title a { color: inherit; text-decoration: none; }
+  .ks-scope .pop-card-title a:hover { text-decoration: underline; }
+  .ks-scope .pop-card-date { color: var(--muted); font-size: 7.5px; margin: 0; }
+  /* Solo en móvil: las tarjetas se quedan como originalmente es la
+     propuesta 3 montada (.mounted-card): cada una ocupa la mitad
+     del renglón (50% menos la mitad del gap de 14 px) y la tira se
+     desglosa hacia abajo en renglones de dos. En escritorio no se
+     toca nada: rige el renglón único de 5 tarjetas de arriba. */
+  @media (max-width: 640px) {
+    .ks-scope .pop-card { flex-basis: calc(50% - 7px); }
+    .ks-scope .pop-card-title { font-size: var(--cms-tam-blog-esc-populares, 7.5px); }
+    .ks-scope .pop-card-date { font-size: 6px; }
+  }
+
+  /* ---------- Vista previa de las presentaciones MONTADAS en el sitio ----------
+     Solo una previa dentro del modelo: dos marcos que imitan el nicho del
+     sitio en vivo (el encabezado «•Kel£ǝr• por México» y el recuadro negro
+     donde hoy va incrustado el blog), con una presentación distinta a la
+     del blog solo. La vista del blog (índice e interiores) no se toca. */
+  .ks-scope .mounted-previews { max-width: 990px; margin: 64px auto 0; }
+  .ks-scope .mounted-heading {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--title);
+    margin: 0;
+  }
+  .ks-scope .mounted-option {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--turq);
+    margin: 34px 0 12px;
+  }
+  .ks-scope .mounted-frame {
+    background: linear-gradient(160deg, #1a3d44 0%, #0d1b24 55%, #0a1219 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 22px 26px;
+  }
+  .ks-scope .mounted-box {
+    background: #000;
+    border: 1px solid #2c3e46;
+    border-radius: 16px;
+    padding: 22px;
+  }
+  /* Opción 2: Roman grande + las entradas que quepan, sin paginación */
+  .ks-scope .mounted-featured-photo { position: relative; border-radius: 10px; overflow: hidden; }
+  /* Solo opción 2 montada: la foto grande de Roman se muestra completa,
+     sin recorte — va al 100% de ancho con su proporción natural (sin
+     object-fit: cover). Desde el primer pintado se reserva el alto de
+     la medida fija de foto de Oscar, su machote de 1600 × 1067:
+     «aspect-ratio: auto 1600 / 1067» usa esa proporción mientras la
+     foto carga y, ya cargada, manda la proporción real de la foto.
+     Así la principal nunca se mide sin foto y el nicho no se colapsa
+     en una banda. No cambia el tamaño ni el recorte de la foto. */
+  .ks-scope .mounted-featured-photo img { width: 100%; height: auto; aspect-ratio: auto 1600 / 1067; }
+  .ks-scope .mounted-featured-title {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    max-width: min(560px, calc(100% - 32px));
+    background: rgba(104, 226, 236, 0.9);
+    color: #000;
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.3;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .ks-scope .mounted-featured-title a { color: inherit; text-decoration: none; }
+  .ks-scope .mounted-featured-title a:hover { text-decoration: underline; }
+  .ks-scope .mounted-featured-date {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    background: rgba(10, 18, 25, 0.6);
+    color: var(--text);
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  /* Solo opción 2 montada: el sumario de la principal va del mismo
+     color que el sumario principal del blog: turquesa #2dd4bf.
+     Apretado un poco a petición de Oscar, como el sumario de la
+     principal en el índice del blog solo: interlineado de 1.65 a
+     1.5, espacio de arriba de 14 px a 10 px (8 px en móvil, en la
+     regla de móvil) y espacio al autor de 8 px a 6 px (5 px en
+     móvil). Texto y tamaño de letra se conservan; los sumarios de
+     las demás entradas del nicho no se tocan. */
+  .ks-scope .mounted-excerpt { margin: 10px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-principal, 20.5px); line-height: 1.5; color: #2dd4bf; }
+  /* Solo opción 2 montada: el autor de la principal, debajo de su
+     sumario, con el mismo aspecto del autor de la principal del
+     blog solo (texto atenuado y nombre en color de texto
+     seminegritas), alineado a la derecha. Va dentro de
+     .mounted-featured, así el ajuste de alto del nicho
+     (fitMountedOpt2) lo incluye. El blog solo y la opción 3
+     no se tocan. */
+  .ks-scope .mounted-featured-author { margin: 6px 0 0; font-size: var(--cms-tam-nicho-esc-autor, 15.5px); color: var(--muted); text-align: right; }
+  .ks-scope .mounted-featured-author strong { color: var(--text); font-weight: 600; }
+  .ks-scope .mounted-row {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+  }
+  .ks-scope .mounted-row-main { flex: 1 1 auto; min-width: 0; }
+  .ks-scope .mounted-row-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: var(--cms-tam-nicho-esc-titulo-fila, 26px);
+    line-height: 1.35;
+    color: var(--turq);
+    margin: 2px 0 8px;
+    text-wrap: balance;
+  }
+  .ks-scope .mounted-row-title a { color: inherit; text-decoration: none; }
+  .ks-scope .mounted-row-title a:hover { text-decoration: underline; }
+  .ks-scope .mounted-row-date { color: var(--muted); font-size: var(--cms-tam-nicho-esc-fecha-fila, 13.5px); margin: 0; }
+  /* Solo opción 2 montada: el sumario de cada entrada no principal,
+     debajo de su fecha, con el mismo texto de su sumario. */
+  .ks-scope .mounted-row-excerpt { margin: 8px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-fila, 20px); }
+  /* Solo opción 2 montada: las 4 fotos en fila se muestran completas,
+     sin recorte — conservan su 35% de ancho en escritorio (en móvil
+     rige su propia regla, también de 35%) y el alto sigue su
+     proporción natural (sin aspect-ratio fijo ni
+     object-fit: cover). */
+  .ks-scope .mounted-row-photo {
+    flex: 0 0 35%;
+    width: 35%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  /* Solo opción 2 montada: toda la fila (título, foto y sumario) y
+     toda la principal abren su nota dentro del nicho; el cursor lo
+     indica. No cambia ningún tamaño, texto ni foto. */
+  /* Solo opción 2 montada: las populares dentro de la entrada abierta
+     en el nicho llevan el mismo tratamiento que las filas: toda la
+     popular (título y miniatura) abre su nota dentro del nicho y el
+     cursor lo indica, igual que en las filas. El atributo solo se
+     pone en esa copia de las populares; las del blog solo y las del
+     índice no lo llevan y no cambian. No cambia ningún tamaño,
+     texto ni foto. */
+  .ks-scope .mounted-row[data-mounted-open], .ks-scope .mounted-featured[data-mounted-open], .ks-scope .popular-item[data-mounted-open], .ks-scope .pop-card[data-mounted-open] { cursor: pointer; }
+  .ks-scope .mounted-more { display: flex; flex-direction: column; align-items: center; margin: 22px 0 0; }
+  /* Solo opción 2 montada: la leyenda del nicho va partida en dos
+     renglones a la vista, móvil y escritorio. Primero «LEER MÁS»,
+     al centro y en su propio renglón: es un botón que, al
+     picarlo, se va y hace aparecer «Entradas más populares»
+     dentro del nicho, con el aspecto
+     de siempre (.read-more); solo se le quitan los rasgos propios
+     de un botón (fuente, fondo y borde del sistema) para que se
+     vea igual que un enlace. Debajo, cargada a la derecha, va
+     «- Ir a Kellǝr´s Shots», 2 px menor (13 px) y en dos colores:
+     «- Ir a» en el claro grisáceo azulado de «Entradas con la
+     etiqueta» (var(--muted)) y «Kellǝr´s Shots» en el turquesa de
+     la etiqueta (var(--turq)); sigue siendo el enlace que sale
+     del nicho al blog completo. Al aparecer las populares,
+     esa misma leyenda queda hasta el final, debajo de ellas y
+     cargada a la derecha en la misma posición. Nada
+     más cambia de tamaño, texto ni foto. */
+  .ks-scope .mounted-more-btn {
+    font-family: inherit;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ks-scope .mounted-more-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .mounted-more-go { align-self: flex-end; font-size: 13px; min-height: 32px; column-gap: 0.35em; }
+  .ks-scope .mounted-more-go:hover span { text-decoration: underline; }
+  .ks-scope .mounted-more-go-pre { color: var(--muted); }
+  .ks-scope .mounted-more-go-name { color: var(--turq); }
+  /* Botón de flecha hacia arriba, para regresar al inicio de
+     donde estamos, siempre encontrable, en móvil y escritorio:
+     dentro del nicho va fijo abajo a la derecha del recuadro
+     (fuera de su zona de scroll, para que no se vaya con el
+     contenido) y regresa al inicio del nicho; en el blog en
+     general va fijo abajo a la derecha de la pantalla y
+     regresa al inicio de la vista donde estamos, índice o
+     interior de entrada. En los dos casos se encuentra en
+     cuanto nos movemos del inicio de donde estamos —en el
+     blog, al bajar la página; en el nicho, al bajar dentro
+     de él y también desde arriba de una entrada abierta o
+     de la lista por etiqueta, porque el inicio del nicho es
+     su lista— y no tapa el inicio cuando ya estamos en él.
+     No ocupa
+     lugar en el contenido: «LEER MÁS», «Entradas más
+     populares» y «- Ir a Kellǝr´s Shots» quedan como estaban.
+     Versión como los botones de compartir del blog, para hacer
+     juego, pedida por Oscar: mismo círculo casi transparente,
+     mismo borde claro fino, mismo desenfoque detrás, flecha
+     blanca y mismo paso a turquesa con la flecha oscura al
+     apuntarlo. Círculo chico (34 px) con la flecha de siempre
+     (22 px), para dejarla más apretada dentro, pedido por
+     Oscar, y palpitando: dos latidos suaves en escala, sin
+     mover su sitio ni empujar lo demás. Oscar decidió dejarlo
+     así, casi transparente con su velo oscuro leve y
+     desenfoque como los botones de compartir, para apreciarlo. */
+  .ks-scope .mounted-top-btn, .ks-scope .blog-top-btn {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 50%;
+    background: rgba(10, 18, 25, 0.3);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: mounted-top-palpite 1.6s ease-in-out infinite;
+  }
+  /* Solo la flecha del nicho: fija abajo a la derecha dentro
+     del recuadro del nicho, sobre su contenido. Su referencia
+     es el envoltorio de la zona de scroll (.mounted-scroll-wrap),
+     así queda dentro del nicho en móvil y escritorio sin
+     importar cuánto se haya bajado dentro de él. */
+  .ks-scope .mounted-scroll-wrap { position: relative; }
+  .ks-scope .mounted-top-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 5;
+  }
+  /* Solo la flecha del blog en general: fija abajo a la
+     derecha de la pantalla, con aire para la barra inferior
+     del teléfono, debajo del panel lateral y del visor. */
+  .ks-scope .blog-top-btn {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 16px);
+    z-index: 35;
+  }
+  @keyframes mounted-top-palpite {
+    0%, 48%, 100% { transform: scale(1); }
+    12% { transform: scale(1.08); }
+    24% { transform: scale(1); }
+    36% { transform: scale(1.06); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ks-scope .mounted-top-btn, .ks-scope .blog-top-btn { animation: none; }
+  }
+  .ks-scope .mounted-top-btn[hidden], .ks-scope .blog-top-btn[hidden] { display: none; }
+  .ks-scope .mounted-top-btn svg, .ks-scope .blog-top-btn svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+  .ks-scope .mounted-top-btn:hover, .ks-scope .blog-top-btn:hover { background: rgba(104, 226, 236, 0.9); border-color: rgba(104, 226, 236, 0.9); color: #06222b; }
+  .ks-scope .mounted-top-btn:focus-visible, .ks-scope .blog-top-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .mounted-more-panel { text-align: left; }
+  .ks-scope .mounted-more-panel[hidden] { display: none; }
+  /* Solo las populares que aparecen al picar «LEER MÁS» en el
+     nicho: mismo aire de arriba que las populares tras la lista
+     del índice (20 px); su aspecto en lo demás no cambia. */
+  .ks-scope .mounted-more-panel .popular { margin-top: 20px; }
+  .ks-scope .mounted-more-panel:focus { outline: none; }
+  /* Solo opción 2 montada: la nota de la lista filtrada por etiqueta
+     dentro del nicho, al picar una etiqueta de la entrada abierta en
+     el nicho. No cambia ningún tamaño, texto ni foto de lo demás. */
+  .ks-scope .mounted-tag-note { color: var(--muted); font-size: 14px; margin: 10px 0 2px; }
+  .ks-scope .mounted-tag-note strong { color: var(--turq); font-weight: 600; }
+  /* Solo opción 2 montada: el espacio visible del nicho lo ocupa la
+     principal (Roman) y lo demás se ve haciendo scroll dentro del
+     nicho. La altura de esta zona de scroll la fija el JS al alto
+     exacto de la principal (foto completa + sumario), así en móvil
+     y en escritorio la principal llena el nicho sin recortes y las
+     demás entradas quedan debajo, dentro del mismo recuadro. */
+  .ks-scope .mounted-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .ks-scope .mounted-scroll:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  /* Aire al final del contenido del nicho, solo para que la
+     flecha fija abajo a la derecha no tape «- Ir a Kellǝr´s
+     Shots» al llegar al final del viaje: ese renglón queda
+     arriba de la flecha, completo y picable, en su misma
+     posición a la derecha. No cambia ningún texto, tamaño ni
+     foto; es solo el espacio que la flecha ocupa. */
+  .ks-scope .mounted-scroll::after {
+    content: "";
+    display: block;
+    height: 54px;
+  }
+  /* Solo opción 2 montada: la entrada abierta dentro del nicho.
+     Al picar una entrada en la opción 2, su interior se muestra
+     dentro del mismo recuadro (con su propio scroll), sin salir
+     a la vista del blog solo. La opción 3 y el blog no se tocan. */
+  .ks-scope .mounted-post-view { }
+  .ks-scope .mounted-back-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 2px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ks-scope .mounted-back-btn:hover { text-decoration: underline; }
+  .ks-scope .mounted-back-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .mounted-post-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: var(--cms-tam-nicho-esc-titulo-interior, 20px);
+    line-height: 1.35;
+    color: var(--turq);
+    margin: 10px 0 8px;
+    text-wrap: balance;
+  }
+  .ks-scope .mounted-post-meta { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .ks-scope .mounted-post-meta strong { color: var(--text); font-weight: 600; }
+  .ks-scope .mounted-post-body p { font-size: var(--cms-tam-nicho-esc-cuerpo-interior, 15px); line-height: 1.65; text-align: left; margin: 0 0 16px; }
+  .ks-scope .mounted-post-body figure { margin: 16px 0; text-align: center; }
+  .ks-scope .mounted-post-body figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; }
+  .ks-scope .mounted-post-body figcaption { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 8px; line-height: 1.5; text-align: center; }
+  @media (max-width: 640px) {
+    .ks-scope .mounted-post-title { font-size: var(--cms-tam-nicho-mov-titulo-interior, 17px); }
+    .ks-scope .mounted-post-meta { font-size: 11.5px; }
+    .ks-scope .mounted-post-body p { font-size: var(--cms-tam-nicho-mov-cuerpo-interior, 13.5px); }
+    .ks-scope .mounted-back-btn { font-size: 12.5px; min-height: 32px; }
+  }
+  /* Opción 3: entradas en fila horizontal (tira) */
+  .ks-scope .mounted-strip { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ks-scope .mounted-card { flex: 1 1 160px; min-width: 0; }
+  .ks-scope .mounted-card-photo { display: block; }
+  .ks-scope .mounted-card-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .ks-scope .mounted-card-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: var(--turq);
+    margin: 10px 0 6px;
+    text-wrap: balance;
+  }
+  .ks-scope .mounted-card-title a { color: inherit; text-decoration: none; }
+  .ks-scope .mounted-card-title a:hover { text-decoration: underline; }
+  .ks-scope .mounted-card-date { color: var(--muted); font-size: 12.5px; margin: 0; }
+  @media (max-width: 640px) {
+    .ks-scope .mounted-frame { padding: 20px 12px 18px; }
+    .ks-scope .mounted-box { padding: 14px; }
+    .ks-scope .mounted-featured-title { font-size: var(--cms-tam-nicho-mov-titulo-principal, 12px); top: 10px; left: 10px; padding: 8px 10px; }
+    /* Solo opción 2 montada y solo en móvil: la fecha de la
+       principal baja de 5.5 px a 3.5 px. El escritorio
+       (13 px en la regla base), las fechas de las filas
+       (.mounted-row-date), la opción 3 (.mounted-card-date) y la
+       vista del blog solo no se tocan. */
+    .ks-scope .mounted-featured-date { left: 10px; bottom: 10px; font-size: 3.5px; }
+    .ks-scope .mounted-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-principal, 12px); margin-top: 8px; }
+    /* Solo opción 2 montada y solo en móvil: el autor de la
+       principal baja en proporción con su sumario (12 px). */
+    .ks-scope .mounted-featured-author { font-size: var(--cms-tam-nicho-mov-autor, 10px); margin-top: 5px; }
+    .ks-scope .mounted-row { gap: 12px; }
+    /* Solo opción 2 montada y solo en móvil: las cabezas de las
+       filas no principales bajan de 10 px a 9 px y sus sumarios
+       de 8.5 px a 7.5 px. La principal (.mounted-featured-title
+       y .mounted-excerpt), la opción 3 (.mounted-card-title), la
+       vista del blog solo y el escritorio (20 px y 15 px en las
+       reglas base) no se tocan. */
+    .ks-scope .mounted-row-title { font-size: var(--cms-tam-nicho-mov-titulo-fila, 9px); }
+    .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 11.5px); }
+    .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 7.5px); }
+    .ks-scope .mounted-row-photo { flex-basis: 35%; width: 35%; }
+    .ks-scope .mounted-card { flex-basis: calc(50% - 7px); }
+    .ks-scope .mounted-card-title { font-size: 11.5px; }
+    .ks-scope .mounted-tag-note { font-size: 12px; }
+  }
+
+  /* ---------- Menú lateral del blog (Etiquetas · Conéctate con •K e l £ ǝ r•), como en Blogger ---------- */
+  .ks-scope .blog-toolbar {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 20px 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  /* Título básico del blog, «Kellǝr's Shots», en el encabezado del
+     blog donde marcó Oscar: centrado en la misma fila de las tres
+     rayitas, en móvil y escritorio, en el blog solo y en el nicho
+     (opción 2 montada). En el blog solo va en posición absoluta
+     sobre esa fila, así las rayitas y la principal no se mueven ni
+     un píxel; en el nicho va arriba de su zona de scroll, fuera de
+     ella, así el alto del nicho sigue siendo el de la principal y
+     el título se queda en su encabezado también al abrir una
+     entrada o filtrar por etiqueta dentro del nicho. Tipografía y
+     color son los de los títulos del blog; nada más se toca. */
+  .ks-scope .blog-basic-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: var(--cms-tam-blog-esc-titulo-blog, 24px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--title);
+    white-space: nowrap;
+    margin: 0;
+  }
+  .ks-scope .blog-toolbar .blog-basic-title {
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    height: 44px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+  }
+  .ks-scope .mounted-basic-title { text-align: center; margin: 0 0 14px; }
+  @media (max-width: 640px) {
+    .ks-scope .blog-basic-title { font-size: var(--cms-tam-blog-mov-titulo-blog, 18px); }
+  }
+  /* Hamburguesa del nicho (opción 2 montada): las mismas tres
+     rayitas del menú del blog, en el encabezado del nicho junto
+     al título «Kellǝr's Shots», a la derecha y centradas con él,
+     en móvil y escritorio. El título del nicho va cargado a la
+     izquierda de su encabezado (solo el del nicho; el del blog
+     solo sigue centrado) y la hamburguesa va escalada en
+     proporción a ese encabezado: sus rayitas suben de 26 px a
+     38 px en escritorio, en proporción con el título de 24 px,
+     y a 30 px en móvil, en proporción con el título de 18 px.
+     El botón sigue midiendo 44 px y va en posición absoluta
+     sobre la fila del título, así la principal y el alto del
+     nicho no se mueven ni un píxel. Su menú es el mismo del
+     blog (letrero, Etiquetas y Conéctate con •K e l £ ǝ r•),
+     pero contenido en el nicho: el panel y su fondo van en
+     posición absoluta dentro del envoltorio del nicho
+     (.mounted-niche, que recorta lo que sobresale cuando el
+     panel está cerrado) y las etiquetas filtran dentro del
+     nicho, con su candado de siempre, sin salir de él. El menú
+     del blog solo no se toca. */
+  .ks-scope .mounted-niche { position: relative; overflow: hidden; }
+  .ks-scope .mounted-niche-head { position: relative; margin: 0 0 14px; }
+  .ks-scope .mounted-niche-head .mounted-basic-title { margin: 0; text-align: left; }
+  .ks-scope .mounted-menu-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ks-scope .mounted-menu-btn svg { width: 38px; height: 38px; }
+  @media (max-width: 640px) {
+    .ks-scope .mounted-menu-btn svg { width: 30px; height: 30px; }
+  }
+  .ks-scope .drawer-overlay.mounted-drawer-overlay { position: absolute; }
+  .ks-scope .blog-drawer.mounted-drawer {
+    position: absolute;
+    width: min(340px, 88%);
+    height: 100%;
+  }
+  .ks-scope .blog-menu-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+  }
+  .ks-scope .blog-menu-btn:hover { color: var(--turq); }
+  .ks-scope .blog-menu-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .blog-menu-btn svg { width: 26px; height: 26px; display: block; }
+  .ks-scope .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .ks-scope .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+  .ks-scope .blog-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 50;
+    width: min(340px, 88vw);
+    height: 100dvh;
+    background: #05090d;
+    border-left: 1px solid var(--line);
+    transform: translateX(100%);
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    visibility: hidden;
+    overflow-y: auto;
+    padding: 18px 28px 36px;
+  }
+  .ks-scope .blog-drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.3s ease; }
+  .ks-scope .drawer-top { display: flex; justify-content: flex-end; }
+  .ks-scope .drawer-close {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .ks-scope .drawer-close:hover { color: var(--turq); }
+  .ks-scope .drawer-close:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .drawer-close svg { width: 26px; height: 26px; display: block; }
+  /* Letrero KELLER: encabezado del panel, centrado, sin fondo. */
+  .ks-scope .drawer-logo { text-align: center; margin-top: 10px; }
+  .ks-scope .drawer-logo img { width: 200px; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  /* «Etiquetas» como menú dentro del menú: renglón con flechita, cerrado al abrir. */
+  .ks-scope .tags-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 32px;
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+  .ks-scope .tags-toggle:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .tags-toggle svg { width: 20px; height: 20px; flex: none; transition: transform 0.25s ease; }
+  .ks-scope .tags-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .ks-scope .tags-list[hidden] { display: none; }
+  .ks-scope .blog-drawer-section {
+    border-top: 1px solid var(--line);
+    padding: 20px 0 10px;
+    margin-top: 18px;
+  }
+  .ks-scope .blog-drawer h2 {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--turq);
+    margin: 0 0 10px;
+  }
+  /* Solo el título «Conéctate con •K e l £ ǝ r•»: más chico y sin partirse,
+     para que quepa completo en una sola línea dentro del panel. */
+  .ks-scope .blog-drawer h2.drawer-connect-title {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .ks-scope .blog-drawer ul { list-style: none; margin: 0; padding: 0; }
+  .ks-scope .blog-drawer li { margin: 0; }
+  .ks-scope .tag-btn, .ks-scope .blog-drawer .connect-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 2px;
+    font: inherit;
+    font-size: 16.5px;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: left;
+  }
+  .ks-scope .tag-btn:hover, .ks-scope .blog-drawer .connect-link:hover { text-decoration: underline; }
+  .ks-scope .tag-btn.active { font-weight: 700; text-decoration: underline; }
+  body.drawer-open { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .ks-scope .blog-drawer, .ks-scope .drawer-overlay, .ks-scope .tags-toggle svg { transition: none; }
+  }
+
+  /* Menú del nicho reducido a su espacio (Oscar, 2026-12-15): solo el
+     panel contenido del nicho; el menú del blog completo no se toca. */
+  .ks-scope .blog-drawer.mounted-drawer { width: min(260px, 72%); padding: 12px 18px 20px; }
+  .ks-scope .mounted-drawer .drawer-close { width: 34px; height: 34px; }
+  .ks-scope .mounted-drawer .drawer-close svg { width: 20px; height: 20px; }
+  .ks-scope .mounted-drawer .drawer-logo img { width: 130px; }
+  .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 13px; }
+  .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 11px; }
+  .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 13.5px; min-height: 34px; }
+  @media (max-width: 640px) {
+    /* Solo móvil, solo nicho (Oscar, 2026-12-15): en escritorio ya es
+       buen tamaño y en móvil seguía muy grande; se reduce proporcional
+       al espacio del nicho. Escritorio y blog completo intactos. */
+    .ks-scope .blog-drawer.mounted-drawer { width: min(185px, 62%); padding: 8px 10px 12px; }
+    .ks-scope .mounted-drawer .drawer-close { width: 28px; height: 28px; }
+    .ks-scope .mounted-drawer .drawer-close svg { width: 16px; height: 16px; }
+    .ks-scope .mounted-drawer .drawer-logo { margin-top: 4px; }
+    .ks-scope .mounted-drawer .drawer-logo img { width: 84px; }
+    .ks-scope .mounted-drawer .tags-toggle { min-height: 24px; margin-bottom: 6px; }
+    .ks-scope .mounted-drawer .tags-toggle svg { width: 15px; height: 15px; }
+    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 10.5px; }
+    .ks-scope .mounted-drawer h2 { margin-bottom: 6px; }
+    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 8.5px; }
+    .ks-scope .mounted-drawer .blog-drawer-section { padding: 12px 0 6px; margin-top: 10px; }
+    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 11px; min-height: 26px; padding: 3px 2px; }
+  }
+  /* ---------- Aviso de filtro por etiqueta en el índice ---------- */
+  .ks-scope .filter-note {
+    max-width: 990px;
+    margin: 38px auto 0;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  /* «Entradas con la etiqueta» en texto gris (var(--muted), como
+     venimos trabajándolo), el nombre de la etiqueta en su versión
+     óvalo (la clase chip de siempre, como producto) y «Ver todas
+     las etiquetas» conserva su clic y subrayado (.filter-clear).
+     Rige igual en móvil y en escritorio. */
+  .ks-scope .filter-clear {
+    font: inherit;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 6px 2px;
+    min-height: 40px;
+    text-decoration: underline;
+  }
+  /* ---------- Vista de todas las etiquetas en la misma página ----------
+     Destino de «Ver todas las etiquetas» desde la vista filtrada:
+     la lista completa se ve en la página, sin abrir el menú
+     lateral. Mismo ancho que la vista filtrada (990 px) y los
+     mismos renglones de etiqueta del menú (.tag-btn), que al
+     tocarlos filtran el índice como siempre. Rige igual en
+     móvil y en escritorio. */
+  .ks-scope .all-tags-view {
+    max-width: 990px;
+    margin: 38px auto 0;
+  }
+  .ks-scope .all-tags-title {
+    font-family: "Lexend Mega", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--turq);
+    margin: 14px 0 10px;
+  }
+  .ks-scope .all-tags-title:focus { outline: none; }
+  /* La leyenda de volver ya no es el botón: «← Volver a Entradas
+     con la etiqueta» queda como texto que anuncia, sin clic y sin
+     subrayado, con la misma tipografía, color y posición de
+     antes; el clic queda solo en el óvalo de la etiqueta (botón
+     chip con data-tag), que regresa al mismo filtraje. Rige
+     igual en móvil y en escritorio. */
+  .ks-scope .all-tags-back {
+    display: block;
+    margin: 0;
+    padding: 6px 2px;
+    min-height: 40px;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--turq);
+    text-align: left;
+    text-decoration: none;
+  }
+  .ks-scope .all-tags-back-text { text-decoration: none; color: var(--muted); }
+  .ks-scope .all-tags-list { list-style: none; margin: 0; padding: 0; }
+  .ks-scope .all-tags-list li { border-bottom: 1px solid var(--line); }
+  .ks-scope .all-tags-list li:first-child { border-top: 1px solid var(--line); }
+  /* Abajo, al final de la lista de etiquetas: «← Volver al índice
+     del blog», con su clic al índice completo sin filtro. Misma
+     tipografía y color que la leyenda de arriba; rige igual en
+     móvil y en escritorio. */
+  .ks-scope .all-tags-index-back {
+    display: block;
+    margin: 28px 0 0;
+    padding: 6px 2px;
+    min-height: 40px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--turq);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+  }
+  .ks-scope .all-tags-index-back:hover { text-decoration: underline; }
+  .ks-scope .all-tags-index-back:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+
+  /* ---------- Visor de la foto del índice en grande ----------
+     Al tocar la foto de una entrada del índice se abre la foto misma,
+     en grande, sobre un fondo oscuro; no se abre la entrada. Se cierra
+     con la X, tocando fuera de la foto o con Escape. Rige igual en
+     móvil y en escritorio. */
+  .ks-scope .photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .ks-scope .photo-lightbox[hidden] { display: none; }
+  .ks-scope .photo-lightbox img {
+    max-width: min(1200px, 94vw);
+    max-height: 88dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  }
+  .ks-scope .lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 18, 25, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ks-scope .lightbox-close:hover { background: rgba(104, 226, 236, 0.9); border-color: rgba(104, 226, 236, 0.9); color: #06222b; }
+  .ks-scope .lightbox-close:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+  .ks-scope .lightbox-close svg { width: 22px; height: 22px; display: block; }
+  body.lightbox-open { overflow: hidden; }
+
+  /* ---------- Pie del sitio: igual que el del sitio en vivo, con
+     «Kellǝr's Shots» en lugar de •Kel£ǝr•, y la leyenda del modelo
+     previo al final ---------- */
+  .ks-scope .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface-2);
+    padding: 30px 20px 44px;
+    text-align: center;
+  }
+  .ks-scope .social-circles { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; }
+  .ks-scope .social-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 104px; height: 104px; min-height: 104px; border-radius: 50%;
+    background: #6d7680; color: #fff; text-decoration: none;
+  }
+  .ks-scope .social-btn:hover { background: #7d868f; }
+  .ks-scope .social-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .ks-scope .social-btn svg { width: 56px; height: 56px; }
+  .ks-scope .footer-name {
+    display: block; margin: 36px 0 10px;
+    font-family: "Lexend Mega", sans-serif; font-weight: 400;
+    font-size: 1.3rem; letter-spacing: .22em; text-indent: .22em; color: var(--text);
+    text-shadow: 0 0 10px rgba(104, 226, 236, .14);
+  }
+  .ks-scope .footer-slogan {
+    margin: 0 0 24px;
+    font-size: .95rem;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+  .ks-scope .cc-line { margin: 0; font-size: 1rem; color: var(--text); }
+  .ks-scope .cc-line a.cc-link { color: inherit; text-decoration: none; }
+  .ks-scope .cc-line a.cc-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ks-scope .cc-line a.cc-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 2px; }
+  .ks-scope .cc-icons { display: inline-flex; gap: 6px; vertical-align: -8px; margin-left: 8px; padding: 4px 2px; }
+  .ks-scope .cc-icons svg { width: 30px; height: 30px; display: block; }
+  .ks-scope .footer-legal { margin: 26px 0 0; }
+  .ks-scope .footer-legal a {
+    display: inline-block; padding: 10px 14px; min-height: 44px;
+    font-size: .98rem; color: #c4d0db;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .ks-scope .footer-legal a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 2px; }
+  
+  @media (max-width: 720px) {
+    .ks-scope .social-btn { width: 88px; height: 88px; min-height: 88px; }
+    .ks-scope .social-btn svg { width: 48px; height: 48px; }
+    .ks-scope .social-circles { gap: 26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ks-scope { scroll-behavior: auto; }
+    .ks-scope .index-post { transition: none; }
+  }
+
+/* ===== Producción: paginación clásica 5 por página y nicho en principal ===== */
+.ks-scope .ks-pagination{display:flex;justify-content:space-between;gap:16px;max-width:990px;margin:34px auto 0}
+.ks-scope .ks-pagination a{color:var(--turq);font-weight:600;font-size:15.5px;text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+.ks-scope .ks-pagination a:hover{text-decoration:underline}
+.ks-scope .ks-pagination .ks-page-num{color:var(--muted);font-size:14px;align-self:center}
+.ks-scope[data-ks-niche]{padding:22px;background:#0a1219;color:var(--text);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.65;text-align:left}
+@media (max-width:640px){.ks-scope[data-ks-niche]{padding:14px}}
+.ks-scope.ks-blog{background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.65;min-height:100dvh}
+
+/* Nicho escritorio fiel al modelo (Oscar, 2026-12-14): el modelo
+   monta el nicho en 990px con marco y caja (contenido 902px);
+   en la principal la columna llega a 1600px y cabezas/sumarios
+   quedaban fuera de proporción. Solo escritorio: ancho de
+   contenido del modelo y círculo de flecha 34x34 (la principal
+   impone min-height:44px a botones y lo volvía óvalo). Móvil intacto. */
+@media (min-width:641px){
+  .ks-scope[data-ks-niche] .mounted-top-btn{min-height:34px}
+}
+/* Nicho escritorio, px explícitos del modelo (Oscar, captura
+   2026-12-14): cabezas y sumarios se veían grandes, filas sin
+   foto visible y con mucho aire. Solo escritorio, solo nicho:
+   medidas del modelo forzadas sobre cualquier regla de la
+   principal. Móvil intacto. */
+@media (min-width:641px){
+  .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-title{font-size:26px !important;line-height:1.35 !important;margin:2px 0 8px !important}
+  .ks-scope[data-ks-niche] .mounted-row-date{font-size:13.5px !important;margin:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:20px !important;line-height:1.65 !important;margin:8px 0 0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-photo{display:block !important;flex:0 0 35% !important;width:35% !important;max-width:35% !important;height:auto !important}
+  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:28px !important}
+  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:20.5px !important;line-height:1.5 !important}
+  .ks-scope[data-ks-niche] .mounted-featured-author{font-size:15.5px !important}
+}
+
+/* Nicho escritorio a ancho completo, corrección de raíz
+   (Oscar, captura 2026-12-15): ningún tope de ancho para el
+   marco ni el contenido del nicho en escritorio; abarca el
+   ancho completo como el carrusel. Solo escritorio, solo
+   nicho; móvil y blog completo intactos. */
+@media (min-width:641px){
+  .ks-scope[data-ks-niche]{width:100% !important;max-width:none !important;padding:0 !important}
+  .ks-scope[data-ks-niche] .mounted-niche,.ks-scope[data-ks-niche] .mounted-scroll-wrap,.ks-scope[data-ks-niche] .mounted-scroll,.ks-scope[data-ks-niche] .mounted-featured,.ks-scope[data-ks-niche] .mounted-row{max-width:none !important}
+}

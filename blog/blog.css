@@ -2786,3 +2786,14 @@
 .ks-scope[data-ks-niche]{padding:22px;background:#0a1219;color:var(--text);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.65;text-align:left}
 @media (max-width:640px){.ks-scope[data-ks-niche]{padding:14px}}
 .ks-scope.ks-blog{background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.65;min-height:100dvh}
+
+/* Nicho escritorio fiel al modelo (Oscar, 2026-12-14): el modelo
+   monta el nicho en 990px con marco y caja (contenido 902px);
+   en la principal la columna llega a 1600px y cabezas/sumarios
+   quedaban fuera de proporción. Solo escritorio: ancho de
+   contenido del modelo y círculo de flecha 34x34 (la principal
+   impone min-height:44px a botones y lo volvía óvalo). Móvil intacto. */
+@media (min-width:641px){
+  .ks-scope[data-ks-niche]{max-width:946px;margin-left:auto;margin-right:auto}
+  .ks-scope[data-ks-niche] .mounted-top-btn{min-height:34px}
+}

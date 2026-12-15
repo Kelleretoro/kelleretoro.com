@@ -2604,11 +2604,21 @@
   .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 11px; }
   .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 13.5px; min-height: 34px; }
   @media (max-width: 640px) {
-    .ks-scope .blog-drawer.mounted-drawer { width: min(230px, 78%); padding: 10px 14px 16px; }
-    .ks-scope .mounted-drawer .drawer-logo img { width: 110px; }
-    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 12.5px; }
-    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 10.5px; }
-    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 13px; min-height: 32px; }
+    /* Solo móvil, solo nicho (Oscar, 2026-12-15): en escritorio ya es
+       buen tamaño y en móvil seguía muy grande; se reduce proporcional
+       al espacio del nicho. Escritorio y blog completo intactos. */
+    .ks-scope .blog-drawer.mounted-drawer { width: min(185px, 62%); padding: 8px 10px 12px; }
+    .ks-scope .mounted-drawer .drawer-close { width: 28px; height: 28px; }
+    .ks-scope .mounted-drawer .drawer-close svg { width: 16px; height: 16px; }
+    .ks-scope .mounted-drawer .drawer-logo { margin-top: 4px; }
+    .ks-scope .mounted-drawer .drawer-logo img { width: 84px; }
+    .ks-scope .mounted-drawer .tags-toggle { min-height: 24px; margin-bottom: 6px; }
+    .ks-scope .mounted-drawer .tags-toggle svg { width: 15px; height: 15px; }
+    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 10.5px; }
+    .ks-scope .mounted-drawer h2 { margin-bottom: 6px; }
+    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 8.5px; }
+    .ks-scope .mounted-drawer .blog-drawer-section { padding: 12px 0 6px; margin-top: 10px; }
+    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 11px; min-height: 26px; padding: 3px 2px; }
   }
   /* ---------- Aviso de filtro por etiqueta en el índice ---------- */
   .ks-scope .filter-note {

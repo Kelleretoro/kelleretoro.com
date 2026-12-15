@@ -542,7 +542,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return (
       '<button type="button" class="mounted-back-btn" data-mounted-back="1">← Volver</button>' +
       '<p class="mounted-tag-note">Entradas con la etiqueta <strong>' + esc(tag) + '</strong></p>' +
-      (rows || '<p class="mounted-tag-note">No hay entradas con esta etiqueta.</p>')
+      (rows || '<p class="mounted-tag-note">No hay entradas con esta etiqueta.</p>') +
+      '<button type="button" class="mounted-back-btn" data-mounted-back="1">← Volver al índice del blog</button>'
     );
   }
 
@@ -1179,7 +1180,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         '<p class="filter-note">Entradas con la etiqueta <span class="chip">' + esc(activeTag) + '</span> · <button type="button" class="filter-clear" data-show-all-tags="1">Ver todas las etiquetas</button></p>' +
         '<section class="post-list" aria-label="Entradas del blog">' + (fEntries || '<p class="filter-note">No hay entradas con esta etiqueta.</p>') + '</section>' +
         paginationHtml(page, fpages) +
-        renderPopular();
+        renderPopular() +
+        '<button type="button" class="all-tags-index-back" data-back-to-index="1">← Volver al índice del blog</button>';
       syncDrawerTags();
       return;
     }

@@ -367,6 +367,7 @@
     font-size:clamp(1.45rem, 4vw, 1.8rem); letter-spacing:.02em; margin:26px 0 14px;
   }
   .about-panel p{margin:0 auto; color:var(--ink-2); max-width:660px}
+  .about-panel p strong{font-weight:700}
   /* Por dispositivo, como en el original: en tablet y celular las tres
      fotos de Acerca de van apiladas, una grande y centrada por bloque
      (el acomodo de arriba). Solo en computadora van las tres en fila,
@@ -1127,9 +1128,20 @@ fetch("/content/site.json").then(function(r){return r.json();}).then(function(s)
   if(s.hero_titulo)document.querySelector(".hero h1").textContent=s.hero_titulo;
   if(s.hero_tagline)document.querySelector(".hero .tagline").textContent=s.hero_tagline;
   var panels=document.querySelectorAll(".about-panel p");
-  if(panels[0]&&s.mision)panels[0].textContent=s.mision;
-  if(panels[1]&&s.historia)panels[1].textContent=s.historia;
-  if(panels[2]&&s.enfoque)panels[2].textContent=s.enfoque;
+  function textoConNegrita(panel,texto,frase){
+    if(!panel||!texto)return;
+    var i=texto.indexOf(frase);
+    panel.textContent="";
+    if(i<0){panel.textContent=texto;return;}
+    panel.appendChild(document.createTextNode(texto.slice(0,i)));
+    var fuerte=document.createElement("strong");
+    fuerte.textContent=frase;
+    panel.appendChild(fuerte);
+    panel.appendChild(document.createTextNode(texto.slice(i+frase.length)));
+  }
+  textoConNegrita(panels[0],s.mision,"plataforma busca construir un acervo visual");
+  textoConNegrita(panels[1],s.historia,"•K e l £ ǝ r• con el propósito de crear un stock fotográfico que capturara la esencia de los lugares en México que visita");
+  textoConNegrita(panels[2],s.enfoque,"promover y posicionar —a través de productos audiovisuales— la diversidad que nos distingue como nación");
 }).catch(function(){});
 </script>
 <script>

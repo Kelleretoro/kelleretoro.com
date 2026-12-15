@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: Kelleretoro/kelleretoro.com
-  branch: despliegue-blog-cms
+  branch: main
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 locale: "es"

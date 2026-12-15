@@ -55,7 +55,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://blogger.googleusercontent.com" />
 <link rel="preload" href="/content/blog.json" as="fetch" />
-<link rel="stylesheet" href="/blog/blog.css?v=20261215-4" />
+<link rel="stylesheet" href="/blog/blog.css?v=20261215-5" />
 <style>
 /* Nicho escritorio estable (Oscar, 2026-12-14): medidas del
    modelo en línea, para que no dependan de caché ni del orden
@@ -107,7 +107,7 @@
   .ks-scope[data-ks-niche] .mounted-niche{inset:14px !important}
 }
 </style>
-<script defer src="/blog/blog.js?v=20261215-4"></script>
+<script defer src="/blog/blog.js?v=20261215-5"></script>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{
@@ -641,6 +641,22 @@
       animation:hudFlow 9s ease-in-out infinite alternate;
     }
   }
+</style>
+<style>
+/* Nicho escritorio a ancho completo, corrección de raíz
+   (Oscar, captura 2026-12-15): el nicho seguía en caja centrada
+   chica. Esta regla va al final de la cascada, después de todo
+   el CSS de la principal y de blog.css, y quita cualquier tope:
+   marco y contenido abarcan el cuadro morado, ancho completo
+   como el carrusel. El relleno de 22px del marco se quita en
+   escritorio porque el contenido ya lleva su aire de 22px
+   (inset); antes se sumaban los dos. Solo escritorio, solo
+   nicho; móvil intacto. */
+@media (min-width:641px){
+  main section#blog .blog-frame.ks-scope[data-ks-niche]{width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;aspect-ratio:16/9 !important;height:auto !important;min-height:0 !important}
+  main section#blog .ks-scope[data-ks-niche] .mounted-niche{position:absolute !important;inset:22px !important;width:auto !important;max-width:none !important;margin:0 !important}
+  main section#blog .ks-scope[data-ks-niche] .mounted-niche-head,main section#blog .ks-scope[data-ks-niche] .mounted-scroll-wrap,main section#blog .ks-scope[data-ks-niche] .mounted-scroll,main section#blog .ks-scope[data-ks-niche] .mounted-featured,main section#blog .ks-scope[data-ks-niche] .mounted-row{width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important}
+}
 </style>
 </head>
 <body>

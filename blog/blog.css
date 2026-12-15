@@ -2840,3 +2840,13 @@
   .ks-scope[data-ks-niche] .mounted-featured-title{font-size:22px !important}
   .ks-scope[data-ks-niche] .mounted-excerpt{font-size:15.5px !important;line-height:1.5 !important}
 }
+
+/* Nicho escritorio a ancho completo, corrección de raíz
+   (Oscar, captura 2026-12-15): ningún tope de ancho para el
+   marco ni el contenido del nicho en escritorio; abarca el
+   ancho completo como el carrusel. Solo escritorio, solo
+   nicho; móvil y blog completo intactos. */
+@media (min-width:641px){
+  .ks-scope[data-ks-niche]{width:100% !important;max-width:none !important;padding:0 !important}
+  .ks-scope[data-ks-niche] .mounted-niche,.ks-scope[data-ks-niche] .mounted-scroll-wrap,.ks-scope[data-ks-niche] .mounted-scroll,.ks-scope[data-ks-niche] .mounted-featured,.ks-scope[data-ks-niche] .mounted-row{max-width:none !important}
+}

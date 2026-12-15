@@ -62,6 +62,12 @@
    de carga de blog.css. Solo escritorio, solo nicho. */
 @media (min-width:641px){
   .ks-scope[data-ks-niche]{max-width:946px !important;margin-left:auto !important;margin-right:auto !important}
+  /* Alto del nicho como el modelo (Oscar, captura 2026-12-14):
+     el marco reservaba hasta 1160px y dejaba aire vacío tras
+     LEER MÁS; el modelo mide el alto de la principal más su
+     encabezado y relleno (~775px a ancho completo). Solo
+     escritorio; móvil intacto. */
+  .ks-scope[data-ks-niche]{min-height:min(775px, calc(66.69vw + 114px)) !important}
   .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-title{font-size:20px !important;line-height:1.35 !important;margin:2px 0 8px !important}

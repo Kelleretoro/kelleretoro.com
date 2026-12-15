@@ -55,7 +55,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://blogger.googleusercontent.com" />
 <link rel="preload" href="/content/blog.json" as="fetch" />
-<link rel="stylesheet" href="/blog/blog.css?v=20261215-2" />
+<link rel="stylesheet" href="/blog/blog.css?v=20261215-3" />
 <style>
 /* Nicho escritorio estable (Oscar, 2026-12-14): medidas del
    modelo en línea, para que no dependan de caché ni del orden
@@ -86,8 +86,22 @@
    reservado sigue rigiendo antes de montarse, para no empujar
    la página al cargar. Solo nicho. */
 .ks-scope[data-ks-niche]:has(.mounted-niche){min-height:0 !important}
+/* Nicho del tamaño del carrusel de galería (Oscar, 2026-12-15):
+   el carrusel (.ph) mide todo el ancho de la columna con
+   proporción 16/9, en móvil y escritorio; el marco del nicho
+   toma ese mismo ancho y esa misma proporción. El contenido
+   interno solo se adapta: encabezado fijo arriba y su zona de
+   scroll llena el resto del marco. Nada más se mueve. */
+.ks-scope[data-ks-niche]{position:relative !important;width:100% !important;max-width:none !important;aspect-ratio:16/9 !important;height:auto !important;min-height:0 !important;margin-left:auto !important;margin-right:auto !important}
+.ks-scope[data-ks-niche] .mounted-niche{position:absolute !important;inset:22px !important;display:flex !important;flex-direction:column !important}
+.ks-scope[data-ks-niche] .mounted-niche-head{flex:none !important}
+.ks-scope[data-ks-niche] .mounted-scroll-wrap{flex:1 1 auto !important;min-height:0 !important}
+.ks-scope[data-ks-niche] .mounted-scroll{height:100% !important}
+@media (max-width:640px){
+  .ks-scope[data-ks-niche] .mounted-niche{inset:14px !important}
+}
 </style>
-<script defer src="/blog/blog.js?v=20261215-2"></script>
+<script defer src="/blog/blog.js?v=20261215-3"></script>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{

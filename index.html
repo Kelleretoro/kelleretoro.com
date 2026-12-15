@@ -55,19 +55,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://blogger.googleusercontent.com" />
 <link rel="preload" href="/content/blog.json" as="fetch" />
-<link rel="stylesheet" href="/blog/blog.css?v=20261215-3" />
+<link rel="stylesheet" href="/blog/blog.css?v=20261215-4" />
 <style>
 /* Nicho escritorio estable (Oscar, 2026-12-14): medidas del
    modelo en línea, para que no dependan de caché ni del orden
    de carga de blog.css. Solo escritorio, solo nicho. */
 @media (min-width:641px){
-  .ks-scope[data-ks-niche]{max-width:946px !important;margin-left:auto !important;margin-right:auto !important}
   /* Alto del nicho como el modelo (Oscar, captura 2026-12-14):
      el marco reservaba hasta 1160px y dejaba aire vacío tras
      LEER MÁS; el modelo mide el alto de la principal más su
      encabezado y relleno (~775px a ancho completo). Solo
      escritorio; móvil intacto. */
-  .ks-scope[data-ks-niche]{min-height:min(775px, calc(66.69vw + 114px)) !important}
   .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-title{font-size:20px !important;line-height:1.35 !important;margin:2px 0 8px !important}
@@ -97,11 +95,19 @@
 .ks-scope[data-ks-niche] .mounted-niche-head{flex:none !important}
 .ks-scope[data-ks-niche] .mounted-scroll-wrap{flex:1 1 auto !important;min-height:0 !important}
 .ks-scope[data-ks-niche] .mounted-scroll{height:100% !important}
+@media (min-width:641px){
+  /* Cuadro morado de Oscar (2026-12-15): el nicho abarca el ancho
+     completo como el carrusel y su contenido ocupa ese marco,
+     sin caja centrada chica ni aire a los lados. Solo escritorio. */
+  .ks-scope[data-ks-niche]{width:100% !important;max-width:none !important}
+  .ks-scope[data-ks-niche] .mounted-niche{left:22px !important;right:22px !important;width:auto !important;max-width:none !important}
+  .ks-scope[data-ks-niche] .mounted-featured,.ks-scope[data-ks-niche] .mounted-row,.ks-scope[data-ks-niche] .mounted-scroll{width:100% !important;max-width:none !important}
+}
 @media (max-width:640px){
   .ks-scope[data-ks-niche] .mounted-niche{inset:14px !important}
 }
 </style>
-<script defer src="/blog/blog.js?v=20261215-3"></script>
+<script defer src="/blog/blog.js?v=20261215-4"></script>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Lexend+Mega:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{

@@ -2823,7 +2823,6 @@
    contenido del modelo y círculo de flecha 34x34 (la principal
    impone min-height:44px a botones y lo volvía óvalo). Móvil intacto. */
 @media (min-width:641px){
-  .ks-scope[data-ks-niche]{max-width:946px;margin-left:auto;margin-right:auto}
   .ks-scope[data-ks-niche] .mounted-top-btn{min-height:34px}
 }
 /* Nicho escritorio, px explícitos del modelo (Oscar, captura
@@ -2832,7 +2831,6 @@
    medidas del modelo forzadas sobre cualquier regla de la
    principal. Móvil intacto. */
 @media (min-width:641px){
-  .ks-scope[data-ks-niche]{max-width:946px !important;margin-left:auto !important;margin-right:auto !important}
   .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-title{font-size:20px !important;line-height:1.35 !important;margin:2px 0 8px !important}

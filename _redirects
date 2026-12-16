@@ -3,17 +3,18 @@
 /.netlify/functions/instagram /api/instagram 200
 /.netlify/functions/views /api/views 200
 
-# Entradas y vistas del blog con dirección propia.
-# Los archivos del blog van antes que la regla de entrada:
-# /blog/:slug también atrapaba blog.js y blog.css, y el nicho
-# y el blog quedaban vacíos en la prueba.
+# Vistas del blog con dirección propia.
+# Los archivos del blog van antes que cualquier regla de entrada.
 /blog/blog.js /blog/blog.js 200
 /blog/blog.css /blog/blog.css 200
 /blog/index.html /blog/index.html 200
 /blog /blog/index.html 200
-/blog/pagina/:numero /blog/index.html 200
-/blog/etiqueta/:etiqueta /blog/index.html 200
-/blog/etiquetas /blog/index.html 200
-/blog/:slug /blog/:slug.html 200
-/blog/:slug/ /blog/:slug.html 200
-/privacidad /privacidad.html 200
+/blog/pagina/:numero /blog/ 200
+/blog/etiqueta/:etiqueta /blog/ 200
+/blog/etiquetas /blog/ 200
+
+# Entradas y privacidad SIN regla: Cloudflare Pages sirve solo
+# blog/<slug>.html en /blog/<slug> y privacidad.html en /privacidad.
+# Reescribir a .html creaba un bucle: Pages redirige .html a la
+# dirección limpia y la regla volvía a mandar a .html (Safari:
+# demasiadas redirecciones).

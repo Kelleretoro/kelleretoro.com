@@ -11,17 +11,28 @@ function leerCookie(request, nombre) {
 }
 
 function paginaRespuesta(tipo, carga) {
+  // Decap muestra err.message; sin ese campo el fallo queda en silencio
+  // y solo se ve regresar a la pantalla de inicio de sesión.
+  if (tipo === "error" && !carga.message) carga.message = carga.error || "No se pudo autorizar.";
   const mensaje = `authorization:github:${tipo}:` + JSON.stringify(carga);
+  const textoVisible = tipo === "error" ? carga.message : "Autorizando…";
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">` +
-    `<title>kellerEToro CMS</title></head><body><script>` +
+    `<title>kellerEToro CMS</title></head><body>` +
+    `<p>${textoVisible.replace(/[<>&"]/g, "")}</p><script>` +
     `const mensaje = ${JSON.stringify(mensaje).replace(/</g, "\\u003c")};` +
-    `function recibir(evento) {` +
-    `  if (evento.origin !== window.location.origin) return;` +
-    `  window.opener.postMessage(mensaje, evento.origin);` +
-    `  window.removeEventListener("message", recibir, false);` +
+    `if (!window.opener) {` +
+    `  document.querySelector("p").textContent = "Cierra esta ventana e inténtalo de nuevo desde el CMS.";` +
+    `} else {` +
+    `  function recibir(evento) {` +
+    `    if (evento.origin !== window.location.origin) return;` +
+    `    if (evento.source !== window.opener) return;` +
+    `    if (evento.data !== "authorizing:github") return;` +
+    `    window.opener.postMessage(mensaje, evento.origin);` +
+    `    window.removeEventListener("message", recibir, false);` +
+    `  }` +
+    `  window.addEventListener("message", recibir, false);` +
+    `  window.opener.postMessage("authorizing:github", window.location.origin);` +
     `}` +
-    `window.addEventListener("message", recibir, false);` +
-    `window.opener.postMessage("authorizing:github", window.location.origin);` +
     `</script></body></html>`;
   return new Response(html, {
     headers: {
@@ -37,27 +48,40 @@ export async function onRequest({ request, env }) {
   const code = url.searchParams.get("code") || "";
   const state = url.searchParams.get("state") || "";
   const stateGuardado = leerCookie(request, "decap_oauth_state");
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
-    return paginaRespuesta("error", { error: "Falta configurar el acceso del CMS en Cloudflare Pages." });
+  // Un espacio o salto de línea al pegar las llaves en Cloudflare
+  // no debe tumbar la autorización.
+  const clientId = (env.GITHUB_CLIENT_ID || "").trim();
+  const clientSecret = (env.GITHUB_CLIENT_SECRET || "").trim();
+  if (!clientId || !clientSecret) {
+    return paginaRespuesta("error", { message: "Falta configurar el acceso del CMS en Cloudflare Pages." });
   }
   if (!code || !state || !stateGuardado || state !== stateGuardado) {
-    return paginaRespuesta("error", { error: "La autorización no se pudo verificar. Inténtalo de nuevo." });
+    return paginaRespuesta("error", { message: "La autorización no se pudo verificar (estado). Inténtalo de nuevo." });
   }
   try {
     const respuesta = await fetch("https://github.com/login/oauth/access_token", {
       method: "POST",
       headers: { accept: "application/json", "content-type": "application/json" },
       body: JSON.stringify({
-        client_id: env.GITHUB_CLIENT_ID,
-        client_secret: env.GITHUB_CLIENT_SECRET,
+        client_id: clientId,
+        client_secret: clientSecret,
         code,
         redirect_uri: url.origin + "/api/callback",
       }),
     });
     const datos = await respuesta.json();
-    if (!respuesta.ok || !datos.access_token) throw new Error("oauth");
-    return paginaRespuesta("success", { token: datos.access_token, provider: "github" });
+    if (!respuesta.ok || !datos.access_token) {
+      // Solo el código de error de GitHub, nunca secretos ni el código temporal.
+      const codigoError = String(datos.error || "sin_codigo").replace(/[^a-z_]/g, "");
+      return paginaRespuesta("error", {
+        message: `GitHub no completó la autorización (${codigoError}). Inténtalo de nuevo.`,
+      });
+    }
+    const carga = { token: datos.access_token, provider: "github" };
+    if (datos.refresh_token) carga.refresh_token = datos.refresh_token;
+    if (datos.expires_in) carga.expires_in = datos.expires_in;
+    return paginaRespuesta("success", carga);
   } catch {
-    return paginaRespuesta("error", { error: "GitHub no completó la autorización. Inténtalo de nuevo." });
+    return paginaRespuesta("error", { message: "GitHub no completó la autorización. Inténtalo de nuevo." });
   }
 }

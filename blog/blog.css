@@ -2066,10 +2066,12 @@
   }
   .ks-scope .mounted-featured-title a { color: inherit; text-decoration: none; }
   .ks-scope .mounted-featured-title a:hover { text-decoration: underline; }
+  /* Fecha de la principal del nicho (Oscar, 2026-12-15): abajo
+     de la cabeza, fuera de la foto y antes del sumario, como en
+     las filas. Solo nicho principal; tamaño y aspecto intactos. */
   .ks-scope .mounted-featured-date {
-    position: absolute;
-    left: 16px;
-    bottom: 14px;
+    display: inline-block;
+    margin: 10px 0 0;
     background: rgba(10, 18, 25, 0.6);
     color: var(--text);
     font-size: 13px;
@@ -2358,7 +2360,7 @@
        (13 px en la regla base), las fechas de las filas
        (.mounted-row-date), la opción 3 (.mounted-card-date) y la
        vista del blog solo no se tocan. */
-    .ks-scope .mounted-featured-date { left: 10px; bottom: 10px; font-size: 3.5px; }
+    .ks-scope .mounted-featured-date { margin-top: 8px; font-size: 3.5px; }
     .ks-scope .mounted-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-principal, 12px); margin-top: 8px; }
     /* Solo opción 2 montada y solo en móvil: el autor de la
        principal baja en proporción con su sumario (12 px). */
@@ -2824,13 +2826,13 @@
 @media (min-width:641px){
   .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
-  .ks-scope[data-ks-niche] .mounted-row-title{font-size:26px !important;line-height:1.35 !important;margin:2px 0 8px !important}
-  .ks-scope[data-ks-niche] .mounted-row-date{font-size:13.5px !important;margin:0 !important}
-  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:20px !important;line-height:1.65 !important;margin:8px 0 0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-title{font-size:var(--cms-tam-nicho-esc-titulo-fila,26px) !important;line-height:1.35 !important;margin:2px 0 8px !important}
+  .ks-scope[data-ks-niche] .mounted-row-date{font-size:var(--cms-tam-nicho-esc-fecha-fila,13.5px) !important;margin:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:var(--cms-tam-nicho-esc-sumario-fila,20px) !important;line-height:1.65 !important;margin:8px 0 0 !important}
   .ks-scope[data-ks-niche] .mounted-row-photo{display:block !important;flex:0 0 35% !important;width:35% !important;max-width:35% !important;height:auto !important}
-  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:28px !important}
-  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:20.5px !important;line-height:1.5 !important}
-  .ks-scope[data-ks-niche] .mounted-featured-author{font-size:15.5px !important}
+  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:var(--cms-tam-nicho-esc-titulo-principal,28px) !important}
+  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:var(--cms-tam-nicho-esc-sumario-principal,20.5px) !important;line-height:1.5 !important}
+  .ks-scope[data-ks-niche] .mounted-featured-author{font-size:var(--cms-tam-nicho-esc-autor,15.5px) !important}
 }
 
 /* Nicho escritorio a ancho completo, corrección de raíz

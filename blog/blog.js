@@ -424,8 +424,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         '<div class="mounted-featured-photo">' +
           '<img src="' + featured.cover + '" alt="' + esc(featured.coverAlt) + '" width="1600" height="1067" fetchpriority="high" decoding="async" />' +
           '<h4 class="mounted-featured-title"><a href="/blog/' + featured.slug + '">' + calibratedTitle(featured, true) + '</a></h4>' +
-          '<span class="mounted-featured-date"><time>' + esc(featured.date) + '</time></span>' +
         '</div>' +
+        '<p class="mounted-featured-date"><time>' + esc(featured.date) + '</time></p>' +
         '<p class="mounted-excerpt">' + esc(featured.excerpt) + '</p>' +
         '<p class="mounted-featured-author">Por: <strong>•K e l £ ǝ r•</strong></p>' +
       '</article>' +

@@ -1802,7 +1802,10 @@
   .ks-scope .post-foot .site-url {
     font-family: "Lexend Mega", sans-serif;
     font-size: 15px;
-    color: var(--turq);
+    /* Grabado en la misma base: letra más oscura que el fondo,
+       sombra arriba y luz turquesa tenue abajo, como marcado. */
+    color: #05121d;
+    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.85), 0 1px 1px rgba(104, 226, 236, 0.45);
     letter-spacing: 0.02em;
   }
   /* Botones al término de cada interior: la flecha y el lado

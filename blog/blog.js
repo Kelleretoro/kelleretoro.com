@@ -318,8 +318,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      2) La principal (la más reciente, Roman) en grande ocupa
      todo el espacio visible del nicho y las demás entradas, en
      filas, se ven haciendo scroll dentro del nicho, sin
-     paginación, con «LEER MÁS · Ir a Kellǝr´s Shots» partido en
-     dos: al picar «LEER MÁS» esa leyenda se va, aparece
+     paginación, con «VER MÁS · Ir a Kellǝr´s Shots» partido en
+     dos: al picar «VER MÁS» esa leyenda se va, aparece
      «Entradas más populares» dentro del nicho e
      «Ir a Kellǝr´s Shots» sale del nicho al blog completo (el
      índice de arriba).
@@ -334,7 +334,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   }
 
   /* Solo opción 2 montada: la leyenda del nicho partida en dos
-     renglones a la vista. «LEER MÁS», al centro y en su propio
+     renglones a la vista. «VER MÁS», al centro y en su propio
      renglón, es un botón (data-mounted-more): al picarlo, esa
      leyenda se va y aparece «Entradas más populares» dentro del
      nicho (la copia inNiche de renderPopular, sin la entrada que
@@ -354,8 +354,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      al bajar dentro de él, sin esperar al final del viaje.
      Dentro de una entrada abierta en el nicho (inInterior) esta
      misma salida va hasta el final, en la misma posición, pero
-     sin su «LEER MÁS» ni su panel de populares: ahí el tope
-     «LEER MÁS» ya va en general al término del interior,
+     sin su «VER MÁS» ni su panel de populares: ahí el tope
+     «VER MÁS» ya va en general al término del interior,
      acabando los botones de entrada anterior y más reciente
      (buildPostViewHtml), y al picarlo aparecen las populares
      dentro del nicho, con «- Ir a Kellǝr´s Shots» hasta el
@@ -364,7 +364,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   function renderMountedMoreHtml(excludeSlug, inInterior) {
     return (
       '<p class="mounted-more">' +
-        (inInterior ? '' : '<button type="button" class="read-more mounted-more-btn" data-mounted-more="1" aria-expanded="false" aria-controls="mountedMorePanel" aria-label="LEER MÁS: mostrar Entradas más populares sin salir del nicho">LEER MÁS</button>') +
+        (inInterior ? '' : '<button type="button" class="read-more mounted-more-btn" data-mounted-more="1" aria-expanded="false" aria-controls="mountedMorePanel" aria-label="VER MÁS: mostrar Entradas más populares sin salir del nicho">VER MÁS</button>') +
         '<a class="read-more mounted-more-go" href="/blog/"><span class="mounted-more-go-pre">- Ir a</span> <span class="mounted-more-go-name">Kellǝr´s Shots</span></a>' +
       '</p>' +
       (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>')
@@ -397,7 +397,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     /* Opción 2: el espacio del nicho es la principal (Roman
        grande, ocupando todo el espacio visible del recuadro) y lo
        demás se ve haciendo scroll dentro del nicho: las demás
-       entradas en filas y la línea partida «LEER MÁS · Ir a
+       entradas en filas y la línea partida «VER MÁS · Ir a
        Kellǝr´s Shots» quedan dentro de la misma zona de scroll,
        debajo de la principal. Sin paginación. La altura de la
        zona la ajusta fitMountedOpt2() al alto exacto de la
@@ -424,8 +424,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         '<div class="mounted-featured-photo">' +
           '<img src="' + featured.cover + '" alt="' + esc(featured.coverAlt) + '" width="1600" height="1067" fetchpriority="high" decoding="async" />' +
           '<h4 class="mounted-featured-title"><a href="/blog/' + featured.slug + '">' + calibratedTitle(featured, true) + '</a></h4>' +
-          '<span class="mounted-featured-date"><time>' + esc(featured.date) + '</time></span>' +
         '</div>' +
+        '<p class="mounted-featured-date"><time>' + esc(featured.date) + '</time></p>' +
         '<p class="mounted-excerpt">' + esc(featured.excerpt) + '</p>' +
         '<p class="mounted-featured-author">Por: <strong>•K e l £ ǝ r•</strong></p>' +
       '</article>' +
@@ -498,7 +498,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
 
   /* Solo opción 2 montada: el interior que se abre dentro del nicho
      es el mismo del blog solo (buildPostViewHtml, con inNiche), sin
-     una versión reducida propia, con su tope «LEER MÁS» en general
+     una versión reducida propia, con su tope «VER MÁS» en general
      acabando los botones de entrada anterior y más reciente: al
      picarlo aparecen «Entradas más populares» dentro del nicho,
      con candado para no salir disparados. Debajo del interior van
@@ -622,7 +622,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
      sigue existiendo. De la línea partida, «Ir a Kellǝr´s
      Shots» (href="#/", dentro de .mounted-more) queda FUERA de
      este candado: sigue siendo la única salida del nicho y no
-     se toca; «LEER MÁS» (data-mounted-more) se atiende aquí
+     se toca; «VER MÁS» (data-mounted-more) se atiende aquí
      mismo: al picarlo se va y hace aparecer «Entradas más
      populares» dentro del nicho, sin navegar. Como el candado vive en el
      elemento del nicho y no en su contenido, sobrevive a que
@@ -644,7 +644,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return null;
   }
 
-  /* Solo opción 2 montada: el botón «LEER MÁS» de la línea
+  /* Solo opción 2 montada: el botón «VER MÁS» de la línea
      partida, buscado recorriendo los ancestros a mano (sin
      closest()), igual que el resto del candado del nicho. */
   function mountedMoreBtnFrom(target, scroller) {
@@ -701,7 +701,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     scroller.focus({ preventScroll: true });
   }
 
-  /* Tope «LEER MÁS» al término de cada interior, en general: el
+  /* Tope «VER MÁS» al término de cada interior, en general: el
      botón, buscado recorriendo los ancestros a mano (sin
      closest()), igual que el resto del candado del nicho. */
   function postMoreBtnFrom(target, root) {
@@ -714,7 +714,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     return null;
   }
 
-  /* Al picar el tope «LEER MÁS» del interior, esa leyenda se va
+  /* Al picar el tope «VER MÁS» del interior, esa leyenda se va
      y aparece «Entradas más populares» con sus entradas, en
      móvil y escritorio, y la vista sube hasta dejarlas a la
      vista desde su título. Dentro del nicho el candado lo
@@ -742,7 +742,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     panel.focus({ preventScroll: true });
   }
 
-  /* Solo opción 2 montada: al picar «LEER MÁS», esa leyenda se
+  /* Solo opción 2 montada: al picar «VER MÁS», esa leyenda se
      va, aparece «Entradas más populares» dentro del mismo nicho
      y «- Ir a Kellǝr´s Shots» queda hasta el final, debajo de
      las populares y cargada a la derecha en la misma posición,
@@ -792,7 +792,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         showMountedTagList(tag);
         return;
       }
-      /* Solo el tope «LEER MÁS» al término del interior abierto
+      /* Solo el tope «VER MÁS» al término del interior abierto
          en el nicho: candado para no salir disparados, se
          detiene aquí en captura sobre el propio nicho, esa
          leyenda se va y aparecen «Entradas más populares»
@@ -807,7 +807,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         showPostMorePopular(postMoreBtn);
         return;
       }
-      /* Solo «LEER MÁS» de la línea partida: al picarlo se va,
+      /* Solo «VER MÁS» de la línea partida: al picarlo se va,
          aparece «Entradas más populares» dentro del nicho y
          «- Ir a Kellǝr´s Shots» queda hasta el final. Esa
          leyenda no lleva data-mounted-more y sigue su
@@ -1158,6 +1158,22 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     if (title) title.focus();
   }
 
+
+  /* Índice del blog: «VER MÁS» antes de «Entradas más populares»,
+     como en el nicho y al término de cada interior (Oscar,
+     2026-12-15): las populares nacen cerradas en su panel y al
+     picarlo esa leyenda se va y aparecen, con el mismo tope
+     (data-post-more) y el mismo aspecto de siempre. El «LEER MÁS»
+     de cada entrada se queda como estaba. */
+  function renderIndexMorePopular() {
+    return (
+      '<div class="post-more">' +
+        '<button type="button" class="read-more post-more-btn" data-post-more="1" aria-expanded="false" aria-controls="postMorePanel" aria-label="VER MÁS: mostrar Entradas más populares">VER MÁS</button>' +
+        '<div class="post-more-panel" id="postMorePanel" tabindex="-1" hidden>' + renderPopular() + '</div>' +
+      '</div>'
+    );
+  }
+
   var currentPage = 1;
   function paginationHtml(page, pages) {
     if (pages < 2) return "";
@@ -1180,7 +1196,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         '<p class="filter-note">Entradas con la etiqueta <span class="chip">' + esc(activeTag) + '</span> · <button type="button" class="filter-clear" data-show-all-tags="1">Ver todas las etiquetas</button></p>' +
         '<section class="post-list" aria-label="Entradas del blog">' + (fEntries || '<p class="filter-note">No hay entradas con esta etiqueta.</p>') + '</section>' +
         paginationHtml(page, fpages) +
-        renderPopular() +
+        renderIndexMorePopular() +
         '<button type="button" class="all-tags-index-back" data-back-to-index="1">← Volver al índice del blog</button>';
       syncDrawerTags();
       return;
@@ -1201,7 +1217,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     } else {
       html = '<section class="post-list" aria-label="Entradas del blog">' + slice.map(renderIndexEntry).join("") + '</section>';
     }
-    app.innerHTML = html + paginationHtml(page, pages) + renderPopular();
+    app.innerHTML = html + paginationHtml(page, pages) + renderIndexMorePopular();
     syncDrawerTags();
   }
 
@@ -1357,7 +1373,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       : '<a class="back-link" href="/blog/">← Volver al índice del blog</a>';
 
     /* Tope en general al término del interior, acabando los
-       botones de entrada anterior y más reciente: «LEER MÁS»
+       botones de entrada anterior y más reciente: «VER MÁS»
        al centro; al picarlo esa leyenda se va y aparece
        «Entradas más populares» con sus entradas (sin la que se
        está leyendo), en móvil y escritorio, igual en el blog
@@ -1369,7 +1385,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        como ya iban, para conservar su ancho de siempre. */
     var postMore =
       '<div class="post-more">' +
-        '<button type="button" class="read-more post-more-btn" data-post-more="1" aria-expanded="false" aria-controls="postMorePanel" aria-label="LEER MÁS: mostrar Entradas más populares' + (inNiche ? ' sin salir del nicho' : '') + '">LEER MÁS</button>' +
+        '<button type="button" class="read-more post-more-btn" data-post-more="1" aria-expanded="false" aria-controls="postMorePanel" aria-label="VER MÁS: mostrar Entradas más populares' + (inNiche ? ' sin salir del nicho' : '') + '">VER MÁS</button>' +
         '<div class="post-more-panel" id="postMorePanel" tabindex="-1" hidden>' + renderPopular(post.slug, inNiche) + '</div>' +
       '</div>';
     return (
@@ -1405,7 +1421,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
 
   function contarVista(slug) {
     try {
-      fetch("/.netlify/functions/views", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
+      fetch("/api/views", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
         .then(function (r) { return r.json(); }).then(function (t) { VISTAS = t || VISTAS; aplicarVistas(); }).catch(function () {});
     } catch (e) {}
   }
@@ -1515,7 +1531,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
          enlace (la foto o el sumario de la fila, que no son
          enlaces) pero sí dentro de una fila con
          data-mounted-open, se abre esa nota dentro del nicho.
-         La línea partida «LEER MÁS · Ir a Kellǝr´s Shots» no
+         La línea partida «VER MÁS · Ir a Kellǝr´s Shots» no
          lleva data-mounted-open y no pasa por aquí. */
       var rowSlug = mountedOpenSlugFrom(t, scroller);
       if (!rowSlug) return;
@@ -1541,7 +1557,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     }
   });
 
-  /* Tope «LEER MÁS» al término de cada interior, en general:
+  /* Tope «VER MÁS» al término de cada interior, en general:
      al picarlo esa leyenda se va y aparece «Entradas más
      populares». Dentro del nicho este clic nunca llega aquí:
      el candado pegado al propio nicho lo detiene en captura
@@ -1715,7 +1731,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
 
   /* ---------- Foto del índice en grande (visor) ----------
      Tocar la foto de una entrada del índice abre la foto misma, en
-     grande, en el visor; no abre la entrada. El título y «LEER MÁS»
+     grande, en el visor; no abre la entrada. El título y «VER MÁS»
      siguen abriendo la entrada, como siempre. Se cierra con la X,
      tocando el fondo fuera de la foto o con Escape. */
   (function () {
@@ -1897,9 +1913,9 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        Las vistas llegan después y actualizan el orden de
        populares si su panel aún no se abrió. */
     var pBlog = fetch("/content/blog.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
-    var pSite = fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
+    var pSite = fetch("/content/site.json?v=20261215-13", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
     if (!IS_BLOG_PAGE) pSite.then(aplicarTamanos);
-    fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).then(function (v) {
+    fetch("/api/views").then(function (r) { return r.json(); }).then(function (v) {
       VISTAS = v || {};
       aplicarVistas();
       var panel = document.getElementById("mountedMorePanel");

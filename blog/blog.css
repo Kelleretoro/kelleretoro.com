@@ -1802,7 +1802,11 @@
   .ks-scope .post-foot .site-url {
     font-family: "Lexend Mega", sans-serif;
     font-size: 15px;
-    color: var(--turq);
+    /* Grabado en la misma base, con contraste para distinguirse:
+       letra turquesa oscura hundida, sombra fuerte arriba y
+       filo de luz turquesa abajo, como marcado. */
+    color: #23707c;
+    text-shadow: 0 -1px 2px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(104, 226, 236, 0.6), 0 2px 6px rgba(45, 212, 191, 0.2);
     letter-spacing: 0.02em;
   }
   /* Botones al término de cada interior: la flecha y el lado
@@ -2057,7 +2061,7 @@
     color: #000;
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: 22px;
+    font-size: var(--cms-tam-nicho-esc-titulo-principal, 36px);
     line-height: 1.3;
     padding: 10px 12px;
     border-radius: 6px;
@@ -2066,10 +2070,12 @@
   }
   .ks-scope .mounted-featured-title a { color: inherit; text-decoration: none; }
   .ks-scope .mounted-featured-title a:hover { text-decoration: underline; }
+  /* Fecha de la principal del nicho (Oscar, 2026-12-15): abajo
+     de la cabeza, fuera de la foto y antes del sumario, como en
+     las filas. Solo nicho principal; tamaño y aspecto intactos. */
   .ks-scope .mounted-featured-date {
-    position: absolute;
-    left: 16px;
-    bottom: 14px;
+    display: inline-block;
+    margin: 10px 0 0;
     background: rgba(10, 18, 25, 0.6);
     color: var(--text);
     font-size: 13px;
@@ -2084,7 +2090,7 @@
      regla de móvil) y espacio al autor de 8 px a 6 px (5 px en
      móvil). Texto y tamaño de letra se conservan; los sumarios de
      las demás entradas del nicho no se tocan. */
-  .ks-scope .mounted-excerpt { margin: 10px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-principal, 20.5px); line-height: 1.5; color: #2dd4bf; }
+  .ks-scope .mounted-excerpt { margin: 10px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-principal, 28.5px); line-height: 1.5; color: #2dd4bf; }
   /* Solo opción 2 montada: el autor de la principal, debajo de su
      sumario, con el mismo aspecto del autor de la principal del
      blog solo (texto atenuado y nombre en color de texto
@@ -2092,7 +2098,7 @@
      .mounted-featured, así el ajuste de alto del nicho
      (fitMountedOpt2) lo incluye. El blog solo y la opción 3
      no se tocan. */
-  .ks-scope .mounted-featured-author { margin: 6px 0 0; font-size: var(--cms-tam-nicho-esc-autor, 15.5px); color: var(--muted); text-align: right; }
+  .ks-scope .mounted-featured-author { margin: 6px 0 0; font-size: var(--cms-tam-nicho-esc-autor, 23.5px); color: var(--muted); text-align: right; }
   .ks-scope .mounted-featured-author strong { color: var(--text); font-weight: 600; }
   .ks-scope .mounted-row {
     display: flex;
@@ -2106,7 +2112,7 @@
   .ks-scope .mounted-row-title {
     font-family: "Lexend Mega", sans-serif;
     font-weight: 700;
-    font-size: var(--cms-tam-nicho-esc-titulo-fila, 26px);
+    font-size: var(--cms-tam-nicho-esc-titulo-fila, 34px);
     line-height: 1.35;
     color: var(--turq);
     margin: 2px 0 8px;
@@ -2117,7 +2123,7 @@
   .ks-scope .mounted-row-date { color: var(--muted); font-size: var(--cms-tam-nicho-esc-fecha-fila, 13.5px); margin: 0; }
   /* Solo opción 2 montada: el sumario de cada entrada no principal,
      debajo de su fecha, con el mismo texto de su sumario. */
-  .ks-scope .mounted-row-excerpt { margin: 8px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-fila, 20px); }
+  .ks-scope .mounted-row-excerpt { margin: 8px 0 0; font-size: var(--cms-tam-nicho-esc-sumario-fila, 28px); }
   /* Solo opción 2 montada: las 4 fotos en fila se muestran completas,
      sin recorte — conservan su 35% de ancho en escritorio (en móvil
      rige su propia regla, también de 35%) y el alto sigue su
@@ -2352,17 +2358,17 @@
   @media (max-width: 640px) {
     .ks-scope .mounted-frame { padding: 20px 12px 18px; }
     .ks-scope .mounted-box { padding: 14px; }
-    .ks-scope .mounted-featured-title { font-size: var(--cms-tam-nicho-mov-titulo-principal, 12px); top: 10px; left: 10px; padding: 8px 10px; }
+    .ks-scope .mounted-featured-title { font-size: var(--cms-tam-nicho-mov-titulo-principal, 13px); top: 10px; left: 10px; padding: 8px 10px; }
     /* Solo opción 2 montada y solo en móvil: la fecha de la
        principal baja de 5.5 px a 3.5 px. El escritorio
        (13 px en la regla base), las fechas de las filas
        (.mounted-row-date), la opción 3 (.mounted-card-date) y la
        vista del blog solo no se tocan. */
-    .ks-scope .mounted-featured-date { left: 10px; bottom: 10px; font-size: 3.5px; }
-    .ks-scope .mounted-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-principal, 12px); margin-top: 8px; }
+    .ks-scope .mounted-featured-date { margin-top: 8px; font-size: var(--cms-tam-nicho-mov-fecha-fila, 5.25px); }
+    .ks-scope .mounted-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-principal, 10.5px); margin-top: 8px; }
     /* Solo opción 2 montada y solo en móvil: el autor de la
        principal baja en proporción con su sumario (12 px). */
-    .ks-scope .mounted-featured-author { font-size: var(--cms-tam-nicho-mov-autor, 10px); margin-top: 5px; }
+    .ks-scope .mounted-featured-author { font-size: var(--cms-tam-nicho-mov-autor, 8.5px); margin-top: 5px; }
     .ks-scope .mounted-row { gap: 12px; }
     /* Solo opción 2 montada y solo en móvil: las cabezas de las
        filas no principales bajan de 10 px a 9 px y sus sumarios
@@ -2371,8 +2377,8 @@
        vista del blog solo y el escritorio (20 px y 15 px en las
        reglas base) no se tocan. */
     .ks-scope .mounted-row-title { font-size: var(--cms-tam-nicho-mov-titulo-fila, 9px); }
-    .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 11.5px); }
-    .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 7.5px); }
+    .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 5.25px); }
+    .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 7px); }
     .ks-scope .mounted-row-photo { flex-basis: 35%; width: 35%; }
     .ks-scope .mounted-card { flex-basis: calc(50% - 7px); }
     .ks-scope .mounted-card-title { font-size: 11.5px; }
@@ -2448,9 +2454,9 @@
     top: 50%;
     transform: translateY(-50%);
   }
-  .ks-scope .mounted-menu-btn svg { width: 38px; height: 38px; }
+  .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 38px; height: 38px; }
   @media (max-width: 640px) {
-    .ks-scope .mounted-menu-btn svg { width: 30px; height: 30px; }
+    .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 30px; height: 30px; }
   }
   .ks-scope .drawer-overlay.mounted-drawer-overlay { position: absolute; }
   .ks-scope .blog-drawer.mounted-drawer {
@@ -2587,29 +2593,33 @@
 
   /* Menú del nicho reducido a su espacio (Oscar, 2026-12-15): solo el
      panel contenido del nicho; el menú del blog completo no se toca. */
-  .ks-scope .blog-drawer.mounted-drawer { width: min(260px, 72%); padding: 12px 18px 20px; }
-  .ks-scope .mounted-drawer .drawer-close { width: 34px; height: 34px; }
-  .ks-scope .mounted-drawer .drawer-close svg { width: 20px; height: 20px; }
-  .ks-scope .mounted-drawer .drawer-logo img { width: 130px; }
-  .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 13px; }
-  .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 11px; }
-  .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 13.5px; min-height: 34px; }
+  /* Escritorio más grande, otro paso (Oscar, 2026-12-15): solo menú del nicho. */
+  .ks-scope .blog-drawer.mounted-drawer { width: min(360px, 82%); padding: 16px 26px 28px; }
+  .ks-scope .mounted-drawer .drawer-close { width: 46px; height: 46px; }
+  .ks-scope .mounted-drawer .drawer-close svg { width: 28px; height: 28px; }
+  .ks-scope .mounted-drawer .drawer-logo img { width: 180px; }
+  .ks-scope .mounted-drawer .tags-toggle { min-height: 44px; }
+  .ks-scope .mounted-drawer .tags-toggle svg { width: 28px; height: 28px; }
+  .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 18px; }
+  .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 15px; }
+  .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 18.5px; min-height: 46px; }
   @media (max-width: 640px) {
     /* Solo móvil, solo nicho (Oscar, 2026-12-15): en escritorio ya es
        buen tamaño y en móvil seguía muy grande; se reduce proporcional
        al espacio del nicho. Escritorio y blog completo intactos. */
-    .ks-scope .blog-drawer.mounted-drawer { width: min(185px, 62%); padding: 8px 10px 12px; }
-    .ks-scope .mounted-drawer .drawer-close { width: 28px; height: 28px; }
-    .ks-scope .mounted-drawer .drawer-close svg { width: 16px; height: 16px; }
-    .ks-scope .mounted-drawer .drawer-logo { margin-top: 4px; }
-    .ks-scope .mounted-drawer .drawer-logo img { width: 84px; }
-    .ks-scope .mounted-drawer .tags-toggle { min-height: 24px; margin-bottom: 6px; }
-    .ks-scope .mounted-drawer .tags-toggle svg { width: 15px; height: 15px; }
-    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 10.5px; }
-    .ks-scope .mounted-drawer h2 { margin-bottom: 6px; }
-    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 8.5px; }
-    .ks-scope .mounted-drawer .blog-drawer-section { padding: 12px 0 6px; margin-top: 10px; }
-    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 11px; min-height: 26px; padding: 3px 2px; }
+    /* Móvil más chico, otro paso (Oscar, 2026-12-15): seguía grande. */
+    .ks-scope .blog-drawer.mounted-drawer { width: min(120px, 44%); padding: 5px 6px 8px; }
+    .ks-scope .mounted-drawer .drawer-close { width: 20px; height: 20px; }
+    .ks-scope .mounted-drawer .drawer-close svg { width: 12px; height: 12px; }
+    .ks-scope .mounted-drawer .drawer-logo { margin-top: 2px; }
+    .ks-scope .mounted-drawer .drawer-logo img { width: 54px; }
+    .ks-scope .mounted-drawer .tags-toggle { min-height: 16px; margin-bottom: 3px; }
+    .ks-scope .mounted-drawer .tags-toggle svg { width: 10px; height: 10px; }
+    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 7.5px; }
+    .ks-scope .mounted-drawer h2 { margin-bottom: 3px; }
+    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 6px; }
+    .ks-scope .mounted-drawer .blog-drawer-section { padding: 6px 0 3px; margin-top: 6px; }
+    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 8px; min-height: 18px; padding: 1px; }
   }
   /* ---------- Aviso de filtro por etiqueta en el índice ---------- */
   .ks-scope .filter-note {
@@ -2824,13 +2834,13 @@
 @media (min-width:641px){
   .ks-scope[data-ks-niche] .mounted-row{display:flex !important;gap:18px !important;align-items:flex-start !important;padding-top:18px !important;margin-top:18px !important;min-height:0 !important}
   .ks-scope[data-ks-niche] .mounted-row-main{flex:1 1 auto !important;min-width:0 !important}
-  .ks-scope[data-ks-niche] .mounted-row-title{font-size:26px !important;line-height:1.35 !important;margin:2px 0 8px !important}
-  .ks-scope[data-ks-niche] .mounted-row-date{font-size:13.5px !important;margin:0 !important}
-  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:20px !important;line-height:1.65 !important;margin:8px 0 0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-title{font-size:var(--cms-tam-nicho-esc-titulo-fila,34px) !important;line-height:1.35 !important;margin:2px 0 8px !important}
+  .ks-scope[data-ks-niche] .mounted-row-date{font-size:var(--cms-tam-nicho-esc-fecha-fila,13.5px) !important;margin:0 !important}
+  .ks-scope[data-ks-niche] .mounted-row-excerpt{font-size:var(--cms-tam-nicho-esc-sumario-fila,28px) !important;line-height:1.65 !important;margin:8px 0 0 !important}
   .ks-scope[data-ks-niche] .mounted-row-photo{display:block !important;flex:0 0 35% !important;width:35% !important;max-width:35% !important;height:auto !important}
-  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:28px !important}
-  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:20.5px !important;line-height:1.5 !important}
-  .ks-scope[data-ks-niche] .mounted-featured-author{font-size:15.5px !important}
+  .ks-scope[data-ks-niche] .mounted-featured-title{font-size:var(--cms-tam-nicho-esc-titulo-principal,36px) !important}
+  .ks-scope[data-ks-niche] .mounted-excerpt{font-size:var(--cms-tam-nicho-esc-sumario-principal,28.5px) !important;line-height:1.5 !important}
+  .ks-scope[data-ks-niche] .mounted-featured-author{font-size:var(--cms-tam-nicho-esc-autor,23.5px) !important}
 }
 
 /* Nicho escritorio a ancho completo, corrección de raíz

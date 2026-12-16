@@ -1,7 +1,11 @@
 backend:
   name: github
   repo: Kelleretoro/kelleretoro.com
+  # Produccion Cloudflare: el CMS guarda en main, dominio kelleretoro.com.
   branch: main
+  site_domain: kelleretoro.com
+  base_url: https://kelleretoro.com
+  auth_endpoint: api/auth
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 locale: "es"

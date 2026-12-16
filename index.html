@@ -1149,7 +1149,7 @@ fetch("/content/site.json?v=20261216-06",{cache:"no-store"}).then(function(r){re
 /* Instagram (Oscar, 2026-12-15): pide las fotos recientes a la función
    del sitio; el token vive solo en Netlify, nunca en el navegador.
    Sin conexión, la sección conserva su estado preparado. */
-fetch("/.netlify/functions/instagram").then(function(r){return r.json();}).then(function(d){
+fetch("/api/instagram").then(function(r){return r.json();}).then(function(d){
   if(!d||!d.configured||!d.items||!d.items.length)return;
   var grid=document.getElementById("igGrid");
   if(!grid)return;

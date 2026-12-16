@@ -1421,7 +1421,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
 
   function contarVista(slug) {
     try {
-      fetch("/.netlify/functions/views", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
+      fetch("/api/views", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
         .then(function (r) { return r.json(); }).then(function (t) { VISTAS = t || VISTAS; aplicarVistas(); }).catch(function () {});
     } catch (e) {}
   }
@@ -1915,7 +1915,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     var pBlog = fetch("/content/blog.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
     var pSite = fetch("/content/site.json?v=20261215-13", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
     if (!IS_BLOG_PAGE) pSite.then(aplicarTamanos);
-    fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).then(function (v) {
+    fetch("/api/views").then(function (r) { return r.json(); }).then(function (v) {
       VISTAS = v || {};
       aplicarVistas();
       var panel = document.getElementById("mountedMorePanel");

@@ -2,19 +2,19 @@
   X-Content-Type-Options: nosniff
 
 /blog/*
-  Cache-Control: no-cache
+  Cache-Control: no-store, must-revalidate
 
 /content/*
-  Cache-Control: no-cache
+  Cache-Control: no-store, must-revalidate
 
 /
-  Cache-Control: no-cache
+  Cache-Control: no-store, must-revalidate
 
 /index.html
-  Cache-Control: no-cache
+  Cache-Control: no-store, must-revalidate
 
 /blog/
-  Cache-Control: no-cache
+  Cache-Control: no-store, must-revalidate
 
 /lensman.html
   Cache-Control: no-cache, must-revalidate

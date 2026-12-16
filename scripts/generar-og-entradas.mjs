@@ -1,11 +1,11 @@
 // Genera, en cada despliegue, una página estática por entrada del blog
-// (blog/<slug>/index.html) idéntica a blog/index.html pero con el
+// (blog/<slug>.html) idéntica a blog/index.html pero con el
 // Open Graph / Twitter Card reales de esa entrada: título, resumen y
 // portada. Así, al compartir una entrada en redes, se ve la entrada
 // compartida y no el título genérico del blog. Las entradas nuevas
 // del CMS quedan cubiertas solas en el siguiente despliegue, porque
 // esto lee content/blog.json. No toca diseño, textos ni enlaces.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -92,9 +92,11 @@ for (const entrada of entradas) {
   }
   html = html.replace("</head>", extras.join("\n") + "\n</head>");
 
-  const carpeta = join(raiz, "blog", slug);
-  mkdirSync(carpeta, { recursive: true });
-  writeFileSync(join(carpeta, "index.html"), html);
+  // Archivo plano, no carpeta: con blog/<slug>/index.html Netlify
+  // responde 301 a la dirección con diagonal final y el Worker de
+  // Cloudflare (Zaraz) truena con Error 1101 en la dirección sin
+  // diagonal, que es la que se comparte en redes.
+  writeFileSync(join(raiz, "blog", slug + ".html"), html);
   generadas++;
 }
-console.log("OG por entrada: " + generadas + " páginas generadas en blog/<slug>/index.html");
+console.log("OG por entrada: " + generadas + " páginas generadas en blog/<slug>.html");

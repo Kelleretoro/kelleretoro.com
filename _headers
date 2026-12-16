@@ -21,3 +21,6 @@
 
 /lensman
   Cache-Control: no-cache, must-revalidate
+
+/admin/*
+  Cache-Control: no-store, must-revalidate

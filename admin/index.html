@@ -7,6 +7,39 @@
 <title>kellerEToro CMS</title>
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<p id="cms-cargando">Cargando el CMS…</p>
+<script data-cfasync="false">
+// Puerta del CMS en el dominio: en kelleretoro.com puede quedar guardada
+// en el navegador la sesion de la puerta anterior (Netlify) y Decap se
+// quedaba en blanco al intentar restaurarla. Se borra una sola vez, con
+// marca, para entrar de nuevo por la puerta de Cloudflare; despues la
+// sesion nueva se conserva normal. data-cfasync=false evita que Rocket
+// Loader de la zona difiera estos scripts y deje la pagina en blanco.
+(function () {
+  try {
+    var marca = "kelleretoro-cms-puerta";
+    if (!localStorage.getItem(marca)) {
+      localStorage.removeItem("decap-cms-user");
+      localStorage.removeItem("netlify-cms-user");
+      localStorage.setItem(marca, "cloudflare-1");
+    }
+  } catch (e) {}
+  var aviso = document.getElementById("cms-cargando");
+  var observador = new MutationObserver(function () {
+    var raiz = document.getElementById("nc-root");
+    if (raiz && raiz.childNodes.length) {
+      aviso.remove();
+      observador.disconnect();
+    }
+  });
+  observador.observe(document.body, { childList: true, subtree: true });
+  setTimeout(function () {
+    if (document.body.contains(aviso)) {
+      aviso.innerHTML = 'El CMS no cargó. <a href="/admin/">Intentar de nuevo</a>';
+    }
+  }, 20000);
+})();
+</script>
+<script data-cfasync="false" src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js" onerror="var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js';document.body.appendChild(s);"></script>
 </body>
 </html>

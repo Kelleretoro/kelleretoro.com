@@ -2376,9 +2376,9 @@
        y .mounted-excerpt), la opción 3 (.mounted-card-title), la
        vista del blog solo y el escritorio (20 px y 15 px en las
        reglas base) no se tocan. */
-    .ks-scope .mounted-row-title { font-size: var(--cms-tam-nicho-mov-titulo-fila, 11px); }
+    .ks-scope .mounted-row-title { font-size: var(--cms-tam-nicho-mov-titulo-fila, 9px); }
     .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 8.5px); }
-    .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 9px); }
+    .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 7px); }
     .ks-scope .mounted-row-photo { flex-basis: 35%; width: 35%; }
     .ks-scope .mounted-card { flex-basis: calc(50% - 7px); }
     .ks-scope .mounted-card-title { font-size: 11.5px; }

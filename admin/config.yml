@@ -1,7 +1,11 @@
 backend:
   name: github
   repo: Kelleretoro/kelleretoro.com
-  branch: main
+  # PRUEBA Cloudflare: el CMS guarda SOLO en esta rama, no en main.
+  branch: prueba-cloudflare-pages
+  site_domain: kelleretoro-prueba.pages.dev
+  base_url: https://kelleretoro-prueba.pages.dev
+  auth_endpoint: api/auth
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 locale: "es"

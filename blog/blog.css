@@ -2589,33 +2589,33 @@
 
   /* Menú del nicho reducido a su espacio (Oscar, 2026-12-15): solo el
      panel contenido del nicho; el menú del blog completo no se toca. */
-  /* Escritorio más grande (Oscar, 2026-12-15): solo menú del nicho. */
-  .ks-scope .blog-drawer.mounted-drawer { width: min(310px, 78%); padding: 14px 22px 24px; }
-  .ks-scope .mounted-drawer .drawer-close { width: 40px; height: 40px; }
-  .ks-scope .mounted-drawer .drawer-close svg { width: 24px; height: 24px; }
-  .ks-scope .mounted-drawer .drawer-logo img { width: 155px; }
-  .ks-scope .mounted-drawer .tags-toggle { min-height: 38px; }
-  .ks-scope .mounted-drawer .tags-toggle svg { width: 24px; height: 24px; }
-  .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 15.5px; }
-  .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 13px; }
-  .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 16px; min-height: 40px; }
+  /* Escritorio más grande, otro paso (Oscar, 2026-12-15): solo menú del nicho. */
+  .ks-scope .blog-drawer.mounted-drawer { width: min(360px, 82%); padding: 16px 26px 28px; }
+  .ks-scope .mounted-drawer .drawer-close { width: 46px; height: 46px; }
+  .ks-scope .mounted-drawer .drawer-close svg { width: 28px; height: 28px; }
+  .ks-scope .mounted-drawer .drawer-logo img { width: 180px; }
+  .ks-scope .mounted-drawer .tags-toggle { min-height: 44px; }
+  .ks-scope .mounted-drawer .tags-toggle svg { width: 28px; height: 28px; }
+  .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 18px; }
+  .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 15px; }
+  .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 18.5px; min-height: 46px; }
   @media (max-width: 640px) {
     /* Solo móvil, solo nicho (Oscar, 2026-12-15): en escritorio ya es
        buen tamaño y en móvil seguía muy grande; se reduce proporcional
        al espacio del nicho. Escritorio y blog completo intactos. */
-    /* Móvil más chico (Oscar, 2026-12-15): seguía muy grande. */
-    .ks-scope .blog-drawer.mounted-drawer { width: min(150px, 52%); padding: 6px 8px 10px; }
-    .ks-scope .mounted-drawer .drawer-close { width: 24px; height: 24px; }
-    .ks-scope .mounted-drawer .drawer-close svg { width: 14px; height: 14px; }
+    /* Móvil más chico, otro paso (Oscar, 2026-12-15): seguía grande. */
+    .ks-scope .blog-drawer.mounted-drawer { width: min(120px, 44%); padding: 5px 6px 8px; }
+    .ks-scope .mounted-drawer .drawer-close { width: 20px; height: 20px; }
+    .ks-scope .mounted-drawer .drawer-close svg { width: 12px; height: 12px; }
     .ks-scope .mounted-drawer .drawer-logo { margin-top: 2px; }
-    .ks-scope .mounted-drawer .drawer-logo img { width: 68px; }
-    .ks-scope .mounted-drawer .tags-toggle { min-height: 20px; margin-bottom: 4px; }
-    .ks-scope .mounted-drawer .tags-toggle svg { width: 12px; height: 12px; }
-    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 9px; }
-    .ks-scope .mounted-drawer h2 { margin-bottom: 4px; }
-    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 7px; }
-    .ks-scope .mounted-drawer .blog-drawer-section { padding: 8px 0 4px; margin-top: 8px; }
-    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 9.5px; min-height: 22px; padding: 2px; }
+    .ks-scope .mounted-drawer .drawer-logo img { width: 54px; }
+    .ks-scope .mounted-drawer .tags-toggle { min-height: 16px; margin-bottom: 3px; }
+    .ks-scope .mounted-drawer .tags-toggle svg { width: 10px; height: 10px; }
+    .ks-scope .mounted-drawer .tags-toggle, .ks-scope .mounted-drawer h2 { font-size: 7.5px; }
+    .ks-scope .mounted-drawer h2 { margin-bottom: 3px; }
+    .ks-scope .mounted-drawer h2.drawer-connect-title { font-size: 6px; }
+    .ks-scope .mounted-drawer .blog-drawer-section { padding: 6px 0 3px; margin-top: 6px; }
+    .ks-scope .mounted-drawer .tag-btn, .ks-scope .mounted-drawer .connect-link { font-size: 8px; min-height: 18px; padding: 1px; }
   }
   /* ---------- Aviso de filtro por etiqueta en el índice ---------- */
   .ks-scope .filter-note {

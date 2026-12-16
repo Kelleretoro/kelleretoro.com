@@ -92,7 +92,7 @@
    toma ese mismo ancho y esa misma proporción. El contenido
    interno solo se adapta: encabezado fijo arriba y su zona de
    scroll llena el resto del marco. Nada más se mueve. */
-.ks-scope[data-ks-niche]{position:relative !important;width:100% !important;max-width:none !important;aspect-ratio:4/3 !important;height:auto !important;min-height:0 !important;margin-left:auto !important;margin-right:auto !important}
+.ks-scope[data-ks-niche]{position:relative !important;width:100% !important;max-width:none !important;aspect-ratio:16/9 !important;height:auto !important;min-height:0 !important;margin-left:auto !important;margin-right:auto !important}
 .ks-scope[data-ks-niche] .mounted-niche{position:absolute !important;inset:22px !important;display:flex !important;flex-direction:column !important}
 .ks-scope[data-ks-niche] .mounted-niche-head{flex:none !important}
 .ks-scope[data-ks-niche] .mounted-scroll-wrap{flex:1 1 auto !important;min-height:0 !important}
@@ -672,7 +672,7 @@ main section#instagram .sec-head h2{color:#fff;background-image:none;-webkit-tex
 .ig-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;min-height:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--teal);text-decoration:none;overflow:hidden}
 .ig-tile svg{width:34px;height:34px}
 .ig-tile span{color:var(--muted);font-size:.85rem}
-.ig-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.ig-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block} .ig-tile img.ig-bg{object-fit:cover;filter:blur(18px) brightness(.72);transform:scale(1.16)} .ig-tile img.ig-main{z-index:1}
 
 /* Vista elegida por Oscar: grande con chicas, como collage. */
 .ig-grid[data-vista="grande"]{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
@@ -1158,10 +1158,13 @@ fetch("/api/instagram").then(function(r){return r.json();}).then(function(d){
     var a=document.createElement("a");
     a.className="ig-tile";a.href=it.permalink||"https://www.instagram.com/kelleretoro/";
     a.target="_blank";a.rel="noopener";
+    var src=it.thumbnail_url||it.media_url;
+    var bg=document.createElement("img");
+    bg.className="ig-bg";bg.src=src;bg.loading="lazy";bg.alt="";bg.setAttribute("aria-hidden","true");
     var img=document.createElement("img");
-    img.src=it.thumbnail_url||it.media_url;img.loading="lazy";
+    img.className="ig-main";img.src=src;img.loading="lazy";
     img.alt=(it.caption||"Foto de Instagram de @kelleretoro").slice(0,140);
-    a.appendChild(img);grid.appendChild(a);
+    a.appendChild(bg);a.appendChild(img);grid.appendChild(a);
   });
 }).catch(function(){});
 </script>

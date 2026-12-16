@@ -1897,7 +1897,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
        Las vistas llegan después y actualizan el orden de
        populares si su panel aún no se abrió. */
     var pBlog = fetch("/content/blog.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
-    var pSite = fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
+    var pSite = fetch("/content/site.json?v=20261215-13", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; });
     if (!IS_BLOG_PAGE) pSite.then(aplicarTamanos);
     fetch("/.netlify/functions/views").then(function (r) { return r.json(); }).then(function (v) {
       VISTAS = v || {};

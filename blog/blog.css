@@ -2364,7 +2364,7 @@
        (13 px en la regla base), las fechas de las filas
        (.mounted-row-date), la opción 3 (.mounted-card-date) y la
        vista del blog solo no se tocan. */
-    .ks-scope .mounted-featured-date { margin-top: 8px; font-size: var(--cms-tam-nicho-mov-fecha-fila, 4.25px); }
+    .ks-scope .mounted-featured-date { margin-top: 8px; font-size: var(--cms-tam-nicho-mov-fecha-fila, 5.25px); }
     .ks-scope .mounted-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-principal, 10.5px); margin-top: 8px; }
     /* Solo opción 2 montada y solo en móvil: el autor de la
        principal baja en proporción con su sumario (12 px). */
@@ -2377,7 +2377,7 @@
        vista del blog solo y el escritorio (20 px y 15 px en las
        reglas base) no se tocan. */
     .ks-scope .mounted-row-title { font-size: var(--cms-tam-nicho-mov-titulo-fila, 9px); }
-    .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 4.25px); }
+    .ks-scope .mounted-row-date { font-size: var(--cms-tam-nicho-mov-fecha-fila, 5.25px); }
     .ks-scope .mounted-row-excerpt { font-size: var(--cms-tam-nicho-mov-sumario-fila, 7px); }
     .ks-scope .mounted-row-photo { flex-basis: 35%; width: 35%; }
     .ks-scope .mounted-card { flex-basis: calc(50% - 7px); }

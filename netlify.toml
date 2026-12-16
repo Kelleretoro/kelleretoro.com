@@ -1,5 +1,8 @@
 [build]
   publish = "."
+  # Genera blog/<slug>/index.html con el Open Graph real de cada
+  # entrada (título, resumen y portada) para compartir en redes.
+  command = "node scripts/generar-og-entradas.mjs"
 
 [functions]
   directory = "netlify/functions"
@@ -22,7 +25,12 @@
 
 [[redirects]]
   from = "/blog/:slug"
-  to = "/blog/index.html"
+  to = "/blog/:slug/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/:slug/"
+  to = "/blog/:slug/index.html"
   status = 200
 
 [[redirects]]

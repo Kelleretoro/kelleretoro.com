@@ -1515,16 +1515,7 @@
     gap: 10px; flex-wrap: wrap;
     color: var(--muted); font-size: 14.5px;
   }
-  .ks-scope .post-address {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 12px;
-    word-break: break-all;
-  }
-  .ks-scope .post-address span { color: var(--teal); }
-  /* Solo al interior de las entradas: cabeza (título, fecha, autor y
-     dirección) alineada a la izquierda. El índice ya va a la izquierda
+  /* Solo al interior de las entradas: cabeza (título, fecha y autor) alineada a la izquierda. El índice ya va a la izquierda
      con sus reglas .index-post; la destacada de Roman usa otras clases. */
   .ks-scope .post-view .post-head { text-align: left; }
   .ks-scope .post-view .post-meta { justify-content: flex-start; }

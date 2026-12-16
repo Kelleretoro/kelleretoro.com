@@ -1,6 +1,7 @@
 // Instagram dentro del sitio: misma respuesta que la función actual.
 // El token vive SOLO como secreto en Cloudflare Pages
 // (INSTAGRAM_ACCESS_TOKEN); nunca en el código ni en el navegador.
+// Redespliegue para que rijan las variables recién guardadas en Cloudflare.
 export async function onRequest({ env }) {
   const headers = { "content-type": "application/json", "cache-control": "public, max-age=300" };
   const token = env.INSTAGRAM_ACCESS_TOKEN;

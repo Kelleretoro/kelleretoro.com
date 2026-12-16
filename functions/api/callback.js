@@ -1,5 +1,5 @@
 // Regreso de GitHub al CMS: cambia el código temporal por el token
-// en el servidor y lo entrega solo a la ventana del CMS, mismo origen.
+// en el servidor y lo entrega solo a la ventana del CMS.
 // GITHUB_CLIENT_SECRET vive solo como secreto en Cloudflare Pages.
 function leerCookie(request, nombre) {
   const cookies = request.headers.get("cookie") || "";
@@ -20,18 +20,57 @@ function paginaRespuesta(tipo, carga) {
     `<title>kellerEToro CMS</title></head><body>` +
     `<p>${textoVisible.replace(/[<>&"]/g, "")}</p><script>` +
     `const mensaje = ${JSON.stringify(mensaje).replace(/</g, "\\u003c")};` +
-    `if (!window.opener) {` +
+    // La ventana del CMS puede estar en una dirección de vista previa
+    // (subdominio de esta misma dirección), no solo en el origen exacto
+    // de esta página. Anunciar una sola vez y con origen fijo hacía que
+    // el saludo nunca llegara y la ventana se quedara en "Autorizando…".
+    // El anuncio no lleva ningún secreto; el token solo se entrega
+    // después de validar el origen que responde.
+    `function origenPermitido(origen) {` +
+    `  if (origen === window.location.origin) return true;` +
+    `  try {` +
+    `    const u = new URL(origen);` +
+    `    return u.protocol === "https:" &&` +
+    `      u.hostname.endsWith("." + window.location.hostname);` +
+    `  } catch { return false; }` +
+    `}` +
+    `if (!window.opener || window.opener.closed) {` +
     `  document.querySelector("p").textContent = "Cierra esta ventana e inténtalo de nuevo desde el CMS.";` +
     `} else {` +
+    `  let destino = null;` +
+    `  let intentos = 0;` +
+    `  function enviar() {` +
+    `    if (destino && window.opener && !window.opener.closed) {` +
+    `      window.opener.postMessage(mensaje, destino);` +
+    `    }` +
+    `  }` +
     `  function recibir(evento) {` +
-    `    if (evento.origin !== window.location.origin) return;` +
-    `    if (evento.source !== window.opener) return;` +
     `    if (evento.data !== "authorizing:github") return;` +
-    `    window.opener.postMessage(mensaje, evento.origin);` +
-    `    window.removeEventListener("message", recibir, false);` +
+    `    if (!origenPermitido(evento.origin)) return;` +
+    `    destino = evento.origin;` +
+    `    enviar();` +
     `  }` +
     `  window.addEventListener("message", recibir, false);` +
-    `  window.opener.postMessage("authorizing:github", window.location.origin);` +
+    `  window.opener.postMessage("authorizing:github", "*");` +
+    // Repetir el saludo por si un mensaje se pierde, y reenviar el
+    // resultado si Decap no cierra la ventana (señal de que no llegó).
+    // Si nada responde, decirlo en vez de quedarse en "Autorizando…".
+    `  const reloj = setInterval(function () {` +
+    `    intentos++;` +
+    `    if (!window.opener || window.opener.closed) { clearInterval(reloj); return; }` +
+    `    if (destino) {` +
+    `      enviar();` +
+    `      if (intentos > 12) clearInterval(reloj);` +
+    `      return;` +
+    `    }` +
+    `    if (intentos > 60) {` +
+    `      clearInterval(reloj);` +
+    `      document.querySelector("p").textContent =` +
+    `        "No se pudo entregar la autorización. Cierra esta ventana e inténtalo de nuevo desde el CMS.";` +
+    `      return;` +
+    `    }` +
+    `    window.opener.postMessage("authorizing:github", "*");` +
+    `  }, 500);` +
     `}` +
     `</script></body></html>`;
   return new Response(html, {

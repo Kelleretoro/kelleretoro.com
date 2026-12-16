@@ -5,46 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>kellerEToro CMS</title>
+<link rel="cms-config-url" href="/admin/config.yml?v=cloudflare-2" type="text/yaml">
+<style>
+  #cms-cargando {
+    position: fixed; inset: 0; z-index: 2147483647;
+    margin: 0; padding: 24px; background: #fff; color: #111;
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+  #cms-cargando button { font: inherit; padding: 8px 14px; }
+</style>
 </head>
 <body>
 <p id="cms-cargando">Cargando el CMS…</p>
 <script>
-// Puerta del CMS en el dominio: en kelleretoro.com puede quedar guardada
-// en el navegador la sesion de la puerta anterior (Netlify) y Decap se
-// quedaba en blanco al intentar restaurarla. Se borra una sola vez, con
-// marca, para entrar de nuevo por la puerta de Cloudflare; despues la
-// sesion nueva se conserva normal.
-//
-// OJO: ningun script de esta pagina lleva data-cfasync="false". En la
-// zona de kelleretoro.com ese atributo hace que el bloqueo de
-// consentimiento (Zaraz) elimine el script del HTML servido y la
-// puerta queda en blanco; comprobado con sonda el 2026-12-16: con el
-// atributo el script desaparece, sin el atributo sobrevive.
+// Puerta del CMS en el dominio. En kelleretoro.com la zona de
+// Cloudflare reescribe/inyecta scripts (Zaraz, consentimiento) y en el
+// navegador puede quedar la sesion de la puerta anterior (Netlify) o
+// una sesion a medias de un intento en blanco; Decap se quedaba en
+// blanco total. Por eso:
+//  - la sesion guardada se borra una vez con marca nueva (cloudflare-2);
+//  - Decap se carga dinamicamente desde este script, no como etiqueta
+//    estatica que la zona pueda bloquear o diferir;
+//  - el aviso solo se quita cuando Decap muestra texto real, y si en
+//    15 segundos no hay texto, el aviso ofrece borrar la sesion y
+//    reintentar, en vez de blanco en silencio.
+// OJO: ningun script de esta pagina lleva el atributo que exime de
+// Rocket Loader: en la zona ese atributo hace que el bloqueo de
+// consentimiento elimine el script del HTML servido (sonda 2026-12-16).
 (function () {
-  try {
-    var marca = "kelleretoro-cms-puerta";
-    if (!localStorage.getItem(marca)) {
+  var MARCA = "cloudflare-2";
+  function borrarSesion() {
+    try {
       localStorage.removeItem("decap-cms-user");
       localStorage.removeItem("netlify-cms-user");
-      localStorage.setItem(marca, "cloudflare-1");
+    } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("kelleretoro-cms-puerta") !== MARCA) {
+      borrarSesion();
+      localStorage.setItem("kelleretoro-cms-puerta", MARCA);
     }
   } catch (e) {}
+
   var aviso = document.getElementById("cms-cargando");
-  var observador = new MutationObserver(function () {
+  function decapVisible() {
     var raiz = document.getElementById("nc-root");
-    if (raiz && raiz.childNodes.length) {
+    return !!(raiz && raiz.innerText && raiz.innerText.trim().length);
+  }
+  var observador = new MutationObserver(function () {
+    if (decapVisible()) {
       aviso.remove();
       observador.disconnect();
     }
   });
-  observador.observe(document.body, { childList: true, subtree: true });
+  observador.observe(document.body, { childList: true, subtree: true, characterData: true });
+
   setTimeout(function () {
-    if (document.body.contains(aviso)) {
-      aviso.innerHTML = 'El CMS no cargó. <a href="/admin/">Intentar de nuevo</a>';
-    }
-  }, 20000);
+    if (!document.body.contains(aviso) || decapVisible()) return;
+    aviso.innerHTML = "El CMS no cargó. ";
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = "Borrar sesión y reintentar";
+    boton.onclick = function () {
+      borrarSesion();
+      try { localStorage.removeItem("kelleretoro-cms-puerta"); } catch (e) {}
+      location.replace("/admin/?puerta=" + Date.now());
+    };
+    aviso.appendChild(boton);
+  }, 15000);
+
+  var fuentes = [
+    "https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js",
+    "https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"
+  ];
+  (function cargar(i) {
+    if (i >= fuentes.length) return;
+    var s = document.createElement("script");
+    s.src = fuentes[i];
+    s.onerror = function () { cargar(i + 1); };
+    document.body.appendChild(s);
+  })(0);
 })();
 </script>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js';document.body.appendChild(s);"></script>
 </body>
 </html>

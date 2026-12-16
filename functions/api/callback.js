@@ -43,6 +43,33 @@ function paginaRespuesta(tipo, carga) {
   });
 }
 
+async function estadoValido(state, stateGuardado, clientSecret) {
+  if (state && stateGuardado && state === stateGuardado) return true;
+  // Respaldo sin cookie: estado firmado en /api/auth, vigente 10 minutos.
+  const partes = String(state || "").split(".");
+  if (partes.length !== 3) return false;
+  const [nonce, expira, firmaTexto] = partes;
+  if (!nonce || !/^\d+$/.test(expira) || Number(expira) < Date.now()) return false;
+  try {
+    const clave = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(clientSecret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["verify"],
+    );
+    const firma = Uint8Array.from(
+      atob(firmaTexto.replace(/-/g, "+").replace(/_/g, "/")),
+      (c) => c.charCodeAt(0),
+    );
+    return await crypto.subtle.verify(
+      "HMAC", clave, firma, new TextEncoder().encode(`${nonce}.${expira}`),
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code") || "";
@@ -55,7 +82,7 @@ export async function onRequest({ request, env }) {
   if (!clientId || !clientSecret) {
     return paginaRespuesta("error", { message: "Falta configurar el acceso del CMS en Cloudflare Pages." });
   }
-  if (!code || !state || !stateGuardado || state !== stateGuardado) {
+  if (!code || !(await estadoValido(state, stateGuardado, clientSecret))) {
     return paginaRespuesta("error", { message: "La autorización no se pudo verificar (estado). Inténtalo de nuevo." });
   }
   try {

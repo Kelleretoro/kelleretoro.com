@@ -4,6 +4,7 @@
 // La base real de Blogger se suma aquí; D1 guarda solo incrementos.
 // Binding requerido en Pages: VISTAS_DB. Sin binding responde la base,
 // sin inventar incrementos, para que la prueba no se caiga.
+// Redespliegue 2026-12-16: activar el binding VISTAS_DB enlazado por Oscar.
 const BASE = {
   "luna-rosa-ilumina-nuestros-cielos-con": 88,
   "millones-de-almas-reunidas-dia-de": 81,

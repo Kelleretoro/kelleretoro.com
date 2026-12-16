@@ -1,6 +1,7 @@
 // Puerta de entrada del CMS en Cloudflare Pages.
 // Decap abre /api/auth; aquí se manda a GitHub con estado anti-CSRF.
 // GITHUB_CLIENT_ID vive como secreto/variable en Cloudflare, nunca aquí.
+// Redespliegue tras pegar las llaves del CMS en Cloudflare (sin efecto).
 export async function onRequest({ request, env }) {
   if (!env.GITHUB_CLIENT_ID) {
     return new Response("Falta configurar GITHUB_CLIENT_ID en Cloudflare Pages.", { status: 503 });

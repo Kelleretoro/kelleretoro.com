@@ -4,6 +4,11 @@
 // para no depender de que el navegador guarde la cookie en la ventana
 // emergente: Safari a veces la suelta y el regreso fallaba en silencio.
 // GITHUB_CLIENT_ID vive como secreto/variable en Cloudflare, nunca aquí.
+//
+// La salida a GitHub va como página 200 con redirección por meta y JS,
+// no como 302: en kelleretoro.com el Worker de consentimiento de la
+// zona truena con el 302 de la función (Error 1101) y la puerta del CMS
+// no abría en el dominio, aunque sí en la dirección de prueba.
 async function firmarEstado(env) {
   const nonce = crypto.randomUUID();
   const expira = Date.now() + 600000;
@@ -32,10 +37,24 @@ export async function onRequest({ request, env }) {
   destino.searchParams.set("redirect_uri", url.origin + "/api/callback");
   destino.searchParams.set("scope", "repo,user");
   destino.searchParams.set("state", state);
-  return new Response(null, {
-    status: 302,
+  const destinoTexto = destino.toString();
+  const destinoHtml = destinoTexto.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const pagina = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=${destinoHtml}">
+<title>Autorizando…</title>
+</head>
+<body>
+<p>Autorizando… <a href="${destinoHtml}">Continuar con GitHub</a></p>
+<script>location.replace(${JSON.stringify(destinoTexto)});</script>
+</body>
+</html>`;
+  return new Response(pagina, {
+    status: 200,
     headers: {
-      location: destino.toString(),
+      "content-type": "text/html; charset=utf-8",
       "set-cookie": `decap_oauth_state=${state}; Path=/api; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
       "cache-control": "no-store",
     },

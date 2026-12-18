@@ -35,10 +35,8 @@
 (function () {
   var MARCA = "cloudflare-2";
   function borrarSesion() {
-    try {
-      localStorage.removeItem("decap-cms-user");
-      localStorage.removeItem("netlify-cms-user");
-    } catch (e) {}
+          localStorage.setItem("kelleretoro-cms-puerta", MARCA);
+
   }
   try {
     if (localStorage.getItem("kelleretoro-cms-puerta") !== MARCA) {

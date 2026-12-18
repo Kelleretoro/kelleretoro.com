@@ -681,10 +681,18 @@ main section#instagram .sec-head h2{color:#fff;background-image:none;-webkit-tex
 </style>
 
 <style>
+  
 /* Banner de cookies chico abajo, colores del sitio (Oscar, 2026-12-15):
    el aviso lo inyecta Google AdSense (Privacy & messaging); aquí solo se
    achica y se tiñe turquesa, sin ocultar botones ni texto. */
-.fc-consent-root .fc-dialog-container{inset:auto 12px 12px 12px !important;display:flex !important;justify-content:center !important;pointer-events:none}
+.fc-consent-root .fc-dialog-/* Alineación del texto, editable desde el CMS */
+html[data-alineacion="izquierda"] .about-panel p,
+html[data-alineacion="izquierda"] .mounted-scroll p{text-align:left}
+html[data-alineacion="centrado"] .about-panel p,
+html[data-alineacion="centrado"] .mounted-scroll p{text-align:center}
+html[data-alineacion="justificado"] .about-panel p,
+html[data-alineacion="justificado"] .mounted-scroll p{text-align:justify}
+container{inset:auto 12px 12px 12px !important;display:flex !important;justify-content:center !important;pointer-events:none}
 .fc-consent-root .fc-dialog{pointer-events:auto !important;width:min(560px,100%) !important;max-height:46vh !important;overflow:auto !important;background:#0d1722 !important;color:#e6f4f1 !important;border:1px solid #2dd4bf !important;border-radius:14px !important;box-shadow:0 10px 34px rgba(0,0,0,.45) !important;padding:14px 16px !important;font-size:14px !important}
 .fc-consent-root .fc-dialog-headline,.fc-consent-root .fc-dialog-body{font-size:14px !important;line-height:1.35 !important;color:#e6f4f1 !important}
 .fc-consent-root .fc-button{border-radius:999px !important;padding:8px 18px !important;font-size:14px !important;min-height:36px !important}

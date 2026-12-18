@@ -134,7 +134,7 @@ collections:
           - { label: "Alineación — Sumario del índice (blog)", name: "alin_blog_sumario", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Cuerpo de la entrada (blog)", name: "alin_blog_cuerpo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Pie de página", name: "alin_footer", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-  - name: "lensman"
+      - name: "lensman"
     label: "LENSMAN"
     files:
       - name: "lensman"

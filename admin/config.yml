@@ -125,7 +125,7 @@ collections:
           - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-            - { label: "Alineación — Título principal", name: "alin_hero_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Título principal", name: "alin_hero_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
           - { label: "Alineación — Frase principal", name: "alin_hero_tagline", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
           - { label: "Alineación — Tubo de la pantalla", name: "alin_tubo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
           - { label: "Alineación — Títulos de sección", name: "alin_sec_titulos", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }

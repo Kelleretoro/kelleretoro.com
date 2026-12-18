@@ -1133,27 +1133,8 @@ container{inset:auto 12px 12px 12px !important;display:flex !important;justify-c
 <script>
 fetch("/content/site.json?v=20261216-06",{cache:"no-store"}).then(function(r){return r.json();}).then(function(s){
   var TAM_CMS={"tam_nicho_esc_titulo_principal":"--cms-tam-nicho-esc-titulo-principal", "tam_nicho_esc_sumario_principal":"--cms-tam-nicho-esc-sumario-principal", "tam_nicho_esc_autor":"--cms-tam-nicho-esc-autor", "tam_nicho_esc_titulo_fila":"--cms-tam-nicho-esc-titulo-fila", "tam_nicho_esc_sumario_fila":"--cms-tam-nicho-esc-sumario-fila", "tam_nicho_esc_fecha_fila":"--cms-tam-nicho-esc-fecha-fila", "tam_nicho_esc_titulo_interior":"--cms-tam-nicho-esc-titulo-interior", "tam_nicho_esc_cuerpo_interior":"--cms-tam-nicho-esc-cuerpo-interior", "tam_nicho_mov_titulo_principal":"--cms-tam-nicho-mov-titulo-principal", "tam_nicho_mov_sumario_principal":"--cms-tam-nicho-mov-sumario-principal", "tam_nicho_mov_autor":"--cms-tam-nicho-mov-autor", "tam_nicho_mov_titulo_fila":"--cms-tam-nicho-mov-titulo-fila", "tam_nicho_mov_sumario_fila":"--cms-tam-nicho-mov-sumario-fila", "tam_nicho_mov_fecha_fila":"--cms-tam-nicho-mov-fecha-fila", "tam_nicho_mov_titulo_interior":"--cms-tam-nicho-mov-titulo-interior", "tam_nicho_mov_cuerpo_interior":"--cms-tam-nicho-mov-cuerpo-interior", "tam_blog_esc_titulo_blog":"--cms-tam-blog-esc-titulo-blog", "tam_blog_esc_titulo_principal":"--cms-tam-blog-esc-titulo-principal", "tam_blog_esc_sumario_principal":"--cms-tam-blog-esc-sumario-principal", "tam_blog_esc_titulo_indice":"--cms-tam-blog-esc-titulo-indice", "tam_blog_esc_sumario_indice":"--cms-tam-blog-esc-sumario-indice", "tam_blog_esc_titulo_interior":"--cms-tam-blog-esc-titulo-interior", "tam_blog_esc_cuerpo_interior":"--cms-tam-blog-esc-cuerpo-interior", "tam_blog_esc_populares":"--cms-tam-blog-esc-populares", "tam_blog_tubo":"--cms-tam-blog-tubo", "tam_blog_mov_titulo_blog":"--cms-tam-blog-mov-titulo-blog", "tam_blog_mov_titulo_principal":"--cms-tam-blog-mov-titulo-principal", "tam_blog_mov_sumario_principal":"--cms-tam-blog-mov-sumario-principal", "tam_blog_mov_titulo_indice":"--cms-tam-blog-mov-titulo-indice", "tam_blog_mov_sumario_indice":"--cms-tam-blog-mov-sumario-indice", "tam_blog_mov_cuerpo_interior":"--cms-tam-blog-mov-cuerpo-interior", "tam_carrusel_esc_pie":"--cms-tam-carrusel-esc-pie", "tam_carrusel_mov_pie":"--cms-tam-carrusel-mov-pie"};
-            - label: "Colores del sitio"
-            name: "colores"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Fondo de la página", name: "fondo", widget: "color", default: "#0a1219" }
-              - { label: "Color del texto", name: "texto", widget: "color", default: "#eef3f7" }
-              - { label: "Acento (turquesa)", name: "acento", widget: "color", default: "#2dd4bf" }
-              - { label: "Títulos de sección (cian)", name: "titulos", widget: "color", default: "#68e2ec" }
-              - { label: "Fondo de botones", name: "boton_fondo", widget: "color", default: "#0b5f55" }
-              - { label: "Texto de botones", name: "boton_texto", widget: "color", default: "#ffffff" }
-          - label: "Alineación del texto"
-            name: "alineacion"
-            widget: "select"
-            options:
-              - { label: "Izquierda", value: "izquierda" }
-              - { label: "Centrado", value: "centrado" }
-              - { label: "Justificado", value: "justificado" }
-            default: "izquierda"
-
-  Object.keys(TAM_CMS).forEach(function(k){var v=parseFloat(s[k]);if(isFinite(v)&&v>0)document.documentElement.style.setProperty(TAM_CMS[k],v+"px");});
+  
+Object.keys(TAM_CMS).forEach(function(k){var v=parseFloat(s[k]);if(isFinite(v)&&v>0)document.documentElement.style.setProperty(TAM_CMS[k],v+"px");});
     var COLORES_CMS={fondo:"--bg",texto:"--ink",acento:"--teal",titulos:"--cyan",boton_fondo:"--bar-bg",boton_texto:"--bar-ink"};
   if(s.colores){Object.keys(COLORES_CMS).forEach(function(k){var v=s.colores[k];if(v)document.documentElement.style.setProperty(COLORES_CMS[k],v);});}
   document.documentElement.setAttribute("data-alineacion",s.alineacion||"izquierda");

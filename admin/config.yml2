@@ -1,0 +1,147 @@
+backend:
+  name: github
+  repo: Kelleretoro/kelleretoro.com
+  # Produccion Cloudflare: el CMS guarda en main, dominio kelleretoro.com.
+  branch: main
+  site_domain: kelleretoro.com
+  base_url: https://kelleretoro.com
+  auth_endpoint: api/auth
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+locale: "es"
+
+collections:
+  - name: "blog"
+    label: "Blog — Kellǝr's Shots"
+    files:
+      - name: "entradas"
+        label: "Entradas del blog"
+        file: "content/blog.json"
+        fields:
+          - label: "Entradas"
+            name: "entradas"
+            widget: "list"
+            fields:
+              - {label: Título, name: titulo, widget: string}
+              - {label: 'Dirección (slug, sin espacios)', name: slug, widget: string}
+              - {label: Fecha, name: fecha, widget: datetime, date_format: YYYY-MM-DD, time_format: false}
+              - {label: Autor, name: autor, widget: string, default: •K e l £ ǝ r•}
+              - {label: Etiquetas, name: etiquetas, widget: list, required: false}
+              - {label: 'Vistas base de Blogger (solo ordena, no se ve)', name: vistas_base, widget: number, value_type: int, default: 0}
+              - {label: Foto de portada, name: portada, widget: image}
+              - {label: Texto alternativo de la portada, name: portada_alt, widget: string, required: false}
+              - {label: Sumario del índice, name: sumario, widget: text}
+              - {label: Sumario interior (charola tras la primera foto), name: sumario_interior, widget: text, required: false}
+              - label: "Bloques del interior (en orden)"
+                name: "bloques"
+                widget: "list"
+                required: false
+                types:
+                  - label: "Párrafo"
+                    name: "parrafo"
+                    widget: "object"
+                    fields:
+                      - {label: Texto, name: texto, widget: text}
+                  - label: "Foto"
+                    name: "foto"
+                    widget: "object"
+                    fields:
+                      - {label: Foto, name: foto, widget: image}
+                      - {label: Texto alternativo (alt), name: alt, widget: string, required: false}
+                      - {label: Pie de foto, name: pie, widget: string, required: false}
+                  - label: "Párrafo con negritas o enlaces"
+                    name: "rico"
+                    widget: "object"
+                    fields:
+                      - label: "Segmentos (en orden)"
+                        name: "segmentos"
+                        widget: "list"
+                        fields:
+                          - {label: Texto, name: texto, widget: string}
+                          - {label: Negrita resaltada, name: negrita, widget: boolean, required: false, default: false}
+                          - {label: 'Enlace (URL, si este segmento es enlace)', name: enlace, widget: string, required: false}
+                  - label: "Enlace suelto"
+                    name: "enlace"
+                    widget: "object"
+                    fields:
+                      - {label: Texto antes del enlace, name: texto, widget: string}
+                      - {label: URL, name: url, widget: string}
+              - {label: Cuerpo de respaldo (solo si no hay bloques), name: cuerpo, widget: text, required: false}
+  - name: "sitio"
+    label: "Páginas del sitio"
+    files:
+      - name: "principal"
+        label: "Página principal y tubo del blog"
+        file: "content/site.json"
+        fields:
+          - {label: Texto de la pantalla del tubo (vacío = sin tubo), name: tubo_texto, widget: string, required: false}
+          - {label: Título principal, name: hero_titulo, widget: string}
+          - {label: Frase principal, name: hero_tagline, widget: string}
+          - {label: Acerca de — Misión, name: mision, widget: text}
+          - {label: Acerca de — Historia, name: historia, widget: text}
+          - {label: Acerca de — Enfoque, name: enfoque, widget: text}
+          - {label: 'Tamaño px — Nicho escritorio: título de la entrada principal', name: tam_nicho_esc_titulo_principal, widget: number, value_type: float, default: 28, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: sumario de la entrada principal', name: tam_nicho_esc_sumario_principal, widget: number, value_type: float, default: 20.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: autor de la entrada principal', name: tam_nicho_esc_autor, widget: number, value_type: float, default: 15.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: títulos de las demás entradas', name: tam_nicho_esc_titulo_fila, widget: number, value_type: float, default: 26, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: sumarios de las demás entradas', name: tam_nicho_esc_sumario_fila, widget: number, value_type: float, default: 20, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: fechas de las demás entradas', name: tam_nicho_esc_fecha_fila, widget: number, value_type: float, default: 13.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: título dentro de una entrada', name: tam_nicho_esc_titulo_interior, widget: number, value_type: float, default: 20, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho escritorio: texto dentro de una entrada', name: tam_nicho_esc_cuerpo_interior, widget: number, value_type: float, default: 15, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: título de la entrada principal', name: tam_nicho_mov_titulo_principal, widget: number, value_type: float, default: 12, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: sumario de la entrada principal', name: tam_nicho_mov_sumario_principal, widget: number, value_type: float, default: 12, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: autor de la entrada principal', name: tam_nicho_mov_autor, widget: number, value_type: float, default: 10, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: títulos de las demás entradas', name: tam_nicho_mov_titulo_fila, widget: number, value_type: float, default: 9, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: sumarios de las demás entradas', name: tam_nicho_mov_sumario_fila, widget: number, value_type: float, default: 7.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: fechas de las demás entradas', name: tam_nicho_mov_fecha_fila, widget: number, value_type: float, default: 11.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: título dentro de una entrada', name: tam_nicho_mov_titulo_interior, widget: number, value_type: float, default: 17, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Nicho móvil: texto dentro de una entrada', name: tam_nicho_mov_cuerpo_interior, widget: number, value_type: float, default: 13.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: título Kellǝr''s Shots del encabezado', name: tam_blog_esc_titulo_blog, widget: number, value_type: float, default: 24, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: título de la entrada principal', name: tam_blog_esc_titulo_principal, widget: number, value_type: float, default: 26, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: sumario de la entrada principal', name: tam_blog_esc_sumario_principal, widget: number, value_type: float, default: 17, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: títulos del índice (máximo)', name: tam_blog_esc_titulo_indice, widget: number, value_type: float, default: 22, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: sumarios del índice', name: tam_blog_esc_sumario_indice, widget: number, value_type: float, default: 17, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: título dentro de una entrada (máximo)', name: tam_blog_esc_titulo_interior, widget: number, value_type: float, default: 38, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: texto dentro de una entrada', name: tam_blog_esc_cuerpo_interior, widget: number, value_type: float, default: 26, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog escritorio: títulos de Entradas mas populares', name: tam_blog_esc_populares, widget: number, value_type: float, default: 7.5, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog: letra de la pantalla del tubo', name: tam_blog_tubo, widget: number, value_type: float, default: 13, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog móvil: título Kellǝr''s Shots del encabezado', name: tam_blog_mov_titulo_blog, widget: number, value_type: float, default: 18, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog móvil: título de la entrada principal', name: tam_blog_mov_titulo_principal, widget: number, value_type: float, default: 13, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog móvil: sumario de la entrada principal', name: tam_blog_mov_sumario_principal, widget: number, value_type: float, default: 9, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog móvil: títulos del índice', name: tam_blog_mov_titulo_indice, widget: number, value_type: float, default: 11, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog móvil: sumarios del índice', name: tam_blog_mov_sumario_indice, widget: number, value_type: float, default: 9, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Blog móvil: texto dentro de una entrada', name: tam_blog_mov_cuerpo_interior, widget: number, value_type: float, default: 12, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Carrusel de galería escritorio: pie de foto', name: tam_carrusel_esc_pie, widget: number, value_type: float, default: 16, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Carrusel de galería móvil: pie de foto', name: tam_carrusel_mov_pie, widget: number, value_type: float, default: 8, min: 1, step: 0.5, hint: En px.}
+          - {label: Alineación del texto (entradas del blog), name: alineacion, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Alineación — Título principal, name: alin_hero_titulo, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+          - {label: Alineación — Frase principal, name: alin_hero_tagline, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+          - {label: Alineación — Tubo de la pantalla, name: alin_tubo, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+          - {label: Alineación — Títulos de sección, name: alin_sec_titulos, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+          - {label: Alineación — Bajadas de sección, name: alin_sec_bajadas, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+          - {label: Alineación — Títulos de Acerca de, name: alin_about_titulos, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+          - {label: Alineación — Misión, name: alin_mision, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Alineación — Historia, name: alin_historia, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Alineación — Enfoque, name: alin_enfoque, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Tamaño px — Tubo de la pantalla (inicio), name: tam_tubo_inicio, widget: number, value_type: float, default: 13, min: 1, step: 0.5, hint: En px.}
+          - {label: Tamaño px — Título principal escritorio, name: tam_hero_titulo_esc, widget: number, value_type: float, default: 48, min: 1, step: 0.5, hint: En px.}
+          - {label: Tamaño px — Título principal móvil, name: tam_hero_titulo_mov, widget: number, value_type: float, default: 28, min: 1, step: 0.5, hint: En px.}
+          - {label: Tamaño px — Frase principal escritorio, name: tam_hero_tagline_esc, widget: number, value_type: float, default: 20, min: 1, step: 0.5, hint: En px.}
+          - {label: Tamaño px — Frase principal móvil, name: tam_hero_tagline_mov, widget: number, value_type: float, default: 15, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Acerca de: Misión', name: tam_mision, widget: number, value_type: float, default: 17, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Acerca de: Historia', name: tam_historia, widget: number, value_type: float, default: 17, min: 1, step: 0.5, hint: En px.}
+          - {label: 'Tamaño px — Acerca de: Enfoque', name: tam_enfoque, widget: number, value_type: float, default: 17, min: 1, step: 0.5, hint: En px.}
+          - {label: Alineación — Título de entrada (blog), name: alin_blog_titulo, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Alineación — Sumario del índice (blog), name: alin_blog_sumario, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Alineación — Cuerpo de la entrada (blog), name: alin_blog_cuerpo, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
+          - {label: Alineación — Pie de página, name: alin_footer, widget: select, options: [izquierda, centrado, justificado], default: centrado}
+  - name: "lensman"
+    label: "LENSMAN"
+    files:
+      - name: "lensman"
+        label: "LENSMAN"
+        file: "content/lensman.json"
+        fields:
+          - {label: Título de pestaña, name: titulo, widget: string}
+          - {label: Nota, name: nota, widget: text, required: false}

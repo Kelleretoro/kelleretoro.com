@@ -1905,7 +1905,21 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       var v = parseFloat(s[k]);
       if (isFinite(v) && v > 0) document.documentElement.style.setProperty(TAM_CMS[k], v + "px");
     });
-  }
+  }  function aplicarTamanos(s) {
+    if (!s) return;
+    Object.keys(TAM_CMS).forEach(function (k) {
+      var v = parseFloat(s[k]);
+      if (isFinite(v) && v > 0) document.documentElement.style.setProperty(TAM_CMS[k], v + "px");
+    });
+    var raiz = document.documentElement;
+    raiz.setAttribute("data-alin-mision", s.alin_mision || "izquierda");
+    raiz.setAttribute("data-alin-historia", s.alin_historia || "izquierda");
+    raiz.setAttribute("data-alin-enfoque", s.alin_enfoque || "izquierda");
+  }  function renderPost(post, index) {
+    contarVista(post.slug);
+    document.title = "by kellerEToro ▲ | " + post.title;
+    inyectarSchemaPost(post);
+    app.innerHTML = buildPostViewHtml(post, index, false);
   function arrancar() {
     /* El nicho se pinta en cuanto llega blog.json: no espera al
        contador de vistas (función Netlify, puede tardar en frío)

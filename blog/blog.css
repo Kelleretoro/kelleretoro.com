@@ -1005,14 +1005,17 @@
       0 0 5.3125px rgba(45, 212, 191, 0.45),
       0 1.0625px 1.0625px rgba(0, 0, 0, 0.9);
   }
-  .ks-scope .tubo-texto .tubo-punto { color: #66ffec; }
-  .ks-scope .tubo-texto .tubo-tri {
-    color: var(--turq);
-    -webkit-text-stroke: 0 transparent;
-    text-shadow:
-      0 0 1.0625px rgba(2, 8, 12, 0.95),
-      0 0 3.1875px rgba(2, 8, 12, 0.85),
-      0 1.0625px 1.0625px rgba(0, 0, 0, 0.9);
+    .ks-scope .tubo-trazo {
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    white-space: inherit;
+    text-align: inherit;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.35px #000;
+    text-shadow: none;
+    pointer-events: none;
   }
   /* Copia del texto que lleva solo el trazo fino interno
      azul noche: relleno transparente y sin sombra, para
@@ -1022,19 +1025,6 @@
      cambia el ancho de la cinta ni la separación entre
      caracteres. El punto separador lleva el trazo como
      un carácter más; el ▲ queda exento. */
-    .ks-scope .tubo-trazo {
-    display: none;
-    position: absolute;
-    inset: 0;
-    padding: inherit;
-    white-space: inherit;
-    text-align: inherit;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.6375px #000;
-    text-shadow: none;
-    pointer-events: none;
-  }
   .ks-scope .tubo-trazo .tubo-punto { color: transparent; }
   .ks-scope .tubo-trazo .tubo-tri {
     color: transparent;

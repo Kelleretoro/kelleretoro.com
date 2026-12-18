@@ -8,7 +8,7 @@
   auth_endpoint: api/auth
  media_folder: "images/uploads"
  public_folder: "/images/uploads"
-locale: "es"
+ locale: "es"
 collections:
      - name: "blog"
     label: "Blog — Kellǝr's Shots"

@@ -69,7 +69,7 @@ collections:
   - name: "sitio"
     label: "Páginas del sitio"
     files:
-  - name: "principal"
+    - name: "principal"
         label: "Página principal y tubo del blog"
         file: "content/site.json"
         fields:

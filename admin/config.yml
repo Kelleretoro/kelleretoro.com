@@ -6,7 +6,7 @@
   site_domain: kelleretoro.com
   base_url: https://kelleretoro.com
   auth_endpoint: api/auth
-media_folder: "images/uploads"
+ media_folder: "images/uploads"
 public_folder: "/images/uploads"
 locale: "es"
 collections:

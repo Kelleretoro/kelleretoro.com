@@ -1,4 +1,4 @@
-  backend:
+backend:
   name: github
   repo: Kelleretoro/kelleretoro.com
   # Produccion Cloudflare: el CMS guarda en main, dominio kelleretoro.com.
@@ -108,42 +108,4 @@ collections:
           - { label: "Tamaño px — Blog móvil: título de la entrada principal", name: "tam_blog_mov_titulo_principal", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
           - { label: "Tamaño px — Blog móvil: sumario de la entrada principal", name: "tam_blog_mov_sumario_principal", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
           - { label: "Tamaño px — Blog móvil: títulos del índice", name: "tam_blog_mov_titulo_indice", widget: "number", value_type: "float", default: 11, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
-          - { label: "Tamaño px — Blog móvil: sumarios del índice", name: "tam_blog_mov_sumario_indice", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
-          - { label: "Tamaño px — Blog móvil: texto dentro de una entrada", name: "tam_blog_mov_cuerpo_interior", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
-          - { label: "Tamaño px — Carrusel de galería escritorio: pie de foto", name: "tam_carrusel_esc_pie", widget: "number", value_type: "float", default: 16, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
-          - { label: "Tamaño px — Carrusel de galería móvil: pie de foto", name: "tam_carrusel_mov_pie", widget: "number", value_type: "float", default: 10, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
-          - { label: "Tamaño px — Tubo de la pantalla (inicio)", name: "tam_tubo_inicio", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Título principal escritorio", name: "tam_hero_titulo_esc", widget: "number", value_type: "float", default: 48, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Título principal móvil", name: "tam_hero_titulo_mov", widget: "number", value_type: "float", default: 28, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Frase principal escritorio", name: "tam_hero_tagline_esc", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Frase principal móvil", name: "tam_hero_tagline_mov", widget: "number", value_type: "float", default: 15, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Acerca de: Misión", name: "tam_mision", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Acerca de: Historia", name: "tam_historia", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Acerca de: Enfoque", name: "tam_enfoque", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
-          - { label: "Colores del sitio", name: "colores", widget: "object", collapsed: true, fields: [{ label: "Fondo de la página", name: "fondo", widget: "color" }, { label: "Color del texto", name: "texto", widget: "color" }, { label: "Acento (turquesa)", name: "acento", widget: "color" }, { label: "Títulos de sección (cian)", name: "titulos", widget: "color" }, { label: "Fondo de botones", name: "boton_fondo", widget: "color" }, { label: "Texto de botones", name: "boton_texto", widget: "color" }] }
-          - { label: "Alineación del texto", name: "alineacion", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Título principal", name: "alin_hero_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-          - { label: "Alineación — Frase principal", name: "alin_hero_tagline", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-          - { label: "Alineación — Tubo de la pantalla", name: "alin_tubo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-          - { label: "Alineación — Títulos de sección", name: "alin_sec_titulos", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-          - { label: "Alineación — Bajadas de sección", name: "alin_sec_bajadas", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-          - { label: "Alineación — Títulos de Acerca de", name: "alin_about_titulos", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-          - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Título de entrada (blog)", name: "alin_blog_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Sumario del índice (blog)", name: "alin_blog_sumario", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Cuerpo de la entrada (blog)", name: "alin_blog_cuerpo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Alineación — Pie de página", name: "alin_footer", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-- name: "lensman"
-    label: "LENSMAN"
-    files:
-      - name: "lensman"
-        label: "LENSMAN"
-        file: "content/lensman.json"
-        fields:
-          - { label: "Título de pestaña", name: "titulo", widget: "string" }
-          - { label: "Nota", name: "nota", widget: "text", required: false }
+          - { label: "Tamaño px — Blog móvil: sumarios del índice", name: "tam_blog_mov_sumario_indice", widget: "number", value_type: "float", default

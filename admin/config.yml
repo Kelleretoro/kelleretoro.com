@@ -69,7 +69,7 @@ collections:
   - name: "sitio"
     label: "Páginas del sitio"
     files:
-    - name: "principal"
+      - name: "principal"
         label: "Página principal y tubo del blog"
         file: "content/site.json"
         fields:
@@ -79,77 +79,39 @@ collections:
           - { label: "Acerca de — Misión", name: "mision", widget: "text" }
           - { label: "Acerca de — Historia", name: "historia", widget: "text" }
           - { label: "Acerca de — Enfoque", name: "enfoque", widget: "text" }
-          - { label: "Tamaño px — Nicho escritorio: título de la entrada principal", name: "tam_nicho_esc_titulo_principal", widget: "number", value_type: "float", default: 28, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: sumario de la entrada principal", name: "tam_nicho_esc_sumario_principal", widget: "number", value_type: "float", default: 20.5, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: autor de la entrada principal", name: "tam_nicho_esc_autor", widget: "number", value_type: "float", default: 15.5, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: títulos de las demás entradas", name: "tam_nicho_esc_titulo_fila", widget: "number", value_type: "float", default: 26, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: sumarios de las demás entradas", name: "tam_nicho_esc_sumario_fila", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: fechas de las demás entradas", name: "tam_nicho_esc_fecha_fila", widget: "number", value_type: "float", default: 13.5, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: título dentro de una entrada", name: "tam_nicho_esc_titulo_interior", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho escritorio: texto dentro de una entrada", name: "tam_nicho_esc_cuerpo_interior", widget: "number", value_type: "float", default: 15, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: título de la entrada principal", name: "tam_nicho_mov_titulo_principal", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: sumario de la entrada principal", name: "tam_nicho_mov_sumario_principal", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: autor de la entrada principal", name: "tam_nicho_mov_autor", widget: "number", value_type: "float", default: 10, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: títulos de las demás entradas", name: "tam_nicho_mov_titulo_fila", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: sumarios de las demás entradas", name: "tam_nicho_mov_sumario_fila", widget: "number", value_type: "float", default: 7.5, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: fechas de las demás entradas", name: "tam_nicho_mov_fecha_fila", widget: "number", value_type: "float", default: 11.5, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: título dentro de una entrada", name: "tam_nicho_mov_titulo_interior", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Nicho móvil: texto dentro de una entrada", name: "tam_nicho_mov_cuerpo_interior", widget: "number", value_type: "float", default: 13.5, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: título Kellǝr's Shots del encabezado", name: "tam_blog_esc_titulo_blog", widget: "number", value_type: "float", default: 24, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: título de la entrada principal", name: "tam_blog_esc_titulo_principal", widget: "number", value_type: "float", default: 26, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: sumario de la entrada principal", name: "tam_blog_esc_sumario_principal", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: títulos del índice (máximo)", name: "tam_blog_esc_titulo_indice", widget: "number", value_type: "float", default: 22, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: sumarios del índice", name: "tam_blog_esc_sumario_indice", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: título dentro de una entrada (máximo)", name: "tam_blog_esc_titulo_interior", widget: "number", value_type: "float", default: 26, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: texto dentro de una entrada", name: "tam_blog_esc_cuerpo_interior", widget: "number", value_type: "float", default: 15, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog escritorio: títulos de Entradas mas populares", name: "tam_blog_esc_populares", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog: letra de la pantalla del tubo", name: "tam_blog_tubo", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog móvil: título Kellǝr's Shots del encabezado", name: "tam_blog_mov_titulo_blog", widget: "number", value_type: "float", default: 18, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog móvil: título de la entrada principal", name: "tam_blog_mov_titulo_principal", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog móvil: sumario de la entrada principal", name: "tam_blog_mov_sumario_principal", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog móvil: títulos del índice", name: "tam_blog_mov_titulo_indice", widget: "number", value_type: "float", default: 11, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog móvil: sumarios del índice", name: "tam_blog_mov_sumario_indice", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Blog móvil: texto dentro de una entrada", name: "tam_blog_mov_cuerpo_interior", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Carrusel de galería escritorio: pie de foto", name: "tam_carrusel_esc_pie", widget: "number", value_type: "float", default: 16, min: 1, step: 0.5 }
-          - { label: "Tamaño px — Carrusel de galería móvil: pie de foto", name: "tam_carrusel_mov_pie", widget: "number", value_type: "float", default: 10, min: 1, step: 0.5 }
-                    - label: "Colores del sitio"
-            name: "colores"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Fondo de la página", name: "fondo", widget: "color", default: "#ffffff" }
-              - { label: "Color del texto", name: "texto", widget: "color", default: "#111111" }
-              - { label: "Color de acento (detalles)", name: "acento", widget: "color", default: "#c9a227" }
-              - { label: "Color de enlaces", name: "enlace", widget: "color", default: "#111111" }
-              - { label: "Fondo de botones", name: "boton_fondo", widget: "color", default: "#111111" }
-              - { label: "Texto de botones", name: "boton_texto", widget: "color", default: "#ffffff" }
-          - label: "Alineación del texto de las entradas"
-            name: "alineacion"
-            widget: "select"
-            options:
-              - { label: "Izquierda", value: "izquierda" }
-              - { label: "Centrado", value: "centrado" }
-              - { label: "Justificado", value: "justificado" }
-            default: "izquierda"
-          - label: "Colores del sitio"
-            name: "colores"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Fondo de la página", name: "fondo", widget: "color", default: "#0a1219" }
-              - { label: "Color del texto", name: "texto", widget: "color", default: "#eef3f7" }
-              - { label: "Acento (turquesa)", name: "acento", widget: "color", default: "#2dd4bf" }
-              - { label: "Títulos de sección (cian)", name: "titulos", widget: "color", default: "#68e2ec" }
-              - { label: "Fondo de botones", name: "boton_fondo", widget: "color", default: "#0b5f55" }
-              - { label: "Texto de botones", name: "boton_texto", widget: "color", default: "#ffffff" }
-          - label: "Alineación del texto"
-            name: "alineacion"
-            widget: "select"
-            options:
-              - { label: "Izquierda", value: "izquierda" }
-              - { label: "Centrado", value: "centrado" }
-              - { label: "Justificado", value: "justificado" }
-            default: "izquierda"
+          - { label: "Tamaño px — Nicho escritorio: título de la entrada principal", name: "tam_nicho_esc_titulo_principal", widget: "number", value_type: "float", default: 28, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: sumario de la entrada principal", name: "tam_nicho_esc_sumario_principal", widget: "number", value_type: "float", default: 20.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: autor de la entrada principal", name: "tam_nicho_esc_autor", widget: "number", value_type: "float", default: 15.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: títulos de las demás entradas", name: "tam_nicho_esc_titulo_fila", widget: "number", value_type: "float", default: 26, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: sumarios de las demás entradas", name: "tam_nicho_esc_sumario_fila", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: fechas de las demás entradas", name: "tam_nicho_esc_fecha_fila", widget: "number", value_type: "float", default: 13.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: título dentro de una entrada", name: "tam_nicho_esc_titulo_interior", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho escritorio: texto dentro de una entrada", name: "tam_nicho_esc_cuerpo_interior", widget: "number", value_type: "float", default: 15, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: título de la entrada principal", name: "tam_nicho_mov_titulo_principal", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: sumario de la entrada principal", name: "tam_nicho_mov_sumario_principal", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: autor de la entrada principal", name: "tam_nicho_mov_autor", widget: "number", value_type: "float", default: 10, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: títulos de las demás entradas", name: "tam_nicho_mov_titulo_fila", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: sumarios de las demás entradas", name: "tam_nicho_mov_sumario_fila", widget: "number", value_type: "float", default: 7.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: fechas de las demás entradas", name: "tam_nicho_mov_fecha_fila", widget: "number", value_type: "float", default: 11.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: título dentro de una entrada", name: "tam_nicho_mov_titulo_interior", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Nicho móvil: texto dentro de una entrada", name: "tam_nicho_mov_cuerpo_interior", widget: "number", value_type: "float", default: 13.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: título Kellǝr's Shots del encabezado", name: "tam_blog_esc_titulo_blog", widget: "number", value_type: "float", default: 24, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: título de la entrada principal", name: "tam_blog_esc_titulo_principal", widget: "number", value_type: "float", default: 26, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: sumario de la entrada principal", name: "tam_blog_esc_sumario_principal", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: títulos del índice (máximo)", name: "tam_blog_esc_titulo_indice", widget: "number", value_type: "float", default: 22, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: sumarios del índice", name: "tam_blog_esc_sumario_indice", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: título dentro de una entrada (máximo)", name: "tam_blog_esc_titulo_interior", widget: "number", value_type: "float", default: 38, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: texto dentro de una entrada", name: "tam_blog_esc_cuerpo_interior", widget: "number", value_type: "float", default: 26, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog escritorio: títulos de Entradas más populares", name: "tam_blog_esc_populares", widget: "number", value_type: "float", default: 7.5, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog: letra de la pantalla del tubo", name: "tam_blog_tubo", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog móvil: título Kellǝr's Shots del encabezado", name: "tam_blog_mov_titulo_blog", widget: "number", value_type: "float", default: 18, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog móvil: título de la entrada principal", name: "tam_blog_mov_titulo_principal", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog móvil: sumario de la entrada principal", name: "tam_blog_mov_sumario_principal", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog móvil: títulos del índice", name: "tam_blog_mov_titulo_indice", widget: "number", value_type: "float", default: 11, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog móvil: sumarios del índice", name: "tam_blog_mov_sumario_indice", widget: "number", value_type: "float", default: 9, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Blog móvil: texto dentro de una entrada", name: "tam_blog_mov_cuerpo_interior", widget: "number", value_type: "float", default: 12, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Carrusel de galería escritorio: pie de foto", name: "tam_carrusel_esc_pie", widget: "number", value_type: "float", default: 16, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
+          - { label: "Tamaño px — Carrusel de galería móvil: pie de foto", name: "tam_carrusel_mov_pie", widget: "number", value_type: "float", default: 10, min: 1, step: 0.5, hint: "En px. Cambia solo este tamaño; si queda muy grande puede desacomodar el diseño y se regresa desde aquí mismo." }
   - name: "lensman"
     label: "LENSMAN"
     files:

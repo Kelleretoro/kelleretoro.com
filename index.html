@@ -680,8 +680,16 @@ main section#instagram .sec-head h2{color:#fff;background-image:none;-webkit-tex
 @media (max-width:640px){.ig-grid{gap:6px}.ig-tile svg{width:26px;height:26px}.ig-tile span{font-size:.72rem}}
 </style>
 
-<style>
-  
+<style>/* Tamaños del hero y de Acerca de, editables desde el CMS */
+.hero h1{font-size:var(--cms-tam-hero-titulo-esc, clamp(1.9rem, 5.6vw, 3.3rem))}
+.hero .tagline{font-size:var(--cms-tam-hero-tagline-esc, clamp(.98rem, 2.7vw, 1.4rem))}
+.about-grid .about-block:nth-of-type(1) .about-panel p{font-size:var(--cms-tam-mision, 1rem)}
+.about-grid .about-block:nth-of-type(2) .about-panel p{font-size:var(--cms-tam-historia, 1rem)}
+.about-grid .about-block:nth-of-type(3) .about-panel p{font-size:var(--cms-tam-enfoque, 1rem)}
+@media (max-width:720px){
+  .hero h1{font-size:var(--cms-tam-hero-titulo-mov, clamp(1.9rem, 5.6vw, 3.3rem))}
+  .hero .tagline{font-size:var(--cms-tam-hero-tagline-mov, clamp(.98rem, 2.7vw, 1.4rem))}
+}
 /* Banner de cookies chico abajo, colores del sitio (Oscar, 2026-12-15):
    el aviso lo inyecta Google AdSense (Privacy & messaging); aquí solo se
    achica y se tiñe turquesa, sin ocultar botones ni texto. */

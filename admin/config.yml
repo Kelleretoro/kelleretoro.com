@@ -122,8 +122,6 @@ collections:
           - { label: "Tamaño px — Acerca de: Enfoque", name: "tam_enfoque", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5 }
           - { label: "Colores del sitio", name: "colores", widget: "object", collapsed: true, fields: [{ label: "Fondo de la página", name: "fondo", widget: "color" }, { label: "Color del texto", name: "texto", widget: "color" }, { label: "Acento (turquesa)", name: "acento", widget: "color" }, { label: "Títulos de sección (cian)", name: "titulos", widget: "color" }, { label: "Fondo de botones", name: "boton_fondo", widget: "color" }, { label: "Texto de botones", name: "boton_texto", widget: "color" }] }
           - { label: "Alineación del texto", name: "alineacion", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-          - { label: "Colores del sitio", name: "colores", widget: "object", collapsed: true, fields: [{ label: "Fondo de la página", name: "fondo", widget: "color" }, { label: "Color del texto", name: "texto", widget: "color" }, { label: "Acento (turquesa)", name: "acento", widget: "color" }, { label: "Títulos de sección (cian)", name: "titulos", widget: "color" }, { label: "Fondo de botones", name: "boton_fondo", widget: "color" }, { label: "Texto de botones", name: "boton_texto", widget: "color" }] }
-          - { label: "Alineación del texto", name: "alineacion", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
   - name: "lensman"
     label: "LENSMAN"
     files:

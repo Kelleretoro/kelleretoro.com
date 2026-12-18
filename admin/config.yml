@@ -125,7 +125,20 @@ collections:
           - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-  - name: "lensman"
+            - { label: "Alineación — Título principal", name: "alin_hero_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Frase principal", name: "alin_hero_tagline", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Tubo de la pantalla", name: "alin_tubo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Títulos de sección", name: "alin_sec_titulos", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Bajadas de sección", name: "alin_sec_bajadas", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Títulos de Acerca de", name: "alin_about_titulos", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+          - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+          - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+          - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+          - { label: "Alineación — Título de entrada (blog)", name: "alin_blog_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+          - { label: "Alineación — Sumario del índice (blog)", name: "alin_blog_sumario", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+          - { label: "Alineación — Cuerpo de la entrada (blog)", name: "alin_blog_cuerpo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+          - { label: "Alineación — Pie de página", name: "alin_footer", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
+- name: "lensman"
     label: "LENSMAN"
     files:
       - name: "lensman"

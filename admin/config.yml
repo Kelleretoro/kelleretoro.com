@@ -10,7 +10,7 @@ media_folder: "images/uploads"
 public_folder: "/images/uploads"
 locale: "es"
 collections:
-  - name: "blog"
+     - name: "blog"
     label: "Blog — Kellǝr's Shots"
     files:
       - name: "entradas"

@@ -1022,7 +1022,8 @@
      cambia el ancho de la cinta ni la separación entre
      caracteres. El punto separador lleva el trazo como
      un carácter más; el ▲ queda exento. */
-  .ks-scope .tubo-trazo {
+    .ks-scope .tubo-trazo {
+    display: none;
     position: absolute;
     inset: 0;
     padding: inherit;

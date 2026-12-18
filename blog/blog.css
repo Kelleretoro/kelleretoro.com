@@ -2853,3 +2853,13 @@
   .ks-scope[data-ks-niche]{width:100% !important;max-width:none !important;padding:0 !important}
   .ks-scope[data-ks-niche] .mounted-niche,.ks-scope[data-ks-niche] .mounted-scroll-wrap,.ks-scope[data-ks-niche] .mounted-scroll,.ks-scope[data-ks-niche] .mounted-featured,.ks-scope[data-ks-niche] .mounted-row{max-width:none !important}
 }
+@media (min-width: 641px) {
+  .ks-scope .tubo-separador .tubo-texto {
+    text-shadow:
+      0 0 1px rgba(2, 8, 12, 0.95),
+      0 0 1.6px rgba(102, 255, 236, 0.85),
+      0 0 2.6px rgba(45, 212, 191, 0.55),
+      0 0 3.8px rgba(45, 212, 191, 0.22),
+      0 1px 1px rgba(0, 0, 0, 0.9);
+  }
+}

@@ -1146,6 +1146,10 @@ fetch("/content/site.json?v=20261216-06",{cache:"no-store"}).then(function(r){re
             default: "izquierda"
 
   Object.keys(TAM_CMS).forEach(function(k){var v=parseFloat(s[k]);if(isFinite(v)&&v>0)document.documentElement.style.setProperty(TAM_CMS[k],v+"px");});
+    var COLORES_CMS={fondo:"--bg",texto:"--ink",acento:"--teal",titulos:"--cyan",boton_fondo:"--bar-bg",boton_texto:"--bar-ink"};
+  if(s.colores){Object.keys(COLORES_CMS).forEach(function(k){var v=s.colores[k];if(v)document.documentElement.style.setProperty(COLORES_CMS[k],v);});}
+  document.documentElement.setAttribute("data-alineacion",s.alineacion||"izquierda");
+
   if(s.hero_titulo)document.querySelector(".hero h1").textContent=s.hero_titulo;
   if(s.hero_tagline)document.querySelector(".hero .tagline").textContent=s.hero_tagline;
   var panels=document.querySelectorAll(".about-panel p");

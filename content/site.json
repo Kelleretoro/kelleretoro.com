@@ -39,7 +39,7 @@
   "tam_carrusel_esc_pie": 16,
   "tam_carrusel_mov_pie": 8,
   "alineacion": "izquierda",
-  "alin_hero_titulo": "centrado",
+  "alin_hero_titulo": "justificado",
   "alin_hero_tagline": "centrado",
   "alin_tubo": "centrado",
   "alin_sec_titulos": "centrado",

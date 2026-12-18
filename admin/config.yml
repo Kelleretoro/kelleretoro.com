@@ -122,6 +122,14 @@ collections:
           - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
+                    - { label: "Tamaño px — Tubo de la pantalla (inicio)", name: "tam_tubo_inicio", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Título principal escritorio", name: "tam_hero_titulo_esc", widget: "number", value_type: "float", default: 48, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Título principal móvil", name: "tam_hero_titulo_mov", widget: "number", value_type: "float", default: 28, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Frase principal escritorio", name: "tam_hero_tagline_esc", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Frase principal móvil", name: "tam_hero_tagline_mov", widget: "number", value_type: "float", default: 15, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Acerca de: Misión", name: "tam_mision", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Acerca de: Historia", name: "tam_historia", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5, hint: "En px." }
+          - { label: "Tamaño px — Acerca de: Enfoque", name: "tam_enfoque", widget: "number", value_type: "float", default: 17, min: 1, step: 0.5, hint: "En px." }
           - { label: "Alineación — Título de entrada (blog)", name: "alin_blog_titulo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Sumario del índice (blog)", name: "alin_blog_sumario", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Cuerpo de la entrada (blog)", name: "alin_blog_cuerpo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }

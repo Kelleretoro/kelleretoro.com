@@ -50,28 +50,28 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   function calibratedTitle(post, heads, interior) {
     var t = esc(post.title);
     if (post.slug === "millones-de-almas-reunidas-dia-de") {
-      t = t.replace("Millones de almas", "Millones de almas").replace("Día de Muertos", "Día de Muertos").replace("México 2025", "México 2025");
+      t = t.replace("Millones de almas", "Millones de almas").replace("Día de Muertos", "Día de Muertos").replace("México 2025", "México 2025");
     } else if (post.slug === "luna-rosa-ilumina-nuestros-cielos-con") {
-      t = t.replace("nuestros cielos", "nuestros cielos").replace("con su", "con su");
+      t = t.replace("nuestros cielos", "nuestros cielos").replace("con su", "con su");
       if (interior) {
-        t = t.replace("única 🌕✨", "única 🌕 ✨");
+        t = t.replace("única 🌕✨", "única 🌕 ✨");
       } else {
-        t = t.replace("su belleza única 🌕✨", "su belleza única 🌕 ✨");
+        t = t.replace("su belleza única 🌕✨", "su belleza única 🌕 ✨");
       }
     } else if (post.slug === "shakira-estoy-aqui-experience-cdmx") {
       if (heads) {
-        t = t.replace("Estoy Aquí", "Estoy Aquí").replace("Experience, CDMX", "Experience, CDMX");
+        t = t.replace("Estoy Aquí", "Estoy Aquí").replace("Experience, CDMX", "Experience, CDMX");
       } else {
-        t = t.replace("Estoy Aquí Experience", "Estoy Aquí Experience");
+        t = t.replace("Estoy Aquí Experience", "Estoy Aquí Experience");
       }
     } else if (post.slug === "telescopio-roman-adopta-un-pedacito-del") {
-      t = t.replace("Telescopio Roman:", "Telescopio Roman:").replace("tu nombre", "tu nombre").replace("en un", "en un").replace("un pixel", "un pixel").replace("del cosmos", "del cosmos");
+      t = t.replace("Telescopio Roman:", "Telescopio Roman:").replace("tu nombre", "tu nombre").replace("en un", "en un").replace("un pixel", "un pixel").replace("del cosmos", "del cosmos");
     } else if (post.slug === "hotel-california-todos-santos-mexico") {
-      t = t.replace("Santos, México", "Santos, México");
+      t = t.replace("Santos, México", "Santos, México");
       if (interior) {
-        t = t.replace("Hotel California,", "Hotel California,").replace("Todos Santos", "Todos Santos");
+        t = t.replace("Hotel California,", "Hotel California,").replace("Todos Santos", "Todos Santos");
       } else {
-        t = t.replace("Todos Santos", "Todos Santos");
+        t = t.replace("Todos Santos", "Todos Santos");
       }
     }
     return t;
@@ -1905,21 +1905,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       var v = parseFloat(s[k]);
       if (isFinite(v) && v > 0) document.documentElement.style.setProperty(TAM_CMS[k], v + "px");
     });
-  }  function aplicarTamanos(s) {
-    if (!s) return;
-    Object.keys(TAM_CMS).forEach(function (k) {
-      var v = parseFloat(s[k]);
-      if (isFinite(v) && v > 0) document.documentElement.style.setProperty(TAM_CMS[k], v + "px");
-    });
-    var raiz = document.documentElement;
-    raiz.setAttribute("data-alin-mision", s.alin_mision || "izquierda");
-    raiz.setAttribute("data-alin-historia", s.alin_historia || "izquierda");
-    raiz.setAttribute("data-alin-enfoque", s.alin_enfoque || "izquierda");
-  }  function renderPost(post, index) {
-    contarVista(post.slug);
-    document.title = "by kellerEToro ▲ | " + post.title;
-    inyectarSchemaPost(post);
-    app.innerHTML = buildPostViewHtml(post, index, false);
+  }
   function arrancar() {
     /* El nicho se pinta en cuanto llega blog.json: no espera al
        contador de vistas (función Netlify, puede tardar en frío)

@@ -122,8 +122,8 @@ collections:
           - { label: "Alineación — Misión", name: "alin_mision", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Historia", name: "alin_historia", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Enfoque", name: "alin_enfoque", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
-                    - { label: "Tamaño px — Tubo de la pantalla (inicio)", name: "tam_tubo_inicio", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5, hint: "En px." }
-          - { label: "Tamaño px — Título principal escritorio", name: "tam_hero_titulo_esc", widget: "number", value_type: "float", default: 48, min: 1, step: 0.5, hint: "En px." }
+           - { label: "Tamaño px — Tubo de la pantalla (inicio)", name: "tam_tubo_inicio", widget: "number", value_type: "float", default: 13, min: 1, step: 0.5, hint: "En px." }
+              - { label: "Tamaño px — Título principal escritorio", name: "tam_hero_titulo_esc", widget: "number", value_type: "float", default: 48, min: 1, step: 0.5, hint: "En px." }
           - { label: "Tamaño px — Título principal móvil", name: "tam_hero_titulo_mov", widget: "number", value_type: "float", default: 28, min: 1, step: 0.5, hint: "En px." }
           - { label: "Tamaño px — Frase principal escritorio", name: "tam_hero_tagline_esc", widget: "number", value_type: "float", default: 20, min: 1, step: 0.5, hint: "En px." }
           - { label: "Tamaño px — Frase principal móvil", name: "tam_hero_tagline_mov", widget: "number", value_type: "float", default: 15, min: 1, step: 0.5, hint: "En px." }
@@ -134,10 +134,10 @@ collections:
           - { label: "Alineación — Sumario del índice (blog)", name: "alin_blog_sumario", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Cuerpo de la entrada (blog)", name: "alin_blog_cuerpo", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "izquierda" }
           - { label: "Alineación — Pie de página", name: "alin_footer", widget: "select", options: ["izquierda", "centrado", "justificado"], default: "centrado" }
-      - name: "lensman"
+            - name: "lensman"
     label: "LENSMAN"
     files:
-      - name: "lensman"
+  - name: "lensman"
         label: "LENSMAN"
         file: "content/lensman.json"
         fields:

@@ -1,22 +1,31 @@
 <!doctype html>
 <html lang="es">
 <head>
-  ...
-  <!-- Consent Mode v2 — antes del Google tag -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', { ... });
-    gtag('set', 'ads_data_redaction', true);
-    gtag('set', 'url_passthrough', true);
-  </script>
+<!-- Consent Mode v2 — estado por defecto, antes del Google tag -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=GT-TXH3BV42"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'GT-TXH3BV42');
-  </script>
-  ...
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+</script>
+
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-TXH3BV42"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'GT-TXH3BV42');
+</script>
 </head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

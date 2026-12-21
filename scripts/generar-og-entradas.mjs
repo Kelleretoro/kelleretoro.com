@@ -5,6 +5,7 @@
 // compartida y no el título genérico del blog. Las entradas nuevas
 // del CMS quedan cubiertas solas en el siguiente despliegue, porque
 // esto lee content/blog.json. No toca diseño, textos ni enlaces.
+npm install image-size
 import { imageSize } from 'image-size';
 
 async function imgTag(src, alt, { hero = false } = {}) {

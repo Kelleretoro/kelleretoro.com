@@ -123,7 +123,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       if (b.rich) return "<p>" + renderRich(b.rich) + "</p>";
       if (b.p) return "<p>" + esc(b.p) + "</p>";
       if (b.link) return '<p>' + esc(b.link.text) + ' <a href="' + esc(b.link.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.link.url) + "</a></p>";
-      var fig = '<figure><img src="' + esc(b.img) + '" alt="' + esc(b.alt) + '" loading="lazy" />';
+      var fig = '<figure><img src="' + esc(b.img) + '" alt="' + esc(b.alt) + '" loading="lazy" decoding="async" />';
       if (b.captionRich) fig += "<figcaption>" + renderRich(b.captionRich) + "</figcaption>";
       else if (b.caption) fig += "<figcaption>" + esc(b.caption) + "</figcaption>";
       fig += "</figure>";
@@ -250,7 +250,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
           '<div class="featured-date"><time>' + esc(post.date) + '</time></div>' +
         '</header>' +
         '<div class="featured-photo">' +
-          '<img class="featured-bg" src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" />' +
+          '<img class="featured-bg" src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" width="1600" height="1067" fetchpriority="high" decoding="async" />' +
           '<div class="featured-shade" aria-hidden="true"></div>' +
           featuredShareButtons(post) +
           '<div class="featured-content">' +
@@ -298,7 +298,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       var openAttr = inNiche ? ' data-mounted-open="' + post.slug + '"' : '';
       return (
         '<article class="pop-card"' + openAttr + '>' +
-          '<a class="pop-card-photo" href="/blog/' + post.slug + '"><img src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" /></a>' +
+          '<a class="pop-card-photo" href="/blog/' + post.slug + '"><img src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" decoding="async" />' +
           '<h3 class="pop-card-title"><a href="/blog/' + post.slug + '">' + calibratedTitle(post) + '</a></h3>' +
           '<p class="pop-card-date"><time>' + esc(post.date) + '</time></p>' +
         '</article>'
@@ -389,7 +389,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
             '<p class="mounted-row-date"><time>' + esc(post.date) + '</time></p>' +
             '<p class="mounted-row-excerpt">' + esc(post.excerpt) + '</p>' +
           '</div>' +
-          '<img class="mounted-row-photo" src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" />' +
+          '<img class="mounted-row-photo" src="' + coverLigera(post.cover) + '" alt="' + esc(post.coverAlt) + '" loading="lazy" decoding="async" />' +
         '</article>'
       );
     }
@@ -1067,7 +1067,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
             '</header>' +
             '<div class="post-body">' + renderIndexSummary(post) + '</div>' +
           '</div>' +
-          '<figure class="index-cover"><button type="button" data-photo="' + post.cover + '" data-photo-alt="' + esc(post.coverAlt) + '" aria-label="Ver en grande la foto de: ' + esc(post.title) + '"><img src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" loading="lazy" /></button></figure>' +
+          '<figure class="index-cover"><button type="button" data-photo="' + post.cover + '" data-photo-alt="' + esc(post.coverAlt) + '" aria-label="Ver en grande la foto de: ' + esc(post.title) + '"><img src="' + post.cover + '" alt="' + esc(post.coverAlt) + '" loading="lazy" decoding="async" /></button></figure>' +
         '</div>' +
         renderIndexActions(post) +
         (postTags(post).length ? '<span class="post-tags index-tags">' + postTags(post).map(tagChipButton).join("") + '</span>' : '') +

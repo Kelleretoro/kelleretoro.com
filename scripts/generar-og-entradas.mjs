@@ -5,26 +5,6 @@
 // compartida y no el título genérico del blog. Las entradas nuevas
 // del CMS quedan cubiertas solas en el siguiente despliegue, porque
 // esto lee content/blog.json. No toca diseño, textos ni enlaces.
-npm install image-size     ← esto fuera
-import { imageSize } from 'image-size';
-
-async function imgTag(src, alt, { hero = false } = {}) {
-  let dims = '';
-  try {
-    const res = await fetch(src);
-    const buf = Buffer.from(await res.arrayBuffer());
-    const { width, height } = imageSize(buf);
-    if (width && height) dims = ` width="${width}" height="${height}"`;
-  } catch {
-    // si falla la lectura, se emite sin dimensiones y no se rompe el build
-  }
-
-  const attrs = hero
-    ? ' fetchpriority="high" decoding="async"'
-    : ' loading="lazy" decoding="async"';
-
-  return `<img src="${src}" alt="${alt || ''}"${dims}${attrs}>`;
-}
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

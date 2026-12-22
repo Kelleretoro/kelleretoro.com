@@ -976,7 +976,15 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       btns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
     }
   }
-  function openDrawer() {
+    function pintarDrawerTags() {
+    var ul = document.getElementById("tagsList");
+    if (!ul) return;
+    ul.innerHTML = TAGS.map(function (tag) {
+      return '<li><button type="button" class="tag-btn" data-tag="' + esc(tag) + '" aria-pressed="false">' + esc(tag) + '</button></li>';
+    }).join("");
+    syncDrawerTags();
+  }
+    function openDrawer() {
     var drawer = document.getElementById("blogDrawer");
     var overlay = document.getElementById("drawerOverlay");
     var btn = document.getElementById("blogMenuBtn");

@@ -27,7 +27,7 @@ collections:
               - {label: 'Dirección (slug, sin espacios)', name: slug, widget: string}
               - {label: Fecha, name: fecha, widget: datetime, date_format: YYYY-MM-DD, time_format: false}
               - {label: Autor, name: autor, widget: string, default: •K e l £ ǝ r•}
-              - {label: Etiquetas, name: etiquetas, widget: list, required: false}
+              - {label: Etiquetas, name: etiquetas, widget: string, required: false, hint: "Sepáralas con coma: CDMX, Exposiciones"}
               - {label: 'Vistas base de Blogger (solo ordena, no se ve)', name: vistas_base, widget: number, value_type: int, default: 0}
               - {label: Foto de portada, name: portada, widget: image}
               - {label: Texto alternativo de la portada, name: portada_alt, widget: string, required: false}

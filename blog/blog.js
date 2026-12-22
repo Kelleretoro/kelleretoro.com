@@ -1890,14 +1890,9 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       slug: e.slug, title: e.titulo, views: e.vistas_base || 0,
       date: fechaLarga(e.fecha), dateISO: String(e.fecha || "").slice(0, 10),
       tags: (Array.isArray(e.etiquetas) ? e.etiquetas : String(e.etiquetas || "").split(",")).map(function (t) { return String(t).trim(); }).filter(Boolean),
-          var post = {
-      slug: e.slug, title: e.titulo, views: e.vistas_base || 0,
-      date: fechaLarga(e.fecha), dateISO: String(e.fecha || "").slice(0, 10),
-      tags: (Array.isArray(e.etiquetas) ? e.etiquetas : String(e.etiquetas || "").split(",")).map(function (t) { return String(t).trim(); }).filter(Boolean),
       cover: e.portada || "",
       coverAlt: e.portada_alt || e.titulo || "",
       excerpt: e.sumario || "", author: e.autor || "•K e l £ ǝ r•", blocks: bloques
-    };
     };
     if (e.sumario_interior) STD_SUMMARY[post.slug] = e.sumario_interior;
     return post;

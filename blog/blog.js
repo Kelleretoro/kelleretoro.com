@@ -1944,6 +1944,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         });
       });
       TAGS.sort();
+      pintarDrawerTags();
       aplicarTamanos(res[1]);
       TUBO_TEXTO = (res[1] && res[1].tubo_texto) || "";
       aplicarVistas();

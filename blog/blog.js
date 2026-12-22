@@ -1924,9 +1924,17 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         panel.innerHTML = renderPopular(principal.slug, true);
       }
     }).catch(function () {});
-    Promise.all([pBlog, IS_BLOG_PAGE ? pSite : Promise.resolve({})]).then(function (res) {
+        Promise.all([pBlog, IS_BLOG_PAGE ? pSite : Promise.resolve({})]).then(function (res) {
+      POSTS = (res[0].entradas || []).map(adaptarEntrada);
+
+      TAGS = [];
+      POSTS.forEach(function (p) {
+        postTags(p).forEach(function (t) {
+          if (TAGS.indexOf(t) === -1) TAGS.push(t);
+        });
+      });
+      TAGS.sort();
       aplicarTamanos(res[1]);
-      TAGS = Array.from(new Set(POSTS.reduce(function (acc, p) { return acc.concat(postTags(p)); }, []))).sort();
       TUBO_TEXTO = (res[1] && res[1].tubo_texto) || "";
       aplicarVistas();
       if (IS_BLOG_PAGE) route();

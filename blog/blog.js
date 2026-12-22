@@ -965,7 +965,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
 
   /* ---------- Menú lateral del blog: Etiquetas (filtran el índice, como en Blogger)
      y Conéctate con •K e l £ ǝ r• (links externos en pestaña nueva) ---------- */
-  var TAGS = ["Cascabelera", "Exposiciones", "Las de archivo"];
+  var TAGS = [];
   var activeTag = null;
 
   function syncDrawerTags() {
@@ -1926,7 +1926,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     }).catch(function () {});
     Promise.all([pBlog, IS_BLOG_PAGE ? pSite : Promise.resolve({})]).then(function (res) {
       aplicarTamanos(res[1]);
-      POSTS = (res[0].entradas || []).map(adaptarEntrada);
+      TAGS = Array.from(new Set(POSTS.reduce(function (acc, p) { return acc.concat(postTags(p)); }, []))).sort();
       TUBO_TEXTO = (res[1] && res[1].tubo_texto) || "";
       aplicarVistas();
       if (IS_BLOG_PAGE) route();

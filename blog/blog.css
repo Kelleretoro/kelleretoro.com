@@ -997,13 +997,13 @@
     letter-spacing: 0.39em;
     word-spacing: 0.26em;
     color: #66ffec;
-    -webkit-text-stroke: var(--cms-tam-tubo-stroke, 1.0625px) #66ffec;
+    -webkit-text-stroke: 1.11px #66ffec;
     text-shadow:
-      0 0 1.0625px rgba(2, 8, 12, 0.95),
-      0 0 2.125px rgba(102, 255, 236, 0.95),
-      0 0 3.71875px rgba(45, 212, 191, 0.85),
-      0 0 var(--cms-tam-tubo-glow, 5.3125px) rgba(45, 212, 191, var(--cms-tubo-glow-op, 0.45)),
-      0 1.0625px 1.0625px rgba(0, 0, 0, 0.9);
+      0 0 1.31px rgba(2, 8, 12, 0.95),
+      0 0 2.62px rgba(102, 255, 236, 0.95),
+      0 0 3.44px rgba(45, 212, 191, 0.85),
+      0 0 6.55px rgba(45, 212, 191, 0.65),
+      0 1.31px 1.31px rgba(0, 0, 0, 0.9);
   }
     .ks-scope .tubo-trazo {
     position: absolute;

@@ -1949,7 +1949,9 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       pintarDrawerTags();
       aplicarTamanos(res[1]);
       TUBO_TEXTO = (res[1] && res[1].tubo_texto) || "";
-      aplicarVistas();
+      var tb = document.getElementById("toolbarTubo");
+      if (tb) tb.innerHTML = TUBO_TEXTO ? renderTuboSeparador() : "";
+        aplicarVistas();
       if (IS_BLOG_PAGE) route();
       if (NICHE_EL) {
         NICHE_EL.innerHTML = renderNicheHtml();

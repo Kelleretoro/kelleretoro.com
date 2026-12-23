@@ -413,9 +413,10 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     var opt2 =
       '<div class="mounted-niche">' +
       '<div class="mounted-niche-head">' +
-      '<p class="blog-basic-title mounted-basic-title">Kellǝr\'s Shots</p>' +
       '<div class="mounted-niche-tubo">' + (TUBO_TEXTO ? renderTuboSeparador() : '') + '</div>' +
       '<button type="button" class="blog-menu-btn mounted-menu-btn" id="mountedMenuBtn" aria-label="Abrir menú del blog en el nicho" aria-haspopup="true" aria-expanded="false" aria-controls="mountedDrawer">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
+      '</button>' +
       '</div>' +
       '<div class="mounted-scroll-wrap">' +
       '<div class="mounted-scroll" id="mountedOpt2Scroll" tabindex="0" role="region" aria-label="Blog montado en el sitio: la principal ocupa el nicho y las demás entradas se ven haciendo scroll">' +

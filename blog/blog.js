@@ -1408,7 +1408,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
           tagChip +
           '<section class="comments" id="comentarios" aria-label="Comentarios de la entrada">' +
             '<h2>Comentarios</h2>' +
-            '<div class="fb-comments" data-href="https://kelleretoro.com/blog/' + post.slug + '" data-width="100%" data-numposts="10"></div>' +
+            '<div class="fb-comments" data-href="https://www.kelleretoro.com/blog/' + post.slug + '" data-width="100%" data-numposts="10"></div>' +
           '</section>' +
           '<footer class="post-foot"><span class="site-url">www.kelleretoro.com</span></footer>' +
         '</article>' +

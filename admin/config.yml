@@ -75,6 +75,9 @@ collections:
         label: "Página principal y tubo del blog"
         file: "content/site.json"
         fields:
+          - {label: 'Tubo — grosor del trazo (px)', name: tam_tubo_stroke, widget: number, value_type: float, default: 1.11, min: 0, step: 0.05}
+          - {label: 'Tubo — radio del resplandor (px)', name: tam_tubo_glow, widget: number, value_type: float, default: 9, min: 0, step: 0.5}
+          - {label: 'Tubo — intensidad del resplandor (0 a 1)', name: tubo_glow_opacidad, widget: number, value_type: float, default: 0.7, min: 0, max: 1, step: 0.05}
           - {label: Texto de la pantalla del tubo (vacío = sin tubo), name: tubo_texto, widget: string, required: false}
           - {label: Título principal, name: hero_titulo, widget: string}
           - {label: Frase principal, name: hero_tagline, widget: string}

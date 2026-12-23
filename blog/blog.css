@@ -2390,19 +2390,18 @@
     justify-content: space-between;
     gap: 12px;
   }
-  .ks-scope .toolbar-tubo {
+    .ks-scope .toolbar-tubo {
     flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
     padding-right: 56px;
   }
-  .ks-scope .toolbar-tubo .tubo-ancla {
+   .ks-scope .toolbar-tubo .tubo-ancla {
     position: static;
     top: auto;
     padding-top: 0;
     background: none;
   }
-  .ks-scope .toolbar-tubo .tubo-linea { display: none; }
+   .ks-scope .toolbar-tubo .tubo-linea { display: none; }
 
   /* Título básico del blog, «Kellǝr's Shots», en el encabezado del
      blog donde marcó Oscar: centrado en la misma fila de las tres

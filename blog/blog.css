@@ -1445,8 +1445,7 @@
     margin: 0 0 10px;
   }
   .ks-scope .comments p { color: var(--muted); margin: 0; }
-  .ks-scope .comments .fb-comments { display: block; width: 100%; }
-
+  .ks-scope .comments .fb-comments { display: block; width: 100%; min-height: 240px; }
   /* ---------- Entrada completa ---------- */
   .ks-scope .post-view { max-width: 760px; margin: 0 auto; }
   .ks-scope .back-link {

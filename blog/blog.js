@@ -1220,7 +1220,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       var entries = slice.slice(1).map(renderIndexEntry).join("");
       var tubo = (TUBO_TEXTO && entries) ? renderTuboSeparador() : "";
       var lista = '<section class="post-list" aria-label="Entradas del blog">' + entries + '</section>';
-      html = renderFeatured(featured) + (tubo ? '<div class="tubo-recorrido">' + tubo + lista + '</div>' : lista);
+      html = renderFeatured(featured) + lista;
     } else {
       html = '<section class="post-list" aria-label="Entradas del blog">' + slice.map(renderIndexEntry).join("") + '</section>';
     }

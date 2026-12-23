@@ -141,7 +141,7 @@
     margin-top: 36px;
     display: flex;
     flex-direction: column;
-    aspect-ratio: 1600 / 1250;
+    aspect-ratio: 1600 / 1400;
   }
   .ks-scope .featured-photo {
     position: relative;

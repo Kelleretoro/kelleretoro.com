@@ -2384,11 +2384,15 @@
     display: flex;
     justify-content: flex-end;    
   }  
-  .ks-scope .blog-toolbar {
+   .ks-scope .blog-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    position: sticky;
+    top: 62px;
+    z-index: 15;
+    background: var(--bg);
   }
     .ks-scope .toolbar-tubo {
     flex: 1 1 auto;

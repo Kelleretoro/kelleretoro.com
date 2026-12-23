@@ -2435,6 +2435,24 @@
      panel está cerrado) y las etiquetas filtran dentro del
      nicho, con su candado de siempre, sin salir de él. El menú
      del blog solo no se toca. */
+    .ks-scope .mounted-niche-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ks-scope .mounted-niche-tubo {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding-right: 56px;
+  }
+  .ks-scope .mounted-niche-tubo .tubo-ancla {
+    position: static;
+    top: auto;
+    padding-top: 0;
+    background: none;
+  }
+  .ks-scope .mounted-niche-tubo .tubo-linea { display: none; }
   .ks-scope .mounted-niche { position: relative; overflow: hidden; }
   .ks-scope .mounted-niche-head { position: relative; margin: 0 0 14px; }
   .ks-scope .mounted-niche-head .mounted-basic-title { margin: 0; text-align: left; }

@@ -1936,7 +1936,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         panel.innerHTML = renderPopular(principal.slug, true);
       }
     }).catch(function () {});
-    Promise.all([pBlog, IS_BLOG_PAGE ? pSite : Promise.resolve({})]).then(function (res) {
+    Promise.all([pBlog, pSite]).then(function (res) {
       POSTS = (res[0].entradas || []).map(adaptarEntrada);
 
       TAGS = [];

@@ -1061,7 +1061,7 @@
   .ks-scope .tubo-ancla {
     position: sticky;
     top: 63px;
-    z-index: 15;
+    z-index: 25;
     background: var(--bg);
     padding-top: 14px;
   }

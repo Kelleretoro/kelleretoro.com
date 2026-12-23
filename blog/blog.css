@@ -992,12 +992,12 @@
     white-space: nowrap;
     padding-right: 3.5em;
     font-family: "DotGothic16", "IBM Plex Mono", monospace;
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 400;
     letter-spacing: 0.39em;
     word-spacing: 0.26em;
     color: #66ffec;
-    -webkit-text-stroke: var(--cms-tam-tubo-stroke, 1.11px) #66ffec;
+    -webkit-text-stroke: var(--cms-tam-tubo-stroke, 1.0625px) #14b8a6;
     text-shadow:
       0 0 1.5px rgba(2, 8, 12, 0.95),
       0 0 3px rgba(102, 255, 236, 0.95),

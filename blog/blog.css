@@ -988,7 +988,7 @@
      puntos turquesa y todo lo demás del tubo no se tocan. */
   .ks-scope .tubo-texto {
     position: relative;
-    top: -3px;
+    top: -3.5px;
     white-space: nowrap;
     padding-right: 3.5em;
     font-family: "DotGothic16", "IBM Plex Mono", monospace;

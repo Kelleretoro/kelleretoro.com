@@ -2504,7 +2504,7 @@
   .ks-scope .mounted-menu-btn {
     position: absolute;
     right: 8px;
-    top: calc(50% + 15px);
+    top: calc(50% + 2px);
     transform: translateY(-50%);
     z-index: 2;
     background: none;

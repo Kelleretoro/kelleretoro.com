@@ -2486,13 +2486,12 @@
     align-items: center;
     gap: 12px;
   }
-  .ks-scope .mounted-niche-tubo {
+   .ks-scope .mounted-niche-tubo {
     flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
-    padding-right: 56px;
+    padding-right: 0;
   }
-  .ks-scope .mounted-niche-tubo .tubo-ancla {
+   .ks-scope .mounted-niche-tubo .tubo-ancla {
     position: static;
     top: auto;
     padding-top: 0;
@@ -2502,15 +2501,27 @@
   .ks-scope .mounted-niche { position: relative; overflow: hidden; }
   .ks-scope .mounted-niche-head { position: relative; margin: 0 0 14px; }
   .ks-scope .mounted-niche-head .mounted-basic-title { margin: 0; text-align: left; }
-  .ks-scope .mounted-menu-btn {
+    .ks-scope .mounted-menu-btn {
     position: absolute;
-    right: 0;
-    top: 50%;
+    right: 25px;
+    top: calc(50% + 7px);
     transform: translateY(-50%);
+    z-index: 2;
+    background: none;
   }
   .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 38px; height: 38px; }
   @media (max-width: 640px) {
     .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 30px; height: 30px; }
+  }  
+    .ks-scope .mounted-menu-btn svg {
+     stroke: #ff4d4d;
+     fill: none;
+     filter: drop-shadow(0 0 3px rgba(255, 77, 77, 0.8));
+  }
+    .ks-scope .mounted-niche-tubo .tubo-separador {
+     max-width: none;
+     margin-left: 0;
+     margin-right: 0;
   }
   .ks-scope .drawer-overlay.mounted-drawer-overlay { position: absolute; }
   .ks-scope .blog-drawer.mounted-drawer {

@@ -2504,12 +2504,12 @@
   .ks-scope .mounted-menu-btn {
     position: absolute;
     right: 8px;
-    top: calc(50% + 10px);
+    top: calc(50% + 12px);
     transform: translateY(-50%);
     z-index: 2;
     background: none;
   }  .ks-scope .blog-menu-btn.mounted-menu-btn {
-    right: 4px;
+    right: 2px;
   }
      .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 38px; height: 38px; }
   @media (max-width: 640px) {

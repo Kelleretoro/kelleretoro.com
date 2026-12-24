@@ -2394,16 +2394,22 @@
     z-index: 15;
     background: var(--bg);
   }
-    .ks-scope .toolbar-tubo {
-    flex: 1 1 auto;
+   .ks-scope .toolbar-tubo {
+    flex: 1 1 100%;
+    width: 100%;
     min-width: 0;
     padding-right: 56px;
-  }
+  }  
    .ks-scope .toolbar-tubo .tubo-ancla {
     position: static;
     top: auto;
     padding-top: 0;
     background: none;
+  }  
+   .ks-scope .toolbar-tubo .tubo-separador {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
   }
    .ks-scope .toolbar-tubo .tubo-linea { display: none; }
 

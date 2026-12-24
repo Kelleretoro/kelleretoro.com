@@ -2528,12 +2528,10 @@
     top: 50%;
     transform: translateY(-50%);
     z-index: 2;
-  }
-  .ks-scope .blog-menu-btn svg { stroke: var(--text); }
-  
+  }  
   .ks-scope .blog-menu-btn:hover { color: var(--turq); }
   .ks-scope .blog-menu-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
-  .ks-scope .blog-menu-btn svg { width: 26px; height: 26px; display: block; }
+  .ks-scope .blog-menu-btn svg { width: 20px; height: 20px; display: block; stroke: #ff4d4d; fill: none; filter: drop-shadow(0 0 3px rgba(255, 77, 77, 0.8)); }
   .ks-scope .drawer-overlay {
     position: fixed;
     inset: 0;

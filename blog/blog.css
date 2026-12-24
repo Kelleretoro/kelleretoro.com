@@ -2507,8 +2507,10 @@
     top: calc(50% - 40px);
     transform: translateY(-50%);
     z-index: 2;
-    background: none;
-    .ks-scope .blog-menu-btn.mounted-menu-btn {
+       background: none;
+  }
+  .ks-scope .blog-menu-btn.mounted-menu-btn {
+
     right: 1px;
     top: calc(50% - 5px);
   }

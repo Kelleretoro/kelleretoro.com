@@ -2395,8 +2395,7 @@
     background: var(--bg);
   }
    .ks-scope .toolbar-tubo {
-    flex: 1 1 100%;
-    width: 100%;
+    flex: 1 1 auto;
     min-width: 0;
     padding-right: 56px;
   }  

@@ -2517,9 +2517,20 @@
     cursor: pointer;
     padding: 0;
   }  
-   .ks-scope .blog-menu-btn {
-    background: red !important;
+    .ks-scope .toolbar-tubo {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 0;
   }
+  .ks-scope .blog-menu-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  .ks-scope .blog-menu-btn svg { stroke: var(--text); }
+  
   .ks-scope .blog-menu-btn:hover { color: var(--turq); }
   .ks-scope .blog-menu-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
   .ks-scope .blog-menu-btn svg { width: 26px; height: 26px; display: block; }

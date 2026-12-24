@@ -2508,10 +2508,12 @@
     transform: translateY(-50%);
     z-index: 2;
     background: none;
+  }  .ks-scope .blog-menu-btn.mounted-menu-btn {
+    right: 8px;
   }
-  .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 38px; height: 38px; }
+     .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 38px; height: 38px; }
   @media (max-width: 640px) {
-    .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 30px; height: 30px; }
+     .ks-scope .blog-menu-btn.mounted-menu-btn svg { width: 30px; height: 30px; }
   }  
     .ks-scope .mounted-menu-btn svg {
      stroke: #ff4d4d;

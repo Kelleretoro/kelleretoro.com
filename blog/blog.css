@@ -2516,6 +2516,9 @@
     color: var(--text);
     cursor: pointer;
     padding: 0;
+  }  
+   .ks-scope .blog-menu-btn {
+    background: red !important;
   }
   .ks-scope .blog-menu-btn:hover { color: var(--turq); }
   .ks-scope .blog-menu-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }

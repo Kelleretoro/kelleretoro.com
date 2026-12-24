@@ -2501,9 +2501,9 @@
   .ks-scope .mounted-niche { position: relative; overflow: hidden; }
   .ks-scope .mounted-niche-head { position: relative; margin: 0 0 14px; }
   .ks-scope .mounted-niche-head .mounted-basic-title { margin: 0; text-align: left; }
-    .ks-scope .mounted-menu-btn {
+  .ks-scope .mounted-menu-btn {
     position: absolute;
-    right: 25px;
+    right: 8px;
     top: calc(50% + 7px);
     transform: translateY(-50%);
     z-index: 2;

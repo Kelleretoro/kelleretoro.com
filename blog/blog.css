@@ -2522,13 +2522,13 @@
     min-width: 0;
     padding-right: 0;
   }
-    .ks-scope .blog-menu-btn {
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    background: none;
+   .ks-scope .blog-menu-btn svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    stroke: #ff4d4d;
+    fill: none;
+    filter: drop-shadow(0 0 3px rgba(255, 77, 77, 0.8));
   }
   .ks-scope .blog-menu-btn svg {
     width: 18px;

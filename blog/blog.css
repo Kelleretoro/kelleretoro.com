@@ -2588,9 +2588,9 @@
     width: 20px;
     height: 20px;
     display: block;
-    stroke: #ff4d4d;
+    stroke: #ffb020;
     fill: none;
-    filter: drop-shadow(0 0 3px rgba(255, 77, 77, 0.8));
+    filter: drop-shadow(0 0 3px rgba(255, 176, 32, 0.8));
   }
   .ks-scope .blog-menu-btn:hover { color: var(--turq); }
   .ks-scope .blog-menu-btn:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }

@@ -1857,7 +1857,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   (function () {
     var btn = document.getElementById("blogTopBtn");
     if (!btn) return;
-    function syncBlogTopBtn() {
+        function syncBlogTopBtn() {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       btn.hidden = !(y > 0);
     }
@@ -1870,8 +1870,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     });
     syncBlogTopBtn();
   })();
-
   window.addEventListener("popstate", route);
+
   /* ---------- Arranque producción: datos del CMS + vistas + tubo ---------- */
   function fechaLarga(iso) {
     var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];

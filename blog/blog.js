@@ -1430,7 +1430,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   function contarVista(slug) {
     try {
       fetch("/api/views", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
-        .then(function (r) { return r.json(); }).then(function (t) { VISTAS = t || VISTAS; aplicarVistas(); }).catch(function () {});
+        .then(function (r) { return r.json(); }).then(function (t) { VISTAS = t || VISTAS; aplicarVistas();     }).catch(function (e) { console.error("ERROR:", e); });
     } catch (e) {}
   }
   function aplicarVistas() {

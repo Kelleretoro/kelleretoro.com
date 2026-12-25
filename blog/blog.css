@@ -2412,9 +2412,13 @@
   }
     .ks-scope .toolbar-tubo .tubo-linea { display: none; }
 
-    @media (min-width: 641px) {
+      @media (min-width: 641px) {
     .ks-scope .toolbar-tubo .tubo-separador {
       height: 44px;
+    }
+    .ks-scope .blog-menu-btn svg {
+      width: 26px;
+      height: 26px;
     }
     .ks-scope .toolbar-tubo .tubo-texto {
       font-size: 22px;
@@ -2427,9 +2431,10 @@
         0 0 8.42px rgba(45, 212, 191, 0.65),
         0 1.68px 1.68px rgba(0, 0, 0, 0.9);
     }
-     .ks-scope .toolbar-tubo .tubo-trazo {
-       -webkit-text-stroke: 0.77px #000;
-    }    }
+    .ks-scope .toolbar-tubo .tubo-trazo {
+      -webkit-text-stroke: 0.77px #000;
+    }
+  }
   /* Título básico del blog, «Kellǝr's Shots», en el encabezado del
      blog donde marcó Oscar: centrado en la misma fila de las tres
      rayitas, en móvil y escritorio, en el blog solo y en el nicho

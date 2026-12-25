@@ -2471,7 +2471,25 @@
   .ks-scope .mounted-basic-title { text-align: center; margin: 0 0 14px; }
   @media (max-width: 640px) {
     .ks-scope .blog-basic-title { font-size: var(--cms-tam-blog-mov-titulo-blog, 18px); }
-  }
+    .ks-scope .mounted-niche-tubo .tubo-texto {
+     -webkit-text-stroke: var(--tubo-nicho-mov-trazo, 0.85px) #66ffec;
+     text-shadow:
+        0 0 1px rgba(2, 8, 12, 0.95),
+        0 0 2px rgba(102, 255, 236, 0.95),
+        0 0 2.625px rgba(45, 212, 191, 0.85),
+        0 0 var(--tubo-nicho-mov-radio, 5px) rgba(45, 212, 191, var(--tubo-nicho-mov-op, 0.65)),
+        0 1px 1px rgba(0, 0, 0, 0.9);
+    }
+    .ks-scope .toolbar-tubo .tubo-texto {
+      -webkit-text-stroke: var(--tubo-blog-mov-trazo, 0.85px) #66ffec;
+      text-shadow:
+        0 0 1px rgba(2, 8, 12, 0.95),
+        0 0 2px rgba(102, 255, 236, 0.95),
+        0 0 2.625px rgba(45, 212, 191, 0.85),
+        0 0 var(--tubo-blog-mov-radio, 5px) rgba(45, 212, 191, var(--tubo-blog-mov-op, 0.65)),
+        0 1px 1px rgba(0, 0, 0, 0.9);
+    }
+}
   /* Hamburguesa del nicho (opción 2 montada): las mismas tres
      rayitas del menú del blog, en el encabezado del nicho junto
      al título «Kellǝr's Shots», a la derecha y centradas con él,
@@ -2579,17 +2597,18 @@
     .ks-scope .mounted-niche-tubo .tubo-separador {
       height: 44px;
     }
-    .ks-scope .mounted-niche-tubo .tubo-texto {
+        .ks-scope .mounted-niche-tubo .tubo-texto {
       font-size: 22px;
       top: -3.5px;
-      -webkit-text-stroke: 1.43px #66ffec;
+      -webkit-text-stroke: var(--tubo-nicho-esc-trazo, 1.43px) #66ffec;
       text-shadow:
         0 0 1.68px rgba(2, 8, 12, 0.95),
-        0 0 3.37px rgba(102, 255, 236, 0.95),
-        0 0 4.42px rgba(45, 212, 191, 0.85),
-        0 0 8.42px rgba(45, 212, 191, 0.65),
+        0 0 3.37px rgba(102, 255, 236, 1),
+        0 0 6px rgba(45, 212, 191, 0.9),
+        0 0 var(--tubo-nicho-esc-radio, 24px) rgba(45, 212, 191, var(--tubo-nicho-esc-op, 0.5)),
         0 1.68px 1.68px rgba(0, 0, 0, 0.9);
     }
+
     .ks-scope .mounted-niche-tubo .tubo-trazo {
       -webkit-text-stroke: 0.77px #000;
     }

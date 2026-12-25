@@ -331,9 +331,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         '<div class="mounted-box">' + inner + '</div>' +
       '</div>'
     );
-  }  function renderNicheHtml() {
-    console.log("NICHE POSTS:", POSTS.length);
-
+  }
 
   /* Solo opción 2 montada: la leyenda del nicho partida en dos
      renglones a la vista. «VER MÁS», al centro y en su propio
@@ -1432,7 +1430,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   function contarVista(slug) {
     try {
       fetch("/api/views", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
-        .then(function (r) { return r.json(); }).then(function (t) { VISTAS = t || VISTAS; aplicarVistas();     }).catch(function (e) { console.error("ERROR:", e); });
+        .then(function (r) { return r.json(); }).then(function (t) { VISTAS = t || VISTAS; aplicarVistas(); }).catch(function () {});
     } catch (e) {}
   }
   function aplicarVistas() {
@@ -1857,7 +1855,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   (function () {
     var btn = document.getElementById("blogTopBtn");
     if (!btn) return;
-        function syncBlogTopBtn() {
+    function syncBlogTopBtn() {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       btn.hidden = !(y > 0);
     }
@@ -1870,8 +1868,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     });
     syncBlogTopBtn();
   })();
-  window.addEventListener("popstate", route);
 
+  window.addEventListener("popstate", route);
   /* ---------- Arranque producción: datos del CMS + vistas + tubo ---------- */
   function fechaLarga(iso) {
     var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];

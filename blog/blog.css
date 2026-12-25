@@ -2434,6 +2434,11 @@
     .ks-scope .toolbar-tubo .tubo-trazo {
       -webkit-text-stroke: 0.77px #000;
     }
+  }  
+    @supports (font: -apple-system-body) {
+    .ks-scope .toolbar-tubo .tubo-texto {
+      -webkit-text-stroke: 1.2px #66ffec;
+    }
   }
   /* Título básico del blog, «Kellǝr's Shots», en el encabezado del
      blog donde marcó Oscar: centrado en la misma fila de las tres

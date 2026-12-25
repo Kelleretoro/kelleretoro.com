@@ -331,7 +331,9 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         '<div class="mounted-box">' + inner + '</div>' +
       '</div>'
     );
-  }
+  }  function renderNicheHtml() {
+    console.log("NICHE POSTS:", POSTS.length);
+
 
   /* Solo opción 2 montada: la leyenda del nicho partida en dos
      renglones a la vista. «VER MÁS», al centro y en su propio

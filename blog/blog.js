@@ -371,6 +371,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     );
   }
    function renderNicheHtml() {
+  console.log("NICHE POSTS:", POSTS.length);
   mountedOpt2ListHtml = null;
   mountedOpt2CurrentSlug = null;
   mountedOpt2TagFilter = null;

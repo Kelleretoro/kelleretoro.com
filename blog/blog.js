@@ -367,7 +367,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         (inInterior ? '' : '<button type="button" class="read-more mounted-more-btn" data-mounted-more="1" aria-expanded="false" aria-controls="mountedMorePanel" aria-label="VER MÁS: mostrar Entradas más populares sin salir del nicho">VER MÁS</button>') +
         '<a class="read-more mounted-more-go" href="/blog/"><span class="mounted-more-go-pre">- Ir a</span> <span class="mounted-more-go-name">Kellǝr´s Shots</span></a>' +
       '</p>' +
-      (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>')renderMountedMoreHtml(featured.slug) +
+      (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>') + renderMountedMoreHtml(featured.slug) +
       '</div>' +
       '<button type="button" class="mounted-top-btn" data-mounted-top="1" hidden aria-label="Ir al inicio del nicho" title="Ir al inicio del nicho"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 7h-4v11h-6V10H5z"/></svg></button>' +
       '</div>' +

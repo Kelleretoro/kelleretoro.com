@@ -370,15 +370,15 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>')
     );
   }
-    function renderNicheHtml() {
-    mountedOpt2ListHtml = null;
-    mountedOpt2CurrentSlug = null;
-    mountedOpt2TagFilter = null;
-    var byDate = POSTS.slice().sort(function (a, b) {
-      return a.dateISO < b.dateISO ? 1 : (a.dateISO > b.dateISO ? -1 : 0);
-    });
-    if (!byDate.length) return '';
-    var featured = byDate[0];
+   function renderNicheHtml() {
+  mountedOpt2ListHtml = null;
+  mountedOpt2CurrentSlug = null;
+  mountedOpt2TagFilter = null;
+  var byDate = POSTS.slice().sort(function (a, b) {
+    return a.dateISO < b.dateISO ? 1 : (a.dateISO > b.dateISO ? -1 : 0);
+  });
+  if (!byDate.length) return '';
+  var featured = byDate[0];
 
     function mountedRow(post) {
       return (

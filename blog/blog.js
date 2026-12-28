@@ -370,8 +370,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
       (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>')
     );
   }
-
-  function renderNicheHtml() {
+    function renderNicheHtml() {
     mountedOpt2ListHtml = null;
     mountedOpt2CurrentSlug = null;
     mountedOpt2TagFilter = null;

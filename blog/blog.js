@@ -1943,6 +1943,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     }).catch(function () {});
     Promise.all([pBlog, pSite]).then(function (res) {
       POSTS = (res[0].entradas || []).map(adaptarEntrada);
+      console.log("POSTS:", POSTS.length, res[0]);
 
       TAGS = [];
       POSTS.forEach(function (p) {

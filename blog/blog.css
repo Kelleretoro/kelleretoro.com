@@ -2273,7 +2273,7 @@
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
   } 
-      @media (max-width: 640px) {
+        @media (max-width: 640px) {
     .ks-scope .mounted-scroll {
       height: auto !important;
       max-height: none !important;

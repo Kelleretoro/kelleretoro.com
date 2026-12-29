@@ -2142,7 +2142,7 @@
      índice no lo llevan y no cambian. No cambia ningún tamaño,
      texto ni foto. */
   .ks-scope .mounted-row[data-mounted-open], .ks-scope .mounted-featured[data-mounted-open], .ks-scope .popular-item[data-mounted-open], .ks-scope .pop-card[data-mounted-open] { cursor: pointer; }
-  .ks-scope .mounted-more { display: flex; flex-direction: column; align-items: center; margin: 22px 0 0; }
+  .ks-scope .mounted-more { display: flex; flex-direction: column; align-items: center; margin: 4px 0 0; }
   /* Solo opción 2 montada: la leyenda del nicho va partida en dos
      renglones a la vista, móvil y escritorio. Primero «LEER MÁS»,
      al centro y en su propio renglón: es un botón que, al

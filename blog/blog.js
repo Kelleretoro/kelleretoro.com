@@ -1960,7 +1960,9 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         aplicarVistas();
       if (IS_BLOG_PAGE) route();
       if (NICHE_EL) {
-        NICHE_EL.innerHTML = renderNicheHtml();
+           console.log("NICHE:", NICHE_EL, "len:", renderNicheHtml().length);
+    NICHE_EL.innerHTML = renderNicheHtml();
+
         bindMountedOpt2Lock();
         fitMountedOpt2();
       }

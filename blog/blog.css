@@ -2273,12 +2273,11 @@
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
   }   
-      @media (max-width: 640px) {
-    .ks-scope .mounted-scroll {
-      height: auto !important;
-      max-height: none !important;
-      overflow-y: visible;
-      overscroll-behavior: auto;
+   @media (max-width: 640px) {
+   .ks-scope .mounted-scroll {
+     height: 70vh !important;
+     max-height: 70vh !important;
+     overflow-y: auto;
     }
   }
   .ks-scope .mounted-scroll:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }

@@ -593,7 +593,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     mountedOpt2CurrentSlug = slug;
     contarVista(slug);
     scroller.innerHTML = renderMountedPostHtml(post);
-    parseFbComments();
+    initComentarios(post.slug);
     scroller.scrollTop = 0;
     syncMountedTopBtn(scroller);
     if (STD_SUMMARY[post.slug]) fixDmSummarySpacing();
@@ -601,7 +601,6 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     var backBtn = scroller.querySelector("[data-mounted-back]");
     if (backBtn) backBtn.focus({ preventScroll: true });
   }
-
   function closeMountedPost() {
     var scroller = document.getElementById("mountedOpt2Scroll");
     if (!scroller || !mountedOpt2ListHtml) return;

@@ -1411,7 +1411,12 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
           tagChip +
           '<section class="comments" id="comentarios" aria-label="Comentarios de la entrada">' +
             '<h2>Comentarios</h2>' +
-            '<div class="fb-comments" data-href="https://www.kelleretoro.com/blog/' + post.slug + '" data-width="760" data-numposts="10"></div>' +
+                    '<div id="listaComentarios" class="comentarios-lista" data-slug="' + post.slug + '"></div>' +
+        '<form id="formComentario" class="comentarios-form" data-slug="' + post.slug + '">' +
+          '<input type="text" name="nombre" placeholder="Tu nombre" maxlength="80" required />' +
+          '<textarea name="texto" placeholder="Escribe tu comentario" maxlength="2000" required></textarea>' +
+          '<button type="submit">Publicar comentario</button>' +
+        '</form>' +
           '</section>' +
           '<footer class="post-foot"><span class="site-url">www.kelleretoro.com</span></footer>' +
         '</article>' +
@@ -1444,7 +1449,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
     document.title = "by kellerEToro ▲ | " + post.title;
     app.innerHTML = buildPostViewHtml(post, index, false);
     syncDrawerTags();
-    parseFbComments();
+      initComentarios(post.slug);
     if (STD_SUMMARY[post.slug]) fixDmSummarySpacing();
   }
 

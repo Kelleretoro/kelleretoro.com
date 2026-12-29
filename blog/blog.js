@@ -1945,8 +1945,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         panel.innerHTML = renderPopular(principal.slug, true);
       }
     }).catch(function () {});
-    Promise.all([pBlog, pSite]).then(function (res) {
-      POSTS = (res[0].entradas || []).map(adaptarEntrada);
+    Promise.all([pBlog, pSite, fetch("/api/views").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (res) {
+      POSTS = (res[0].entradas || []).map(adaptarEntrada) ; VISTAS = res[2] || {};;
       console.log("POSTS:", POSTS.length, res[0]);
 
       TAGS = [];

@@ -2275,7 +2275,9 @@
   } 
     @media (max-width: 640px) {
     .ks-scope .mounted-scroll {
-      min-height: 340px;
+      min-height: 520px;
+      overscroll-behavior: auto;
+
     }
   }
 

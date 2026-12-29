@@ -275,7 +275,11 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   }
 
   function renderPopular(excludeSlug, inNiche) {
-    var sorted = POSTS.slice().sort(function (a, b) { return b.views - a.views; });
+      var sorted = POSTS.slice().sort(function (a, b) {
+    var va = (a.views || 0) + (VISTAS[a.slug] || 0);
+    var vb = (b.views || 0) + (VISTAS[b.slug] || 0);
+    return vb - va;
+  });
     if (excludeSlug) sorted = sorted.filter(function (post) { return post.slug !== excludeSlug; });
     /* La versión más completa en los dos lados, a petición de
        Oscar: las populares van en tira como la opción 3 — foto,

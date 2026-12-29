@@ -367,25 +367,19 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         (inInterior ? '' : '<button type="button" class="read-more mounted-more-btn" data-mounted-more="1" aria-expanded="false" aria-controls="mountedMorePanel" aria-label="VER MÁS: mostrar Entradas más populares sin salir del nicho">VER MÁS</button>') +
         '<a class="read-more mounted-more-go" href="/blog/"><span class="mounted-more-go-pre">- Ir a</span> <span class="mounted-more-go-name">Kellǝr´s Shots</span></a>' +
       '</p>' +
-      (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>') + renderMountedMoreHtml(featured.slug) +
-      '</div>' +
-      '<button type="button" class="mounted-top-btn" data-mounted-top="1" hidden aria-label="Ir al inicio del nicho" title="Ir al inicio del nicho"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 7h-4v11h-6V10H5z"/></svg></button>' +
-      '</div>' +
-      '<div class="drawer-overlay mounted-drawer-overlay" id="mountedDrawerOverlay"></div>' +
-      '<aside class="blog-drawer mounted-drawer" id="mountedDrawer" aria-label="Menú del blog en el nicho" aria-hidden="true">' +
-        '<div class="drawer-top">' +
-          '<button type="button" class="drawer-close" id="mountedDrawerClose" aria-label="Cerrar menú del blog en el nicho">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>' +
-          '</button>' +
-  console.log("NICHE POSTS:", POSTS.length);
-  mountedOpt2ListHtml = null;
-  mountedOpt2CurrentSlug = null;
-  mountedOpt2TagFilter = null;
-  var byDate = POSTS.slice().sort(function (a, b) {
-    return a.dateISO < b.dateISO ? 1 : (a.dateISO > b.dateISO ? -1 : 0);
-  });
-  if (!byDate.length) return '';
-  var featured = byDate[0];
+      (inInterior ? '' : '<div class="mounted-more-panel" id="mountedMorePanel" tabindex="-1" hidden>' + renderPopular(excludeSlug, true) + '</div>')
+    );
+  }
+
+  function renderNicheHtml() {
+    mountedOpt2ListHtml = null;
+    mountedOpt2CurrentSlug = null;
+    mountedOpt2TagFilter = null;
+    var byDate = POSTS.slice().sort(function (a, b) {
+      return a.dateISO < b.dateISO ? 1 : (a.dateISO > b.dateISO ? -1 : 0);
+    });
+    if (!byDate.length) return '';
+    var featured = byDate[0];
 
     function mountedRow(post) {
       return (
@@ -1414,7 +1408,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
           tagChip +
           '<section class="comments" id="comentarios" aria-label="Comentarios de la entrada">' +
             '<h2>Comentarios</h2>' +
-            '<div class="fb-comments" data-href="https://www.kelleretoro.com/blog/' + post.slug + '" data-width="760" data-numposts="10"></div>' +
+            '<div class="fb-comments" data-href="https://www.kelleretoro.com/blog/' + post.slug + '" data-width="100%" data-numposts="10"></div>' +
           '</section>' +
           '<footer class="post-foot"><span class="site-url">www.kelleretoro.com</span></footer>' +
         '</article>' +

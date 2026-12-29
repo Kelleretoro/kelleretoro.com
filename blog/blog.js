@@ -1964,7 +1964,7 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
         fitMountedOpt2();
       }
       ensureExternalLinksNewTab();
-    }).catch(function () {});
+      }).catch(function (e) { console.error("ERROR REAL:", e); });
   }
   arrancar();
 

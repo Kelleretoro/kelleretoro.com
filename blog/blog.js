@@ -1444,7 +1444,39 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   function aplicarVistas() {
     POSTS.forEach(function (p) { if (typeof VISTAS[p.slug] === "number") p.views = VISTAS[p.slug]; });
   }
-  function renderPost(post, index) {
+    function cargarComentarios(slug) {
+    var lista = document.getElementById("listaComentarios");
+    if (!lista) return;
+    fetch("/api/comentarios?slug=" + encodeURIComponent(slug))
+      .then(function (r) { return r.json(); })
+      .then(function (cs) {
+        if (!cs.length) { lista.innerHTML = '<p class="comentarios-vacio">Sé el primero en comentar.</p>'; return; }
+        lista.innerHTML = cs.map(function (c) {
+          return '<article class="comentario"><p class="comentario-autor">' + esc(c.nombre) + '</p><p class="comentario-texto">' + esc(c.texto) + '</p></article>';
+        }).join("");
+      })
+      .catch(function () {});
+  }
+    function initComentarios(slug) {
+    cargarComentarios(slug);
+    var form = document.getElementById("formComentario");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nombre = form.nombre.value.trim();
+      var texto = form.texto.value.trim();
+      if (!nombre || !texto) return;
+      fetch("/api/comentarios", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug: slug, nombre: nombre, texto: texto })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        console.log("POST COMENTARIO:", res);
+        if (res.ok) { form.reset(); cargarComentarios(slug); }
+      }).catch(function () {});
+    });
+  }
+function renderPost(post, index) {
     contarVista(post.slug);
     document.title = "by kellerEToro ▲ | " + post.title;
     app.innerHTML = buildPostViewHtml(post, index, false);

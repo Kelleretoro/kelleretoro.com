@@ -2273,14 +2273,14 @@
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
   } 
-    @media (max-width: 640px) {
+      @media (max-width: 640px) {
     .ks-scope .mounted-scroll {
-      min-height: 520px;
+      height: auto !important;
+      max-height: none !important;
+      overflow-y: visible;
       overscroll-behavior: auto;
-
     }
   }
-
   .ks-scope .mounted-scroll:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
   /* Aire al final del contenido del nicho, solo para que la
      flecha fija abajo a la derecha no tape «- Ir a Kellǝr´s

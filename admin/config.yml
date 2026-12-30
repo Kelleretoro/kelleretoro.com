@@ -145,7 +145,7 @@ collections:
           - {label: 'Tubo blog móvil — trazo (px)', name: tubo_blog_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
           - {label: 'Tubo blog móvil — radio del resplandor (px)', name: tubo_blog_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
           - {label: 'Tubo blog móvil — intensidad (0 a 1)', name: tubo_blog_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
-      - name: "lensman"
+  - name: "lensman"
     label: "LENSMAN"
     files:
       - name: "lensman"

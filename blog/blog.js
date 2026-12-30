@@ -275,10 +275,8 @@ var NICHE_EL = document.querySelector("[data-ks-niche]");
   }
 
   function renderPopular(excludeSlug, inNiche) {
-      var sorted = POSTS.slice().sort(function (a, b) {
-    var va = (a.views || 0) + (VISTAS[a.slug] || 0);
-    var vb = (b.views || 0) + (VISTAS[b.slug] || 0);
-    return vb - va;
+     var sorted = POSTS.slice().sort(function (a, b) {
+    return (VISTAS[b.slug] || 0) - (VISTAS[a.slug] || 0);
   });
     if (excludeSlug) sorted = sorted.filter(function (post) { return post.slug !== excludeSlug; });
     /* La versión más completa en los dos lados, a petición de

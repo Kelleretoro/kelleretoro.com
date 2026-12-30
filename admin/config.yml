@@ -149,7 +149,7 @@ collections:
           - {label: 'Tubo blog escritorio — radio del resplandor (px)', name: tubo_blog_esc_radio, widget: number, value_type: float, default: 24, min: 0, step: 0.5}
           - {label: 'Tubo blog escritorio — intensidad (0 a 1)', name: tubo_blog_esc_intensidad, widget: number, value_type: float, default: 0.5, min: 0, max: 1, step: 0.05}
           - {label: 'Tubo nicho escritorio — trazo (px)', name: tubo_nicho_esc_trazo, widget: number, value_type: float, default: 1.43, min: 0, step: 0.05, required: false}
-  - name: "lensman"
+   - name: "lensman"
     label: "LENSMAN"
     files:
       - name: "lensman"

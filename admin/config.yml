@@ -75,9 +75,6 @@ collections:
         label: "Página principal y tubo del blog"
         file: "content/site.json"
         fields:
-          - {label: 'Tubo — grosor del trazo (px)', name: tam_tubo_stroke, widget: number, value_type: float, default: 1.11, min: 0, step: 0.05}
-          - {label: 'Tubo — radio del resplandor (px)', name: tam_tubo_glow, widget: number, value_type: float, default: 9, min: 0, step: 0.5}
-          - {label: 'Tubo — intensidad del resplandor (0 a 1)', name: tubo_glow_opacidad, widget: number, value_type: float, default: 0.7, min: 0, max: 1, step: 0.05}
           - {label: Texto de la pantalla del tubo (vacío = sin tubo), name: tubo_texto, widget: string, required: false}
           - {label: Título principal, name: hero_titulo, widget: string}
           - {label: Frase principal, name: hero_tagline, widget: string}
@@ -139,7 +136,16 @@ collections:
           - {label: Alineación — Sumario del índice (blog), name: alin_blog_sumario, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
           - {label: Alineación — Cuerpo de la entrada (blog), name: alin_blog_cuerpo, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
           - {label: Alineación — Pie de página, name: alin_footer, widget: select, options: [izquierda, centrado, justificado], default: centrado}
-  - name: "lensman"
+          - {label: 'Tubo nicho escritorio — trazo (px)', name: tubo_nicho_esc_trazo, widget: number, value_type: float, default: 1.43, min: 0, step: 0.05}
+          - {label: 'Tubo nicho escritorio — radio del resplandor (px)', name: tubo_nicho_esc_radio, widget: number, value_type: float, default: 24, min: 0, step: 0.5}
+          - {label: 'Tubo nicho escritorio — intensidad (0 a 1)', name: tubo_nicho_esc_intensidad, widget: number, value_type: float, default: 0.5, min: 0, max: 1, step: 0.05}
+          - {label: 'Tubo nicho móvil — trazo (px)', name: tubo_nicho_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
+          - {label: 'Tubo nicho móvil — radio del resplandor (px)', name: tubo_nicho_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
+          - {label: 'Tubo nicho móvil — intensidad (0 a 1)', name: tubo_nicho_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
+          - {label: 'Tubo blog móvil — trazo (px)', name: tubo_blog_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
+          - {label: 'Tubo blog móvil — radio del resplandor (px)', name: tubo_blog_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
+          - {label: 'Tubo blog móvil — intensidad (0 a 1)', name: tubo_blog_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
+ - name: "lensman"
     label: "LENSMAN"
     files:
       - name: "lensman"

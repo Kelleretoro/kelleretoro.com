@@ -2608,10 +2608,10 @@
   }
   @media (min-width: 641px) {
     .ks-scope .mounted-niche-tubo .tubo-separador {
-      height: 52px;
+      height: 70px;
     }
         .ks-scope .mounted-niche-tubo .tubo-texto {
-      font-size: 26px;
+      font-size: 35px;
       top: -3.5px;
       -webkit-text-stroke: var(--tubo-nicho-esc-trazo, 1.43px) #66ffec;
       text-shadow:

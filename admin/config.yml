@@ -137,17 +137,17 @@ collections:
           - {label: Alineación — Cuerpo de la entrada (blog), name: alin_blog_cuerpo, widget: select, options: [izquierda, centrado, justificado], default: izquierda}
           - {label: Alineación — Pie de página, name: alin_footer, widget: select, options: [izquierda, centrado, justificado], default: centrado}
           - {label: 'Tubo nicho escritorio — trazo (px)', name: tubo_nicho_esc_trazo, widget: number, value_type: float, default: 1.43, min: 0, step: 0.05}
-          - {label: 'Tubo nicho escritorio — radio del resplandor (px)', name: tubo_nicho_esc_radio, widget: number, value_type: float, default: 24, min: 0, step: 0.5}
-          - {label: 'Tubo nicho escritorio — intensidad (0 a 1)', name: tubo_nicho_esc_intensidad, widget: number, value_type: float, default: 0.5, min: 0, max: 1, step: 0.05}
-          - {label: 'Tubo nicho móvil — trazo (px)', name: tubo_nicho_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
-          - {label: 'Tubo nicho móvil — radio del resplandor (px)', name: tubo_nicho_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
-          - {label: 'Tubo nicho móvil — intensidad (0 a 1)', name: tubo_nicho_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
-          - {label: 'Tubo blog móvil — trazo (px)', name: tubo_blog_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
-          - {label: 'Tubo blog móvil — radio del resplandor (px)', name: tubo_blog_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
-          - {label: 'Tubo blog móvil — intensidad (0 a 1)', name: tubo_blog_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
-          - {label: 'Tubo blog escritorio — trazo (px)', name: tubo_blog_esc_trazo, widget: number, value_type: float, default: 1.43, min: 0, step: 0.05}
-          - {label: 'Tubo blog escritorio — radio del resplandor (px)', name: tubo_blog_esc_radio, widget: number, value_type: float, default: 24, min: 0, step: 0.5}
-          - {label: 'Tubo blog escritorio — intensidad (0 a 1)', name: tubo_blog_esc_intensidad, widget: number, value_type: float, default: 0.5, min: 0, max: 1, step: 0.05}
+              - {label: 'Tubo nicho escritorio — radio del resplandor (px)', name: tubo_nicho_esc_radio, widget: number, value_type: float, default: 24, min: 0, step: 0.5}
+              - {label: 'Tubo nicho escritorio — intensidad (0 a 1)', name: tubo_nicho_esc_intensidad, widget: number, value_type: float, default: 0.5, min: 0, max: 1, step: 0.05}
+              - {label: 'Tubo nicho móvil — trazo (px)', name: tubo_nicho_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
+              - {label: 'Tubo nicho móvil — radio del resplandor (px)', name: tubo_nicho_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
+              - {label: 'Tubo nicho móvil — intensidad (0 a 1)', name: tubo_nicho_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
+              - {label: 'Tubo blog móvil — trazo (px)', name: tubo_blog_mov_trazo, widget: number, value_type: float, default: 0.85, min: 0, step: 0.05}
+              - {label: 'Tubo blog móvil — radio del resplandor (px)', name: tubo_blog_mov_radio, widget: number, value_type: float, default: 5, min: 0, step: 0.5}
+              - {label: 'Tubo blog móvil — intensidad (0 a 1)', name: tubo_blog_mov_intensidad, widget: number, value_type: float, default: 0.65, min: 0, max: 1, step: 0.05}
+              - {label: 'Tubo blog escritorio — trazo (px)', name: tubo_blog_esc_trazo, widget: number, value_type: float, default: 1.43, min: 0, step: 0.05}
+              - {label: 'Tubo blog escritorio — radio del resplandor (px)', name: tubo_blog_esc_radio, widget: number, value_type: float, default: 24, min: 0, step: 0.5}
+              - {label: 'Tubo blog escritorio — intensidad (0 a 1)', name: tubo_blog_esc_intensidad, widget: number, value_type: float, default: 0.5, min: 0, max: 1, step: 0.05}
       - name: "lensman"
     label: "LENSMAN"
     files:
